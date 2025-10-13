@@ -4,6 +4,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 public class DiaLogManager : MonoBehaviour
 {
@@ -61,10 +62,12 @@ public class DiaLogManager : MonoBehaviour
     /// 选项按钮父节点
     /// </summary>
     public Transform buttonGroup;
+    public TextEffectManager effectManager;
     [Header("文本显示设置")]
     [SerializeField] private float textSpeed = 0.05f; // 每个字符显示的时间间隔
     private bool isTyping = false; // 是否正在显示文本
     private Coroutine typingCoroutine; // 打字效果的协程引用
+
 
     void Start()
     {
@@ -95,8 +98,10 @@ public class DiaLogManager : MonoBehaviour
         {
             StopCoroutine(typingCoroutine);
         }
-        
-        dialogText.text = _text;
+        effectManager.ClearAllEffects();
+        dialogText.text = RemoveEffectTags(_text);
+        dialogText.maxVisibleCharacters = int.MaxValue; // 显示所有字符
+        ParseEffectTags(_text);
         dialogText.maxVisibleCharacters = 0;
         // 开始新的打字效果
         typingCoroutine = StartCoroutine(TypeText());
@@ -189,6 +194,50 @@ public class DiaLogManager : MonoBehaviour
         for (int i = 0; i < buttonGroup.childCount; i++)
         {
             Destroy(buttonGroup.GetChild(i).gameObject);
+        }
+    }
+    #endregion
+
+    #region 字符特效
+    /// <summary>
+    /// 移除所有特效标签，返回纯文本
+    /// </summary>
+    private string RemoveEffectTags(string text)
+    {
+        string result = text;
+
+        // 移除特效标签 {effect:type:intensity:speed}文字{/effect}
+        result = Regex.Replace(result, @"\{effect:[^}]+\}(.*?)\{\/effect\}", "$1");
+
+        return result;
+    }
+    
+    /// <summary>
+    /// 解析特效标签并创建特效
+    /// </summary>
+    private void ParseEffectTags(string text)
+    {
+        // 匹配特效标签
+        string pattern = @"(\{effect:[^}]+\})(.*?)(\{\/effect\})";
+        MatchCollection matches = Regex.Matches(text, pattern);
+        
+        string displayText = RemoveEffectTags(text);
+        int currentIndex = 0;
+        
+        foreach (Match match in matches)
+        {
+            string fullTag = match.Groups[1].Value;
+            string content = match.Groups[2].Value;
+            
+            // 在显示文本中找到内容的起始和结束索引
+            int startIndex = displayText.IndexOf(content, currentIndex);
+            if (startIndex == -1) continue;
+            
+            int endIndex = startIndex + content.Length - 1;
+            currentIndex = endIndex + 1;
+            
+            // 创建特效
+            effectManager.ParseAndAddEffect(fullTag, content, startIndex, endIndex);
         }
     }
     #endregion
