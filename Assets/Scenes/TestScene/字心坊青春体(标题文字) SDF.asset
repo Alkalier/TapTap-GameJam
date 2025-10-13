@@ -73,9 +73,9 @@ Material:
     - _OutlineWidth: 0
     - _PerspectiveFilter: 0.875
     - _Reflectivity: 10
-    - _ScaleRatioA: 1
-    - _ScaleRatioB: 1
-    - _ScaleRatioC: 1
+    - _ScaleRatioA: 0.6666667
+    - _ScaleRatioB: 0.5416667
+    - _ScaleRatioC: 0.5416667
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 0
@@ -168,9 +168,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
   m_Name: "\u5B57\u5FC3\u574A\u9752\u6625\u4F53(\u6807\u9898\u6587\u5B57) SDF"
   m_EditorClassIdentifier: 
-  hashCode: 0
+  hashCode: 1158414757
   material: {fileID: -8104488671668654429}
-  materialHashCode: 0
+  materialHashCode: -1946835611
   m_Version: 1.1.0
   m_SourceFontFileGUID: 06d33657c303b7d42bfc3f7fcf295379
   m_SourceFontFile_EditorRef: {fileID: 12800000, guid: 06d33657c303b7d42bfc3f7fcf295379, type: 3}
