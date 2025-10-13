@@ -8,7 +8,7 @@ using System.Linq;
 public class DiaLogManager : MonoBehaviour
 {
     /// <summary>
-    /// 对话内容文本，csv格式
+    /// 对话内容文本文件，csv格式
     /// </summary> 
     public TextAsset dialogDataFile;
 
@@ -64,7 +64,6 @@ public class DiaLogManager : MonoBehaviour
     [Header("文本显示设置")]
     [SerializeField] private float textSpeed = 0.05f; // 每个字符显示的时间间隔
     private bool isTyping = false; // 是否正在显示文本
-    private string currentDialogText = ""; // 当前要显示的完整文本
     private Coroutine typingCoroutine; // 打字效果的协程引用
 
     void Start()
@@ -72,35 +71,6 @@ public class DiaLogManager : MonoBehaviour
         ReadText(dialogDataFile);
         dialogIndex = 0;
         ShowDiaLogRow();
-    }
-
-    //更新文本信息
-    public void UpdateText(string _name, string _text)
-    {
-        nameText.text = _name;
-        currentDialogText = _text;
-
-        if (typingCoroutine != null)
-        {
-            StopCoroutine(typingCoroutine);
-        }
-        
-        // 开始新的打字效果
-        typingCoroutine = StartCoroutine(TypeText(_text));
-    }
-
-    private IEnumerator TypeText(string _text)
-    {
-        isTyping = true;
-        dialogText.text = "";
-        
-        foreach (char letter in _text.ToCharArray())
-        {
-            dialogText.text += letter;
-            yield return new WaitForSeconds(textSpeed);
-        }
-        
-        isTyping = false;
     }
 
     //更新图片信息
@@ -113,6 +83,38 @@ public class DiaLogManager : MonoBehaviour
     {
         dialogRows = _textAsset.text.Split('\n').Skip(1).ToArray();//以换行来分割
         Debug.Log("读取成功");
+    }
+
+    #region 正常对话
+    //更新文本信息
+    public void UpdateText(string _name, string _text)
+    {
+        nameText.text = _name;
+
+        if (typingCoroutine != null)
+        {
+            StopCoroutine(typingCoroutine);
+        }
+        
+        dialogText.text = _text;
+        dialogText.maxVisibleCharacters = 0;
+        // 开始新的打字效果
+        typingCoroutine = StartCoroutine(TypeText());
+    }
+
+    private IEnumerator TypeText()
+    {
+        yield return null;
+        isTyping = true;
+        int totalCharacters = dialogText.textInfo.characterCount;
+        
+        for (int i = 0; i <= totalCharacters; i++)
+        {
+            dialogText.maxVisibleCharacters = i;
+            yield return new WaitForSeconds(textSpeed);
+        }
+        
+        isTyping = false;
     }
 
     public void ShowDiaLogRow()
@@ -157,10 +159,12 @@ public class DiaLogManager : MonoBehaviour
         {
             StopCoroutine(typingCoroutine);
         }
-        dialogText.text = currentDialogText;
+        dialogText.maxVisibleCharacters = dialogText.textInfo.characterCount;
         isTyping = false;
     }
+    #endregion
 
+    #region 分支选项
     public void GenerateOption(int _index)//生成按钮
     {
         string[] cells = dialogRows[_index].Split(',');
@@ -187,4 +191,5 @@ public class DiaLogManager : MonoBehaviour
             Destroy(buttonGroup.GetChild(i).gameObject);
         }
     }
+    #endregion
 }
