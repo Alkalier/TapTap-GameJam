@@ -10,24 +10,84 @@
     "Type": "User",
     "GUID": "{B1E9765B-25BF-405A-B321-4CB03AE34857}",
     "Language": "SFX",
-    "Hash": "{61D95B6C-FB38-21C9-7FD3-71AEC2C6B698}",
+    "Hash": "{AEC6863E-0E1B-D31E-64EA-9A077ACD28A9}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Main",
     "ShortName": "Main",
     "Path": "Main.bnk",
+    "Media": [
+     {
+      "Id": "81512074",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "IceGem_Blast.wav",
+      "CachePath": "E5/{E5957BD1-9406-0421-5FC8-87CDD789D341}.wem"
+     }
+    ],
     "Events": [
      {
       "Id": "3157003241",
       "Name": "Test",
       "ObjectPath": "\\Events\\Default Work Unit\\Test",
       "GUID": "{86251293-5765-4DCC-9829-A020B18F4F17}",
-      "MaxAttenuation": "0",
       "DurationType": "OneShot",
-      "DurationMin": "0",
-      "DurationMax": "0"
+      "DurationMin": "1.4906042",
+      "DurationMax": "1.4906042",
+      "SwitchContainers": [
+       {
+        "SwitchValue": {
+         "GroupType": "Switch",
+         "GroupId": "3157003241",
+         "Id": "3550808449",
+         "GUID": "{8E3DE059-68D1-429B-B5FA-839DFFA2044C}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "81512074"
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "Switch",
+         "GroupId": "3157003241",
+         "Id": "545371365",
+         "GUID": "{8589ABDC-A0CD-4675-9EEF-FC9C327F40C6}",
+         "Default": "true"
+        },
+        "MediaRefs": [
+         {
+          "Id": "81512074"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "SwitchGroups": [
+     {
+      "Id": "3157003241",
+      "Name": "Test",
+      "ObjectPath": "\\Switches\\Default Work Unit\\Test",
+      "GUID": "{BDAD1A50-9635-4DD9-A02E-2F918F007A39}",
+      "Switches": [
+       {
+        "Id": "545371365",
+        "Name": "low",
+        "ObjectPath": "\\Switches\\Default Work Unit\\Test\\low",
+        "GUID": "{8589ABDC-A0CD-4675-9EEF-FC9C327F40C6}"
+       },
+       {
+        "Id": "3550808449",
+        "Name": "high",
+        "ObjectPath": "\\Switches\\Default Work Unit\\Test\\high",
+        "GUID": "{8E3DE059-68D1-429B-B5FA-839DFFA2044C}"
+       }
+      ]
      }
     ]
    }
   ],
-  "FileHash": "{D101A52B-9A80-2531-2617-10CE202740C9}"
+  "FileHash": "{DB35C61E-DC85-456C-03F7-372C418B5CEC}"
  }
 }

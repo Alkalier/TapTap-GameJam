@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{8211EA32-DCE5-28B8-77AA-FC48DB76F216}",
+    "Hash": "{6480625D-4676-BEC9-CD74-13F0DF2A83BF}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -62,6 +62,12 @@
       "GUID": "{F72E0659-4346-4E1C-A1B1-DAB46A05101E}"
      },
      {
+      "Id": "1769415205",
+      "Name": "HP",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\HP",
+      "GUID": "{12A4D611-8FED-4100-9BBA-6028549AABF6}"
+     },
+     {
       "Id": "2648548617",
       "Name": "SS_Air_Month",
       "ObjectPath": "\\Game Parameters\\Factory Soundseed Air Game Syncs\\SS_Air_Month",
@@ -102,6 +108,28 @@
       "Name": "SS_Air_Turbulence",
       "ObjectPath": "\\Game Parameters\\Factory Soundseed Air Game Syncs\\SS_Air_Turbulence",
       "GUID": "{EDA87B19-73AA-40A0-9F19-2073606DB710}"
+     }
+    ],
+    "SwitchGroups": [
+     {
+      "Id": "3157003241",
+      "Name": "Test",
+      "ObjectPath": "\\Switches\\Default Work Unit\\Test",
+      "GUID": "{BDAD1A50-9635-4DD9-A02E-2F918F007A39}",
+      "Switches": [
+       {
+        "Id": "545371365",
+        "Name": "low",
+        "ObjectPath": "\\Switches\\Default Work Unit\\Test\\low",
+        "GUID": "{8589ABDC-A0CD-4675-9EEF-FC9C327F40C6}"
+       },
+       {
+        "Id": "3550808449",
+        "Name": "high",
+        "ObjectPath": "\\Switches\\Default Work Unit\\Test\\high",
+        "GUID": "{8E3DE059-68D1-429B-B5FA-839DFFA2044C}"
+       }
+      ]
      }
     ],
     "AcousticTextures": [
@@ -583,6 +611,6 @@
     ]
    }
   ],
-  "FileHash": "{1FE087BE-068D-CBCD-4830-1DA44C84A8B7}"
+  "FileHash": "{1080F1E9-BB40-6515-6D25-F104C00D5F75}"
  }
 }

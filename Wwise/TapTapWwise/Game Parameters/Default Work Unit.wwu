@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WwiseDocument Type="WorkUnit" ID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}" SchemaVersion="123">
 	<GameParameters>
-		<WorkUnit Name="Default Work Unit" ID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}" PersistMode="Standalone"/>
+		<WorkUnit Name="Default Work Unit" ID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}" PersistMode="Standalone">
+			<ChildrenList>
+				<GameParameter Name="HP" ID="{12A4D611-8FED-4100-9BBA-6028549AABF6}">
+					<PropertyList>
+						<Property Name="InitialValue" Type="Real64" Value="0"/>
+					</PropertyList>
+				</GameParameter>
+			</ChildrenList>
+		</WorkUnit>
 	</GameParameters>
 </WwiseDocument>
