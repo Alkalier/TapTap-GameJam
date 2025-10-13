@@ -1,3 +1,13 @@
 Event	ID	Name			Wwise Object Path	Notes
 	3157003241	Test			\Default Work Unit\Test	
 
+Switch Group	ID	Name			Wwise Object Path	Notes
+	3157003241	Test			\Default Work Unit\Test	
+
+Switch	ID	Name	Switch Group			Notes
+	545371365	low	Test			
+	3550808449	high	Test			
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	81512074	IceGem_Blast_01	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\E5\{E5957BD1-9406-0421-5FC8-87CDD789D341}.wem		\Actor-Mixer Hierarchy\Default Work Unit\SFX\Test\IceGem_Blast_01		286292
+

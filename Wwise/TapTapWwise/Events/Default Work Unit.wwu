@@ -3,7 +3,17 @@
 	<Events>
 		<WorkUnit Name="Default Work Unit" ID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" PersistMode="Standalone">
 			<ChildrenList>
-				<Event Name="Test" ID="{86251293-5765-4DCC-9829-A020B18F4F17}"/>
+				<Event Name="Play_Test" ID="{59D15EE1-58AA-435C-AFD8-EE5200679903}">
+					<ChildrenList>
+						<Action Name="" ID="{A5AC10E7-948C-4802-BB1F-7A05B74E615B}" ShortID="310366038">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Test" ID="{7F6514B1-7101-4D16-864A-ACCB17F5DA31}" WorkUnitID="{183CCCC8-E5B6-4D3B-9684-F5A149B8F09B}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>
