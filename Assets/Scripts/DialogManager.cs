@@ -61,6 +61,11 @@ public class DiaLogManager : MonoBehaviour
     /// 选项按钮父节点
     /// </summary>
     public Transform buttonGroup;
+    [Header("文本显示设置")]
+    [SerializeField] private float textSpeed = 0.05f; // 每个字符显示的时间间隔
+    private bool isTyping = false; // 是否正在显示文本
+    private string currentDialogText = ""; // 当前要显示的完整文本
+    private Coroutine typingCoroutine; // 打字效果的协程引用
 
     void Start()
     {
@@ -73,7 +78,29 @@ public class DiaLogManager : MonoBehaviour
     public void UpdateText(string _name, string _text)
     {
         nameText.text = _name;
-        dialogText.text = _text;
+        currentDialogText = _text;
+
+        if (typingCoroutine != null)
+        {
+            StopCoroutine(typingCoroutine);
+        }
+        
+        // 开始新的打字效果
+        typingCoroutine = StartCoroutine(TypeText(_text));
+    }
+
+    private IEnumerator TypeText(string _text)
+    {
+        isTyping = true;
+        dialogText.text = "";
+        
+        foreach (char letter in _text.ToCharArray())
+        {
+            dialogText.text += letter;
+            yield return new WaitForSeconds(textSpeed);
+        }
+        
+        isTyping = false;
     }
 
     //更新图片信息
@@ -112,7 +139,26 @@ public class DiaLogManager : MonoBehaviour
 
     public void OnClickNext()
     {
-        ShowDiaLogRow();
+        // 如果正在显示文本，立即完成显示
+        if (isTyping)
+        {
+            CompleteTextDisplay();
+        }
+        else
+        {
+            // 否则显示下一行对话
+            ShowDiaLogRow();
+        }
+    }
+
+    public void CompleteTextDisplay()
+    {
+        if (typingCoroutine != null)
+        {
+            StopCoroutine(typingCoroutine);
+        }
+        dialogText.text = currentDialogText;
+        isTyping = false;
     }
 
     public void GenerateOption(int _index)//生成按钮
