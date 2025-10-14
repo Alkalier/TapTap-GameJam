@@ -733,6 +733,9 @@ MonoBehaviour:
   next: {fileID: 1308074723}
   optionButton: {fileID: 1790170750020570719, guid: 9f6dce32359c8fe4fbecf100d15ad204, type: 3}
   buttonGroup: {fileID: 1913059162}
+  effectManager: {fileID: 1850577484}
+  textSpeed: 0.05
+  corruptionChars: '!@#$%^&*()_+-=[]{}|;:,.<>?/~`'
 --- !u!4 &1309882227
 Transform:
   m_ObjectHideFlags: 0
@@ -1047,6 +1050,7 @@ GameObject:
   - component: {fileID: 1850577481}
   - component: {fileID: 1850577482}
   - component: {fileID: 1850577483}
+  - component: {fileID: 1850577484}
   m_Layer: 5
   m_Name: Dialog
   m_TagString: Untagged
@@ -1170,6 +1174,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1850577484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850577480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6a266c46a7a5b48b45f62fbae85535, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1893463171
 GameObject:
   m_ObjectHideFlags: 0

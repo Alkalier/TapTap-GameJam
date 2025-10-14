@@ -65,8 +65,11 @@ public class DiaLogManager : MonoBehaviour
     public TextEffectManager effectManager;
     [Header("文本显示设置")]
     [SerializeField] private float textSpeed = 0.05f; // 每个字符显示的时间间隔
+    [SerializeField] private string corruptionChars = "!@#$%^&*()_+-=[]{}|;:,.<>?/~`";
+    private float corruptionRate = 0.5f; // 30%的字符会被替换
     private bool isTyping = false; // 是否正在显示文本
     private Coroutine typingCoroutine; // 打字效果的协程引用
+    
 
 
     void Start()
@@ -88,6 +91,9 @@ public class DiaLogManager : MonoBehaviour
         Debug.Log("读取成功");
     }
 
+    public void SetTextSpeed(int _val) => textSpeed = _val;
+    public void SetCorruptionRate(int _val) => corruptionRate = _val;
+
     #region 正常对话
     //更新文本信息
     public void UpdateText(string _name, string _text)
@@ -101,7 +107,9 @@ public class DiaLogManager : MonoBehaviour
         effectManager.ClearAllEffects();
         dialogText.text = RemoveEffectTags(_text);
         dialogText.maxVisibleCharacters = int.MaxValue; // 显示所有字符
-        ParseEffectTags(_text);
+        if (corruptionRate > 0) ApplyCorruptionWithTMP();
+        
+        // ParseEffectTags(_text);
         dialogText.maxVisibleCharacters = 0;
         // 开始新的打字效果
         typingCoroutine = StartCoroutine(TypeText());
@@ -211,7 +219,7 @@ public class DiaLogManager : MonoBehaviour
 
         return result;
     }
-    
+
     /// <summary>
     /// 解析特效标签并创建特效
     /// </summary>
@@ -220,25 +228,62 @@ public class DiaLogManager : MonoBehaviour
         // 匹配特效标签
         string pattern = @"(\{effect:[^}]+\})(.*?)(\{\/effect\})";
         MatchCollection matches = Regex.Matches(text, pattern);
-        
+
         string displayText = RemoveEffectTags(text);
         int currentIndex = 0;
-        
+
         foreach (Match match in matches)
         {
             string fullTag = match.Groups[1].Value;
             string content = match.Groups[2].Value;
-            
+
             // 在显示文本中找到内容的起始和结束索引
             int startIndex = displayText.IndexOf(content, currentIndex);
             if (startIndex == -1) continue;
-            
+
             int endIndex = startIndex + content.Length - 1;
             currentIndex = endIndex + 1;
-            
+
             // 创建特效
             effectManager.ParseAndAddEffect(fullTag, content, startIndex, endIndex);
         }
+    }
+    #endregion
+    
+    #region 乱码效果
+    public void ApplyCorruptionWithTMP()
+    {
+        // 获取当前文本
+        string currentText = dialogText.text;
+        
+        // 强制TMP解析文本
+        dialogText.ForceMeshUpdate();
+        
+        TMP_TextInfo textInfo = dialogText.textInfo;
+        
+        if (textInfo.characterCount == 0) return;
+        
+        // 使用StringBuilder提高性能
+        System.Text.StringBuilder stringBuilder = new System.Text.StringBuilder(currentText);
+        System.Random random = new System.Random();
+        
+        for (int i = 0; i < textInfo.characterCount; i++)
+        {
+            TMP_CharacterInfo charInfo = textInfo.characterInfo[i];
+            
+            // 只处理可见字符（非空格、非标签字符）
+            if (charInfo.isVisible && !char.IsWhiteSpace(charInfo.character))
+            {
+                if (random.NextDouble() < corruptionRate)
+                {
+                    // 使用index属性直接定位到字符位置
+                    stringBuilder[charInfo.index] = corruptionChars[random.Next(corruptionChars.Length)];
+                }
+            }
+        }
+        
+        // 应用修改后的文本
+        dialogText.text = stringBuilder.ToString();
     }
     #endregion
 }
