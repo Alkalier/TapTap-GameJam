@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-[CreateAssetMenu(fileName = "Cursor", menuName = "UI/CursorSO")]
+[CreateAssetMenu(fileName = "New Cursor", menuName = "UI/New Cursor")]
 public class CursorSO : ScriptableObject
 {
     [Header("光标基础设置")]
