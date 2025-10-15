@@ -1,6 +1,7 @@
 //事件列表
 public enum GameEvents
 {
+    OnFlagChanged,
 
 }
 

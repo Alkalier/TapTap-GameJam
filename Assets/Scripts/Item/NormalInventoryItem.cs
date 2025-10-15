@@ -11,7 +11,7 @@ public abstract class NormalInventoryItem : InventoryItem
     [TextArea] public string useSuccessText;
     [TextArea] public string useFailedText;
     protected UnityEvent OnUse;
-    protected List<Flag> useConditions;
+    public List<string> useFlags;
     public int consumeAp;
 
     public override bool Use()
@@ -37,9 +37,9 @@ public abstract class NormalInventoryItem : InventoryItem
     public override bool UpdateUseState()
     {
         if (canUse) return false;
-        foreach (var flag in useConditions)
+        foreach (var flag in useFlags)
         {
-            if (!flag.isReached) return false;
+            if (!flagService.IsReached(flag)) return false;
         }
         canUse = true;
         return false;
@@ -52,5 +52,6 @@ public abstract class NormalInventoryItem : InventoryItem
     {
         return examineText;
     }
+    
     protected abstract void InitializeUse();
 }

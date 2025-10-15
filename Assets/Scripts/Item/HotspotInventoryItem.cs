@@ -8,7 +8,7 @@ public abstract class HotspotInventoryItem : InventoryItem
     public List<UseState> useStates;
 
 
-    protected List<List<Flag>> flagConditions;
+    public List<List<string>> flagConditions;
     protected List<UnityEvent> OnUses;
     protected int currentState = 0;
     public override string Examine()
@@ -17,9 +17,9 @@ public abstract class HotspotInventoryItem : InventoryItem
     }
     public override bool UpdateState()
     {
-        foreach (var flags in flagConditions[currentState])
+        foreach (var flag in flagConditions[currentState])
         {
-            if (!flags.isReached)
+            if (!flagService.IsReached(flag))
             {
                 Debug.Log($"有条件未达成，无法切换物品{itemData.itemName}状态");
                 return false;

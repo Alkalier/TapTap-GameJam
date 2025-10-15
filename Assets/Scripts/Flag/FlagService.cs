@@ -1,0 +1,83 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class FlagService
+{
+    // 存储所有Flag的字典（通过FlagId快速查找）
+    private Dictionary<string, Flag> _flags = new Dictionary<string, Flag>();
+
+    // 初始化：加载所有Flag资源（ScriptableObject）
+    public void Initialize(List<Flag> allFlags)
+    {
+        _flags.Clear();
+        foreach (var flag in allFlags)
+        {
+            if (string.IsNullOrEmpty(flag.FlagId))
+            {
+                Debug.LogError("Flag缺少FlagId，请检查资源配置！");
+                continue;
+            }
+            if (_flags.ContainsKey(flag.FlagId))
+            {
+                Debug.LogError($"存在重复的FlagId：{flag.FlagId}，请检查资源！");
+                continue;
+            }
+            _flags.Add(flag.FlagId, flag);
+        }
+    }
+
+    // 检查Flag是否达成
+    public bool IsReached(string flagId)
+    {
+        if (_flags.TryGetValue(flagId, out var flag))
+        {
+            return flag.isReached;
+        }
+        Debug.LogWarning($"未找到Flag：{flagId}");
+        return false;
+    }
+
+    // 标记Flag为达成状态
+    public void Reach(string flagId)
+    {
+        if (_flags.TryGetValue(flagId, out var flag) && !flag.isReached)
+        {
+            flag.ReachFlag();
+            EventCenter.Broadcast(GameEvents.OnFlagChanged);
+        }
+    }
+
+    // 存档：导出所有Flag的状态
+    public Dictionary<string, bool> SaveFlags()
+    {
+        var saveData = new Dictionary<string, bool>();
+        foreach (var (id, flag) in _flags)
+        {
+            if (flag.isReached) // 只保存已达成的（默认未达成，可省略）
+                saveData[id] = true;
+        }
+        return saveData;
+    }
+
+    // 读档：恢复Flag状态
+    public void LoadFlags(Dictionary<string, bool> saveData)
+    {
+        ResetAll();
+        foreach (var (id, isReached) in saveData)
+        {
+            if (_flags.TryGetValue(id, out var flag) && isReached)
+            {
+                flag.ReachFlag();
+            }
+        }
+    }
+    private void ResetAll()
+    {
+        foreach(var key in _flags)
+        {
+            key.Value.Reset();
+        }
+    }
+}

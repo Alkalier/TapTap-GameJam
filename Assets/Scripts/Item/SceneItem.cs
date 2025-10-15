@@ -2,10 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-public enum CursorType
-{
-    
-}
 public abstract class SceneItem : MonoBehaviour
 {
     [Header("基础设置")]
@@ -15,9 +11,15 @@ public abstract class SceneItem : MonoBehaviour
     public bool showOutlineOnHover = true;
     public bool destoryOnPickup = true;
     public CursorType cursorType;
+    protected FlagService flagService;
     public abstract bool UpdateState();
     public abstract void Interact();
     protected abstract void Init();
+    protected virtual void Start()
+    {
+        flagService = GameContext.Instance.FlagService;
+        Init();
+    }
     public virtual void Highlight(bool isHighlighted)
     {
 
@@ -35,6 +37,6 @@ public abstract class SceneItem : MonoBehaviour
         if (destoryOnPickup) Destroy(gameObject);
         else gameObject.SetActive(false);
     }
-
+    
     public UnityEvent OnPickup;
 }

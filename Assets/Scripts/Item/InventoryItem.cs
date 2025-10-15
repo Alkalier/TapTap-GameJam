@@ -8,6 +8,8 @@ public abstract class InventoryItem : MonoBehaviour
     public int stackSize = 1;
     public bool canUse;
     public bool consumeOnUse;
+    
+    protected FlagService flagService;
     public virtual void Initialize(ItemData data)
     {
         itemData = data;
@@ -18,4 +20,5 @@ public abstract class InventoryItem : MonoBehaviour
     public abstract bool UpdateUseState();
     public abstract bool UpdateState();
     public virtual void OnRemovedFromInventory() { }
+    
 }

@@ -7,13 +7,13 @@ public abstract class HotspotSceneItem : SceneItem
 {
     public List<int> ConsumeAps;
     protected List<UnityEvent> OnInteracts;
-    protected List<List<Flag>> flagConditions;
+    public List<List<string>> flagConditions;
     protected int currentState = 0;
     public override bool UpdateState()
     {
-        foreach (var flags in flagConditions[currentState])
+        foreach (var flag in flagConditions[currentState])
         {
-            if (!flags.isReached)
+            if (!flagService.IsReached(flag))
             {
                 Debug.Log($"有条件未达成，无法切换物品{itemData.itemName}状态");
                 return false;
@@ -30,11 +30,4 @@ public abstract class HotspotSceneItem : SceneItem
     protected abstract void InitializeConditions();
     protected abstract void InitializeState();
 
-}
-/// <summary>
-/// Flag系统还没出来 代替一下
-/// </summary>
-public class Flag
-{
-    public bool isReached;
 }
