@@ -2,41 +2,124 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+
 public abstract class SceneItem : MonoBehaviour
 {
     [Header("基础设置")]
     public ItemData itemData;
     public bool isInteractable = true;
     public bool isPickable = true;
-    public bool showOutlineOnHover = true;
     public bool destoryOnPickup = true;
-    public CursorType cursorType;
+    
+    [Header("缩放设置")]
+    public float scaleMultiplier = 1.05f;
+    public float scaleSpeed = 10f;
+    public bool scaleOnHover = true;
+
+    [Header("光标设置")]
+    public CursorType cursorType = CursorType.Default;
+    public bool cursorOnHover = true;
+    private CursorType lastCursorType = CursorType.Default;
+
     protected FlagService flagService;
-    public abstract bool UpdateState();
-    public abstract void Interact();
-    protected abstract void Init();
+    protected CursorService cursorService;
+    private Vector3 originalScale; // 初始缩放（保存物体原始大小）
+    private bool isHovering = false; // 当前是否正在悬停
+    Vector3 targetScale = new Vector3(1.0f, 1.0f, 1.0f);
+
+    protected virtual void OnHover()
+    {
+        if (scaleOnHover)
+        {
+            targetScale = originalScale * scaleMultiplier;
+            isHovering = true;
+        }
+        if (cursorOnHover)
+        {
+            lastCursorType = cursorService.GetCursorType();
+            cursorService.SetCursor(cursorType);
+        }
+    }
+    protected virtual void OnExit()
+    {
+        if (scaleOnHover)
+        {
+            targetScale = originalScale;
+            isHovering = false;
+        }
+        if(cursorOnHover)
+        {
+            cursorService.SetCursor(lastCursorType);
+        }
+        
+    }
+    
     protected virtual void Start()
     {
         flagService = GameContext.Instance.FlagService;
-        Init();
-    }
-    public virtual void Highlight(bool isHighlighted)
-    {
+        cursorService = GameContext.Instance.CursorService;
 
-        //TODO:实现高亮逻辑（如轮廓发光）
-        
+        Init();
+        originalScale = transform.localScale;
     }
+
+    protected virtual void Update()
+    {
+        UpdateScale();
+    }
+    protected virtual void UpdateScale()
+    {
+        if (!scaleOnHover || !isInteractable) return;
+
+        if (Vector3.Distance(transform.localScale, targetScale) > 0.001f)
+        {
+            transform.localScale = Vector3.Lerp(
+                transform.localScale, 
+                targetScale, 
+                Time.deltaTime * scaleSpeed
+            );
+        }
+        else
+        {
+            transform.localScale = targetScale;
+        }
+    }
+    // 鼠标进入物体时
+    private void OnMouseEnter()
+    {
+        if (!isInteractable) return;
+        OnHover();
+    }
+
+    // 鼠标离开物体时
+    private void OnMouseExit()
+    {
+        if (!isInteractable) return;
+        OnExit();
+    }
+
+    // 鼠标点击时触发交互
+    private void OnMouseDown()
+    {
+        if (isInteractable)
+        {
+            Interact();
+        }
+    }
+
     public virtual void PickUp()
     {
         if (!isPickable) return;
-
-        //TODO:场景物品加入背包操作(包括判断是否可以加入背包,生成背包物品)
 
         OnPickup?.Invoke();
 
         if (destoryOnPickup) Destroy(gameObject);
         else gameObject.SetActive(false);
     }
-    
+
     public UnityEvent OnPickup;
+    
+    public abstract void UpdateState();
+    public abstract void Interact();
+    protected abstract void Init();
 }

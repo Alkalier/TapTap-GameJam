@@ -11,12 +11,12 @@ public abstract class NormalInventoryItem : InventoryItem
     [TextArea] public string useSuccessText;
     [TextArea] public string useFailedText;
     protected UnityEvent OnUse;
-    public List<string> useFlags;
+    public List<Flag> flagConditions;
     public int consumeAp;
 
     public override bool Use()
     {
-        if(!canUse)
+        if (!canUse)
         {
             //TODO:UI显示使用失败文本
 
@@ -24,7 +24,15 @@ public abstract class NormalInventoryItem : InventoryItem
             return false;
         }
         //TODO:UI显示使用成功文本
+        
+        if (!GameDataManager.DecreaseCurrentAp(consumeAp))
+        {
+            Debug.Log("AP不足，行动失败！");
+            //TODO:UI显示AP不足文本
 
+
+            return false;
+        }
         OnUse?.Invoke();
         if (consumeOnUse)
         {
@@ -37,7 +45,7 @@ public abstract class NormalInventoryItem : InventoryItem
     public override bool UpdateUseState()
     {
         if (canUse) return false;
-        foreach (var flag in useFlags)
+        foreach (var flag in flagConditions)
         {
             if (!flagService.IsReached(flag)) return false;
         }

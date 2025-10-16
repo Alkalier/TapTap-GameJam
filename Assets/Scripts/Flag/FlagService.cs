@@ -7,13 +7,17 @@ public class FlagService
 {
     // 存储所有Flag的字典（通过FlagId快速查找）
     private Dictionary<string, Flag> _flags = new Dictionary<string, Flag>();
+    private Dictionary<Flag, bool> _flagMap = new Dictionary<Flag, bool>();
+
 
     // 初始化：加载所有Flag资源（ScriptableObject）
     public void Initialize(List<Flag> allFlags)
     {
         _flags.Clear();
+        _flagMap.Clear();
         foreach (var flag in allFlags)
         {
+            Debug.Log(flag.FlagId);
             if (string.IsNullOrEmpty(flag.FlagId))
             {
                 Debug.LogError("Flag缺少FlagId，请检查资源配置！");
@@ -25,6 +29,7 @@ public class FlagService
                 continue;
             }
             _flags.Add(flag.FlagId, flag);
+            _flagMap.Add(flag, false);
         }
     }
 
@@ -33,18 +38,33 @@ public class FlagService
     {
         if (_flags.TryGetValue(flagId, out var flag))
         {
-            return flag.isReached;
+            return _flagMap[flag];
         }
         Debug.LogWarning($"未找到Flag：{flagId}");
         return false;
     }
+    public bool IsReached(Flag flag)
+    {
+        if (_flagMap.ContainsKey(flag)) return _flagMap[flag];
 
+        Debug.LogWarning($"未找到Flag：{flag.FlagId}");
+        return false;
+    }
     // 标记Flag为达成状态
     public void Reach(string flagId)
     {
-        if (_flags.TryGetValue(flagId, out var flag) && !flag.isReached)
+        if (_flags.TryGetValue(flagId, out var flag) && !_flagMap[flag])
         {
-            flag.ReachFlag();
+            _flagMap[flag] = true;
+            EventCenter.Broadcast(GameEvents.OnFlagChanged);
+        }
+    }
+
+    public void Reach(Flag flag)
+    {
+        if(_flagMap.ContainsKey(flag))
+        {
+            _flagMap[flag] = true;
             EventCenter.Broadcast(GameEvents.OnFlagChanged);
         }
     }
@@ -55,7 +75,7 @@ public class FlagService
         var saveData = new Dictionary<string, bool>();
         foreach (var (id, flag) in _flags)
         {
-            if (flag.isReached) // 只保存已达成的（默认未达成，可省略）
+            if (_flagMap[flag]) // 只保存已达成的（默认未达成，可省略）
                 saveData[id] = true;
         }
         return saveData;
@@ -69,15 +89,15 @@ public class FlagService
         {
             if (_flags.TryGetValue(id, out var flag) && isReached)
             {
-                flag.ReachFlag();
+                _flagMap[flag] = true;
             }
         }
     }
     private void ResetAll()
     {
-        foreach(var key in _flags)
+        foreach (var flag in _flags)
         {
-            key.Value.Reset();
+            _flagMap[flag.Value] = false;
         }
     }
 }

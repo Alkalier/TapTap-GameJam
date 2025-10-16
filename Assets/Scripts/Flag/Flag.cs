@@ -6,13 +6,4 @@ using UnityEngine;
 public class Flag : ScriptableObject
 {
     [TextArea]public string FlagId;
-    public bool isReached { get; private set; }
-    public void ReachFlag()
-    {
-        isReached = true;
-    }
-    public void Reset()
-    {
-        isReached = false;
-    }
 }
