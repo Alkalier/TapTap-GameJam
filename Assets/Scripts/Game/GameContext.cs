@@ -10,8 +10,9 @@ public class GameContext : MonoBehaviour
     [SerializeField] private List<Flag> allFlags;
     [SerializeField] private List<CursorSO> allCursorsos;
     [SerializeField] private CursorType defaultCursorType = CursorType.Default;
+    [SerializeField] public DiaLogManager DiaLogManager;
     public FlagService FlagService { get; private set; }
-    public CursorService CursorService{ get; private set; }
+    public CursorService CursorService { get; private set; }
 
     private void Awake()
     {
