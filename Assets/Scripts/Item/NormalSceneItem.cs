@@ -5,26 +5,52 @@ using UnityEngine;
 using UnityEngine.Events;
 public abstract class NormalSceneItem : SceneItem
 {
-    protected UnityEvent OnInteract;
-    public List<string> interactFlag;
+    protected UnityEvent OnInteract = new UnityEvent();
+    public List<Flag> flagConditions;
     public int consumeAp;
-    public override bool UpdateState()
+    protected override void Init()
     {
-        return false;
+        EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateState);
+    }
+    protected override void Update()
+    {
+        base.Update();
+    }
+    public override void UpdateState()
+    {
+        if (isInteractable) return;
+        foreach (var flag in flagConditions)
+        {
+            if (!flagService.IsReached(flag))
+            {
+                return;
+            }
+        }
+        isInteractable = true;
     }
     public override void Interact()
     {
+        if (!GameDataManager.DecreaseCurrentAp(consumeAp))
+        {
+            Debug.Log("AP不足，行动失败！");
+            //TODO:UI显示AP不足文本
+
+
+            return;
+        }
         OnInteract?.Invoke();
     }
-    protected abstract void InitializeInteract();
-    
+
     public virtual bool IsFlagReached()
     {
-        foreach (var flag in interactFlag)
+        foreach (var flag in flagConditions)
         {
             if (!flagService.IsReached(flag))
                 return false;
         }
         return true;
     }
+
+    
+    protected abstract void InitializeInteract();
 }

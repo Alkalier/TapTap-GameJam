@@ -8,7 +8,7 @@ public abstract class HotspotInventoryItem : InventoryItem
     public List<UseState> useStates;
 
 
-    public List<List<string>> flagConditions;
+    public List<List<Flag>> flagConditions;
     protected List<UnityEvent> OnUses;
     protected int currentState = 0;
     public override string Examine()
@@ -38,6 +38,16 @@ public abstract class HotspotInventoryItem : InventoryItem
             Debug.Log($"物品{itemData.itemName} 无法使用，使用失败！");
             return false;
         }
+
+        if (!GameDataManager.DecreaseCurrentAp(useStates[currentState].consumeAp))
+        {
+            Debug.Log("AP不足，行动失败！");
+            //TODO:UI显示AP不足文本
+
+
+            return false;
+        }
+
         OnUses[currentState]?.Invoke();
 
         if (consumeOnUse)
@@ -48,16 +58,29 @@ public abstract class HotspotInventoryItem : InventoryItem
         }
         return true;
     }
-    protected abstract void InitializeState();
-    protected abstract void InitializeConditions();
-    protected abstract void InitializeUses();
+    protected virtual void InitializeState()
+    {
+        currentState = 0;
+        while(currentState < flagConditions.Count)
+        {
+            foreach (var flag in flagConditions[currentState])
+            {
+                if (!flagService.IsReached(flag)) return;
+            }
+            currentState++;
+        }
+    }
 
     public class UseState
     {
-        [TextArea]public string examineTexts;
-        [TextArea]public string successTest;
-        [TextArea]public string failureText;
+        [TextArea] public string examineTexts;
+        [TextArea] public string successTest;
+        [TextArea] public string failureText;
         public bool consumeOnUse;
         public int consumeAp;
     }
+    
+    
+    protected abstract void InitializeConditions();
+    protected abstract void InitializeUses();
 }
