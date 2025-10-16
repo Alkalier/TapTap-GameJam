@@ -69,8 +69,6 @@ public class DiaLogManager : MonoBehaviour
     private float corruptionRate = 0.5f; // 30%的字符会被替换
     private bool isTyping = false; // 是否正在显示文本
     private Coroutine typingCoroutine; // 打字效果的协程引用
-    
-
 
     void Start()
     {
@@ -91,8 +89,8 @@ public class DiaLogManager : MonoBehaviour
         Debug.Log("读取成功");
     }
 
-    public void SetTextSpeed(int _val) => textSpeed = _val;
-    public void SetCorruptionRate(int _val) => corruptionRate = _val;
+    public void SetTextSpeed(string _val) => textSpeed = float.Parse(_val);
+    public void SetCorruptionRate(string _val) => corruptionRate = float.Parse(_val);
 
     #region 正常对话
     //更新文本信息
@@ -109,7 +107,7 @@ public class DiaLogManager : MonoBehaviour
         dialogText.maxVisibleCharacters = int.MaxValue; // 显示所有字符
         if (corruptionRate > 0) ApplyCorruptionWithTMP();
         
-        // ParseEffectTags(_text);
+        ParseEffectTags(_text);
         dialogText.maxVisibleCharacters = 0;
         // 开始新的打字效果
         typingCoroutine = StartCoroutine(TypeText());
@@ -120,7 +118,6 @@ public class DiaLogManager : MonoBehaviour
         yield return null;
         isTyping = true;
         int totalCharacters = dialogText.textInfo.characterCount;
-        
         for (int i = 0; i <= totalCharacters; i++)
         {
             dialogText.maxVisibleCharacters = i;
@@ -135,6 +132,8 @@ public class DiaLogManager : MonoBehaviour
         string[] cells = dialogRows[dialogIndex].Split(',');
         if (cells[0] == "#" && int.Parse(cells[1]) == dialogIndex)
         {
+            SetTextSpeed(cells[5]);
+            SetCorruptionRate(cells[6]);
             UpdateText(cells[2], cells[3]);
             // UpdateImage(cells[2]);
             dialogIndex = int.Parse(cells[4]);

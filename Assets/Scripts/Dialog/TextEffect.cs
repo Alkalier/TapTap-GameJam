@@ -8,8 +8,8 @@ public abstract class TextEffect
     public string effectName;
     public int startIndex;
     public int endIndex;
-    public float intensity = 10000f;
-    public float speed = 10f;
+    public float intensity = 10f;
+    public float speed = 1f;
     
     public abstract Vector3 GetVertexOffset(int charIndex, int vertexIndex, Vector3 originalPosition, float time);
 }
