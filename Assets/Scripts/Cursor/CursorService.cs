@@ -6,6 +6,7 @@ public class CursorService
 {
     private Dictionary<CursorType, CursorSO> _cursorMap = new Dictionary<CursorType, CursorSO>();
     private CursorSO _defaultCursor;
+    private CursorType _currentCursorType;
 
     #region Public Methods
     /// <summary>
@@ -18,7 +19,7 @@ public class CursorService
         _cursorMap.Clear();
         _defaultCursor = null;
 
-        foreach (CursorSO cursor in allCursors)
+        foreach (var cursor in allCursors)
         {
             if (cursor == null)
             {
@@ -32,7 +33,7 @@ public class CursorService
                 continue;
             }
 
-            if (!_cursorMap.ContainsKey(cursor.cursorType))
+            if (_cursorMap.ContainsKey(cursor.cursorType))
             {
                 Debug.LogWarning($"{cursor.name}光标重复，请检查！");
                 continue;
@@ -66,6 +67,7 @@ public class CursorService
         if (_cursorMap.TryGetValue(cursorType, out var cursorSO))
         {
             ApplyCursor(cursorSO);
+            _currentCursorType = cursorType;
         }
     }
 
@@ -80,7 +82,10 @@ public class CursorService
     {
         Cursor.lockState = isLocked ? CursorLockMode.Locked : CursorLockMode.None;
     }
-
+    public CursorType GetCursorType()
+    {
+        return _currentCursorType;
+    }
     #endregion
 
     private void ApplyCursor(CursorSO cursorSO)
