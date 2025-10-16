@@ -51,6 +51,11 @@ public class DiaLogManager : MonoBehaviour
     /// <summary>
     /// 继续按钮
     /// </summary>
+    public GameObject dialogUI;
+
+    /// <summary>
+    /// 继续按钮
+    /// </summary>
     public Button next;
 
     /// <summary>
@@ -66,21 +71,22 @@ public class DiaLogManager : MonoBehaviour
     [Header("文本显示设置")]
     [SerializeField] private float textSpeed = 0.05f; // 每个字符显示的时间间隔
     [SerializeField] private string corruptionChars = "!@#$%^&*()_+-=[]{}|;:,.<>?/~`";
-    private float corruptionRate = 0.5f; // 30%的字符会被替换
+    private float corruptionRate = 0.5f; // 50%的字符会被替换
     private bool isTyping = false; // 是否正在显示文本
     private Coroutine typingCoroutine; // 打字效果的协程引用
-
-    void Start()
-    {
-        ReadText(dialogDataFile);
-        dialogIndex = 0;
-        ShowDiaLogRow();
-    }
 
     //更新图片信息
     public void UpdateImage(string _name)
     {
         image.sprite = imageDic[_name];
+    }
+
+    public void StartDialog(TextAsset _textAsset, int _id)
+    {
+        dialogIndex = _id;
+        ReadText(_textAsset);
+        dialogUI.SetActive(true);
+        ShowDiaLogRow();
     }
 
     public void ReadText(TextAsset _textAsset)
@@ -89,6 +95,7 @@ public class DiaLogManager : MonoBehaviour
         Debug.Log("读取成功");
     }
 
+    public void SetDialogTextId(int _val) => dialogIndex = _val;
     public void SetTextSpeed(string _val) => textSpeed = float.Parse(_val);
     public void SetCorruptionRate(string _val) => corruptionRate = float.Parse(_val);
 
@@ -146,6 +153,8 @@ public class DiaLogManager : MonoBehaviour
         }
         else if (cells[0] == "END" && int.Parse(cells[1]) == dialogIndex)
         {
+            dialogUI.SetActive(false);
+            //TODO:待完成最后跳转参数的输出
             Debug.Log("剧情结束");//这里结束
         }
         else Debug.LogError("未找到对应对话文本");
