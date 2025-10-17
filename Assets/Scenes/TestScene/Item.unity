@@ -172,7 +172,7 @@ MonoBehaviour:
   allCursorsos:
   - {fileID: 11400000, guid: cd053221cab271b4aa70b68e6fed2e23, type: 2}
   - {fileID: 11400000, guid: 4f22a05cbe8a11b43a991e7309ee2928, type: 2}
-  saveConfig: {fileID: 0}
+  saveConfig: {fileID: 11400000, guid: 04ac5b7e14859234b9ec3634db9e779e, type: 2}
   defaultCursorType: 0
   DiaLogManager: {fileID: 860684343}
 --- !u!1 &433523605
@@ -1371,7 +1371,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1788541894
 MonoBehaviour:
   m_ObjectHideFlags: 0

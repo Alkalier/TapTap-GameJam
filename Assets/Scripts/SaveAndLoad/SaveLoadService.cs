@@ -23,6 +23,7 @@ public class SaveLoadService
     public void Initialize(SaveConfig _saveConfig)
     {
         saveConfig = _saveConfig;
+        Directory.CreateDirectory(saveConfig.SaveRootPath);
     }
 
     #region 保存功能
@@ -261,7 +262,7 @@ public class SaveLoadService
             saveTime = DateTime.Now,
             gameStateData = GatherGameStateData(),
             backpackData = GatherBackpackData(),
-            flagData = GatherFlagData(),
+            // flagData = GatherFlagData(),
             sceneData = GatherSceneData(),
             apData = GatherAPData()
         };
@@ -282,7 +283,7 @@ public class SaveLoadService
         ApplyBackpackData(saveData.backpackData);
         
         // 示例：恢复旗帜状态
-        ApplyFlagData(saveData.flagData);
+        // ApplyFlagData(saveData.flagData);
         
         // 示例：恢复场景
         ApplySceneData(saveData.sceneData);
@@ -293,7 +294,7 @@ public class SaveLoadService
     
     #endregion
     
-    #region 数据收集方法（需要根据实际游戏系统实现）
+    #region 数据收集方法
     
     private GameStateData GatherGameStateData()
     {
@@ -364,7 +365,7 @@ public class SaveLoadService
     
     #endregion
     
-    #region 数据应用方法（需要根据实际游戏系统实现）
+    #region 数据应用方法
     
     private void ApplyGameStateData(GameStateData data)
     {
