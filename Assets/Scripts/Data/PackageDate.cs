@@ -2,22 +2,22 @@ using System.Collections.Generic;
 using Unity.VisualScripting.ReorderableList;
 using UnityEngine;
 
-public class PackageLocalData
+public class PackageData
 {
-    public static PackageLocalData _instance;
-    public static PackageLocalData Instance
+    public static PackageData _instance;
+    public static PackageData Instance
     {
         get
         {
             if (_instance == null)
             {
-                _instance = new PackageLocalData();
+                _instance = new PackageData();
             }
             return _instance;
         }
     }
 
-    public List<PackageLocalItem> items;
+    public List<PackageItem> items = new List<PackageItem>();
 
     public bool AddItem(int _id)
     {
@@ -29,7 +29,7 @@ public class PackageLocalData
                 return true;
             }
         }
-        PackageLocalItem newitem = new PackageLocalItem();
+        PackageItem newitem = new PackageItem();
         newitem.id = _id;
         newitem.num = 1;
         newitem.isNew = true;
@@ -37,7 +37,7 @@ public class PackageLocalData
         return true;
     }
 
-    public PackageLocalItem GetItem(int _id)
+    public PackageItem GetItem(int _id)
     {
         foreach (var item in items)
         {
@@ -51,12 +51,12 @@ public class PackageLocalData
         return null;
     }
 
-    public bool DeleteItem(PackageLocalItem _item)
+    public bool DeleteItem(PackageItem _item)
     {
         return items.Remove(_item);
     }
 
-    public bool ReduceItem(PackageLocalItem _item, int _num)
+    public bool ReduceItem(PackageItem _item, int _num)
     {
         foreach (var item in items)
         {
@@ -82,7 +82,7 @@ public class PackageLocalData
         PlayerPrefs.Save();
     }
 
-    public List<PackageLocalItem> LoadPackage()
+    public List<PackageItem> LoadPackage()
     {
         if (items != null)
         {
@@ -91,19 +91,19 @@ public class PackageLocalData
         if (PlayerPrefs.HasKey("PackageLocalDate"))
         {
             string inventoryJson = PlayerPrefs.GetString("PackageLocalDate");
-            PackageLocalData packageLocalData = JsonUtility.FromJson<PackageLocalData>(inventoryJson);
+            PackageData packageLocalData = JsonUtility.FromJson<PackageData>(inventoryJson);
             items = packageLocalData.items;
             return items;
         }
         else
         {
-            items = new List<PackageLocalItem>();
+            items = new List<PackageItem>();
             return items;
         }
     }
 }
 
-public class PackageLocalItem
+public class PackageItem
 {
     public int id;
     public int num;
