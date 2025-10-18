@@ -11,9 +11,9 @@ public struct SaveData
     public string triggerReason;
     
     [Header("游戏数据")]
-    public FlagData flagData;
+    public List<string> flagData;
     public APData apData;
-    public BackpackData backpackData;
+    public List<PackageItemDate> packageData;
     public SceneData sceneData;
     public GameStateData gameStateData;
     
@@ -27,38 +27,12 @@ public struct SaveData
             saveId = id,
             saveTime = DateTime.Now,
             triggerReason = reason,
-            flagData = new FlagData(),
+            flagData = new List<string>(),
             apData = new APData(),
-            backpackData = new BackpackData(),
+            packageData = new List<PackageItemDate>(),
             sceneData = new SceneData(),
             gameStateData = new GameStateData()
         };
-    }
-}
-
-// 旗帜数据
-[System.Serializable]
-public struct FlagData
-{
-    public List<string> triggeredFlags;
-    public Dictionary<string, bool> flagStates;
-    public Dictionary<string, int> flagCounters;
-    
-    public void SetFlag(string flagName, bool state)
-    {
-        flagStates ??= new Dictionary<string, bool>();
-        flagStates[flagName] = state;
-        
-        if (state && !triggeredFlags.Contains(flagName))
-        {
-            triggeredFlags ??= new List<string>();
-            triggeredFlags.Add(flagName);
-        }
-    }
-    
-    public bool GetFlag(string flagName)
-    {
-        return flagStates != null && flagStates.ContainsKey(flagName) && flagStates[flagName];
     }
 }
 
@@ -69,58 +43,6 @@ public struct APData
     public int currentAP;
     public int maxAP;
     public bool canApBreakMax;
-}
-
-// 背包数据
-[System.Serializable]
-public struct BackpackData
-{
-    public List<BackpackItem> items;
-    public int maxCapacity;
-    public int currency;
-    
-    public bool AddItem(string itemId, int quantity = 1)
-    {
-        items ??= new List<BackpackItem>();
-        
-        var existingItem = items.Find(item => item.itemId == itemId);
-        if (existingItem.itemId != null)
-        {
-            existingItem.quantity += quantity;
-            return true;
-        }
-        else if (items.Count < maxCapacity)
-        {
-            items.Add(new BackpackItem { itemId = itemId, quantity = quantity });
-            return true;
-        }
-        
-        return false;
-    }
-    
-    public bool RemoveItem(string itemId, int quantity = 1)
-    {
-        var existingItem = items.Find(item => item.itemId == itemId);
-        if (existingItem.itemId != null && existingItem.quantity >= quantity)
-        {
-            existingItem.quantity -= quantity;
-            if (existingItem.quantity <= 0)
-            {
-                items.Remove(existingItem);
-            }
-            return true;
-        }
-        return false;
-    }
-}
-
-// 物品结构
-[System.Serializable]
-public struct BackpackItem
-{
-    public string itemId;
-    public int quantity;
-    public string customData; // 用于存储额外的物品数据
 }
 
 // 场景数据

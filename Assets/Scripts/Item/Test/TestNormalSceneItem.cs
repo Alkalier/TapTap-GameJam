@@ -18,8 +18,10 @@ public class TestNormalSceneItem : NormalSceneItem
     private void TestInteract()
     {
         int ap = GameDataManager.GetCurrentAp();
-        
-        Debug.Log($"行动成功！当前AP点数：{ap}");
+        GameContext.Instance.SaveLoadService.LoadAutoSave(1);
+
+        Debug.Log($"{GameContext.Instance.PackageService.GetPackageItemCount()}, {GameDataManager.GetCurrentAp()}");
+        // Debug.Log($"行动成功！当前AP点数：{ap}");
     }
     protected override void Update()
     {

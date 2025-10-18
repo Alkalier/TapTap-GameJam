@@ -72,24 +72,24 @@ public class FlagService
     }
 
     // 存档：导出所有Flag的状态
-    public Dictionary<string, bool> SaveFlags()
+    public List<string> SaveFlags()
     {
-        var saveData = new Dictionary<string, bool>();
+        var saveData = new List<string>();
         foreach (var (id, flag) in _flags)
         {
             if (_flagMap[flag]) // 只保存已达成的（默认未达成，可省略）
-                saveData[id] = true;
+                saveData.Add(id);
         }
         return saveData;
     }
 
     // 读档：恢复Flag状态
-    public void LoadFlags(Dictionary<string, bool> saveData)
+    public void LoadFlags(List<string> saveData)
     {
         ResetAll();
-        foreach (var (id, isReached) in saveData)
+        foreach (var id in saveData)
         {
-            if (_flags.TryGetValue(id, out var flag) && isReached)
+            if (_flags.TryGetValue(id, out var flag))
             {
                 _flagMap[flag] = true;
             }

@@ -240,16 +240,26 @@ public class SaveLoadService
     /// </summary>
     private int GetNextAutoSaveSlot()
     {
-        // 简单的循环覆盖逻辑
+        int oldestSlot = 0;
+        DateTime oldestTime = DateTime.MaxValue;
         for (int i = 0; i < saveConfig.MaxAutoSaveCount; i++)
         {
             string filePath = Path.Combine(saveConfig.SaveRootPath, saveConfig.GetAutoSaveFileName(i));
             if (!File.Exists(filePath))
                 return i;
+            else
+            {
+                DateTime lastWriteTime = File.GetLastWriteTime(filePath);
+                if (lastWriteTime < oldestTime)
+                {
+                    oldestTime = lastWriteTime;
+                    oldestSlot = i;
+                }
+            }
         }
         
         // 如果所有槽位都有存档，覆盖最旧的一个
-        return 0;
+        return oldestSlot;
     }
     
     /// <summary>
@@ -261,8 +271,8 @@ public class SaveLoadService
         {
             saveTime = DateTime.Now,
             gameStateData = GatherGameStateData(),
-            backpackData = GatherBackpackData(),
-            // flagData = GatherFlagData(),
+            packageData = GatherBackpackData(),
+            flagData = GatherFlagData(),
             sceneData = GatherSceneData(),
             apData = GatherAPData()
         };
@@ -280,10 +290,10 @@ public class SaveLoadService
         ApplyGameStateData(saveData.gameStateData);
         
         // 示例：恢复背包
-        ApplyBackpackData(saveData.backpackData);
+        ApplyBackpackData(saveData.packageData);
         
         // 示例：恢复旗帜状态
-        // ApplyFlagData(saveData.flagData);
+        ApplyFlagData(saveData.flagData);
         
         // 示例：恢复场景
         ApplySceneData(saveData.sceneData);
@@ -310,37 +320,23 @@ public class SaveLoadService
         };
     }
     
-    private BackpackData GatherBackpackData()
+    private List<PackageItemDate> GatherBackpackData()
     {
         // 从背包系统获取数据
-        // 示例实现：
-        var backpack = new BackpackData
-        {
-            maxCapacity = 20,
-            currency = 150,
-            items = new List<BackpackItem>()
-        };
-        
-        backpack.AddItem("health_potion", 3);
-        backpack.AddItem("key_001", 1);
-        
+        var backpack = GameContext.Instance.PackageService.SavePackage();
         return backpack;
     }
     
-    private FlagData GatherFlagData()
+    private List<string> GatherFlagData()
     {
         // 从旗帜系统获取数据
-        // 示例实现：
-        var flagData = new FlagData();
-        flagData.SetFlag("met_old_man", true);
-        flagData.SetFlag("found_secret_path", false);
+        var flagData = GameContext.Instance.FlagService.SaveFlags();
         return flagData;
     }
     
     private SceneData GatherSceneData()
     {
         // 从场景管理器获取数据
-        // 示例实现：
         var sceneData = new SceneData
         {
             currentSceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,
@@ -373,22 +369,17 @@ public class SaveLoadService
         Debug.Log($"恢复游戏状态: 第{data.currentDay}天，目标: {data.currentObjective}");
     }
     
-    private void ApplyBackpackData(BackpackData data)
+    private void ApplyBackpackData(List<PackageItemDate> data)
     {
         // 应用到背包系统
-        Debug.Log($"恢复背包: {data.items?.Count ?? 0}个物品，货币: {data.currency}");
+        GameContext.Instance.PackageService.LoadPackage(data);
+        Debug.Log($"恢复背包: {data.Count}个物品");
     }
     
-    private void ApplyFlagData(FlagData data)
+    private void ApplyFlagData(List<string> data)
     {
         // 应用到旗帜系统
-        if (data.triggeredFlags != null)
-        {
-            foreach (var flag in data.triggeredFlags)
-            {
-                Debug.Log($"恢复旗帜: {flag}");
-            }
-        }
+        GameContext.Instance.FlagService.LoadFlags(data);
     }
     
     private void ApplySceneData(SceneData data)
@@ -404,6 +395,9 @@ public class SaveLoadService
     private void ApplyAPData(APData data)
     {
         // 应用到行动点系统
+        GameDataManager.SetApBreakMax(data.canApBreakMax);
+        GameDataManager.SetCurrentAp(data.currentAP);
+        GameDataManager.SetMaxAp(data.maxAP);
         Debug.Log($"恢复行动点: {data.currentAP}/{data.maxAP}");
     }
     
