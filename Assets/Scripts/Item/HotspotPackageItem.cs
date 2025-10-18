@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public abstract class HotspotInventoryItem : InventoryItem
+public abstract class HotspotPackageItem : PackageItem
 {
     public List<UseState> useStates;
 

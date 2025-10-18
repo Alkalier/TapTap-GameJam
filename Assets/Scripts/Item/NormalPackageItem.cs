@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public abstract class NormalInventoryItem : InventoryItem
+public abstract class NormalPackageItem : PackageItem
 {
     [Header("描述文本")]
     [TextArea] public string examineText;

@@ -5,12 +5,10 @@ using UnityEngine.Events;
 public class TestNormalSceneItem : NormalSceneItem
 {
     float times = 0;
-    protected override void Init()
-    {
-        InitializeInteract();
-        
-    }
 
+    /// <summary>
+    /// 初始化OnInteract事件
+    /// </summary>
     protected override void InitializeInteract()
     {
         OnInteract.AddListener(TestInteract);

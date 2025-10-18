@@ -7,12 +7,17 @@ public class GameContext : MonoBehaviour
     public static GameContext Instance { get; private set; }
 
     // 在Inspector中配置所有Flag的SO资源
+    [Header("旗帜配置")]
     [SerializeField] private List<Flag> allFlags;
+    [Header("光标配置")]
     [SerializeField] private List<CursorSO> allCursorsos;
     [SerializeField] private CursorType defaultCursorType = CursorType.Default;
+    [Header("物品配置")]
+    [SerializeField] private List<Item> allSceneItems;
+    [SerializeField] private List<Item> allBackpackItems;
     public FlagService FlagService { get; private set; }
     public CursorService CursorService{ get; private set; }
-
+    public ItemService ItemService { get; private set; }
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -25,8 +30,8 @@ public class GameContext : MonoBehaviour
 
         InitFlagService();
         InitCursorService();
+        InitItemService();
     }
-
     // 初始化FlagService
     private void InitFlagService()
     {
@@ -37,6 +42,11 @@ public class GameContext : MonoBehaviour
     private void InitCursorService()
     {
         CursorService = new CursorService();
-        CursorService.Initialize(allCursorsos,defaultCursorType);
+        CursorService.Initialize(allCursorsos, defaultCursorType);
+    }
+    private void InitItemService()
+    {
+        ItemService = new ItemService();
+        ItemService.Initialize(allSceneItems, allBackpackItems);
     }
 }

@@ -2,17 +2,20 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-public abstract class InventoryItem : MonoBehaviour
+public abstract class PackageItem : Item
 {
     public ItemData itemData;
     public int stackSize = 1;
     public bool canUse;
     public bool consumeOnUse;
+    protected CursorService cursorService;
     
     protected FlagService flagService;
     protected virtual void Start()
     {
         flagService = GameContext.Instance.FlagService;
+        cursorService = GameContext.Instance.CursorService;
+        itemId = itemData.itemId;
         Init();
     }
     public abstract string Examine();
