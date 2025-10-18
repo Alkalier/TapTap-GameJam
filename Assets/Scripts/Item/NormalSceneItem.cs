@@ -11,21 +11,16 @@ public abstract class NormalSceneItem : SceneItem
     protected override void Init()
     {
         EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateState);
+        InitializeInteract();
     }
     protected override void Update()
     {
         base.Update();
     }
-    public override void UpdateState()
+    protected override void UpdateState()
     {
         if (isInteractable) return;
-        foreach (var flag in flagConditions)
-        {
-            if (!flagService.IsReached(flag))
-            {
-                return;
-            }
-        }
+        if (!IsFlagReached()) return;
         isInteractable = true;
     }
     public override void Interact()
@@ -39,9 +34,18 @@ public abstract class NormalSceneItem : SceneItem
             return;
         }
         OnInteract?.Invoke();
+
+        
+        if(isPickable)
+        {
+            //TODO:进入背包
+
+
+            
+        }
     }
 
-    public virtual bool IsFlagReached()
+    protected override bool IsFlagReached()
     {
         foreach (var flag in flagConditions)
         {

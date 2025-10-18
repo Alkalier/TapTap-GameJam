@@ -6,21 +6,35 @@ using UnityEngine.Events;
 public abstract class HotspotSceneItem : SceneItem
 {
     public List<int> ConsumeAps;
-    protected List<UnityEvent> OnInteracts;
-    public List<List<Flag>> flagConditions;
+    protected List<UnityEvent> OnInteracts = new List<UnityEvent>();
+    public List<FlagSubList> flagConditions;
     protected int currentState = 0;
-    public override void UpdateState()
+    protected override void Init()
     {
-        foreach (var flag in flagConditions[currentState])
+        EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateState);
+        InitializeState();
+        InitializeInteracts();
+    
+    }
+    protected override void UpdateState()
+    {
+        while (currentState < flagConditions.Count)
+        {
+            if (!IsFlagReached()) return;
+            Debug.Log($"物品 {itemData.itemName}状态已切换至第{++currentState + 1}阶段");
+        }
+    }
+    protected override bool IsFlagReached()
+    {
+        foreach (var flag in flagConditions[currentState].flags)
         {
             if (!flagService.IsReached(flag))
             {
                 Debug.Log($"有条件未达成，无法切换物品{itemData.itemName}状态");
-                return;
+                return false;
             }
         }
-        Debug.Log($"物品 {itemData.itemName}状态已切换至第{++currentState}阶段");
-        return;
+        return true;
     }
     public override void Interact()
     {
@@ -33,6 +47,15 @@ public abstract class HotspotSceneItem : SceneItem
             return;
         }
         OnInteracts[currentState]?.Invoke();
+
+        
+        if(isPickable)
+        {
+            //TODO:进入背包
+
+
+            
+        }
     }
     
     protected virtual void InitializeState()
@@ -40,14 +63,13 @@ public abstract class HotspotSceneItem : SceneItem
         currentState = 0;
         while(currentState < flagConditions.Count)
         {
-            foreach (var flag in flagConditions[currentState])
+            foreach (var flag in flagConditions[currentState].flags)
             {
                 if (!flagService.IsReached(flag)) return;
             }
             currentState++;
         }
     }
-
     protected abstract void InitializeInteracts();
-    protected abstract void InitializeConditions();
+
 }

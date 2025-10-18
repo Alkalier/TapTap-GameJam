@@ -66,6 +66,7 @@ public class FlagService
         {
             _flagMap[flag] = true;
             EventCenter.Broadcast(GameEvents.OnFlagChanged);
+            Debug.Log($"旗帜{flag}已达成");
         }
     }
 

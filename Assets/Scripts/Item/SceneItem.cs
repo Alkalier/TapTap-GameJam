@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public abstract class SceneItem : MonoBehaviour
+public abstract class SceneItem : Item
 {
     [Header("基础设置")]
     public ItemData itemData;
     public bool isInteractable = true;
     public bool isPickable = true;
     public bool destoryOnPickup = true;
-    
+
     [Header("缩放设置")]
     public float scaleMultiplier = 1.05f;
     public float scaleSpeed = 10f;
@@ -47,18 +47,18 @@ public abstract class SceneItem : MonoBehaviour
             targetScale = originalScale;
             isHovering = false;
         }
-        if(cursorOnHover)
+        if (cursorOnHover)
         {
             cursorService.SetCursor(lastCursorType);
         }
-        
+
     }
-    
+
     protected virtual void Start()
     {
         flagService = GameContext.Instance.FlagService;
         cursorService = GameContext.Instance.CursorService;
-
+        itemId = itemData.itemId;
         Init();
         originalScale = transform.localScale;
     }
@@ -74,8 +74,8 @@ public abstract class SceneItem : MonoBehaviour
         if (Vector3.Distance(transform.localScale, targetScale) > 0.001f)
         {
             transform.localScale = Vector3.Lerp(
-                transform.localScale, 
-                targetScale, 
+                transform.localScale,
+                targetScale,
                 Time.deltaTime * scaleSpeed
             );
         }
@@ -85,21 +85,21 @@ public abstract class SceneItem : MonoBehaviour
         }
     }
     // 鼠标进入物体时
-    private void OnMouseEnter()
+    protected virtual void OnMouseEnter()
     {
         if (!isInteractable) return;
         OnHover();
     }
 
     // 鼠标离开物体时
-    private void OnMouseExit()
+    protected virtual void OnMouseExit()
     {
         if (!isInteractable) return;
         OnExit();
     }
 
     // 鼠标点击时触发交互
-    private void OnMouseDown()
+    protected virtual void OnMouseDown()
     {
         if (isInteractable)
         {
@@ -116,10 +116,10 @@ public abstract class SceneItem : MonoBehaviour
         if (destoryOnPickup) Destroy(gameObject);
         else gameObject.SetActive(false);
     }
-
     public UnityEvent OnPickup;
-    
-    public abstract void UpdateState();
+
+    protected abstract void UpdateState();
     public abstract void Interact();
     protected abstract void Init();
+    protected abstract bool IsFlagReached();
 }

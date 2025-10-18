@@ -5,11 +5,10 @@ using UnityEngine.Events;
 public class TestNormalSceneItem : NormalSceneItem
 {
     float times = 0;
-    protected override void Init()
-    {
-        InitializeInteract();
-    }
 
+    /// <summary>
+    /// 初始化OnInteract事件
+    /// </summary>
     protected override void InitializeInteract()
     {
         OnInteract.AddListener(TestInteract);
@@ -19,10 +18,6 @@ public class TestNormalSceneItem : NormalSceneItem
     private void TestInteract()
     {
         int ap = GameDataManager.GetCurrentAp();
-        // GameContext.Instance.PackageService.AddItem(1, 2);
-        // GameContext.Instance.FlagService.Reach("Test");
-        // GameContext.Instance.DiaLogManager.StartDialog(GameContext.Instance.DiaLogManager.dialogDataFile, 0);
-        GameContext.Instance.SaveLoadService.LoadAutoSave(2);
         
         Debug.Log($"行动成功！当前AP点数：{ap}");
     }
