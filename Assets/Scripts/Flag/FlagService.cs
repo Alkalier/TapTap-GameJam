@@ -56,6 +56,7 @@ public class FlagService
         if (_flags.TryGetValue(flagId, out var flag) && !_flagMap[flag])
         {
             _flagMap[flag] = true;
+            Debug.Log($"旗帜{flag}已达成");
             EventCenter.Broadcast(GameEvents.OnFlagChanged);
         }
     }
@@ -66,7 +67,7 @@ public class FlagService
         {
             _flagMap[flag] = true;
             EventCenter.Broadcast(GameEvents.OnFlagChanged);
-            Debug.Log($"旗帜{flag}已达成");
+            Debug.Log($"旗帜{flag.FlagId}已达成");
         }
     }
 

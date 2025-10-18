@@ -9,7 +9,7 @@ public static class GameDataManager
     private static int _currentAP = 10;
     private static int _maxAP = 10;
     private static bool _canApBreakMax = false;
-
+    private static string _currentItemID;
     public static int GetCurrentAp()
     {
         return _currentAP;
@@ -48,7 +48,17 @@ public static class GameDataManager
     {
         _canApBreakMax = canApBreakMax;
     }
-
-
+    public static void SetCurrentItemID(string useItemID)
+    {
+        _currentItemID = useItemID;
+    }
+    public static string GetCurrentItemID()
+    {
+        return _currentItemID;
+    }
+    public static void ResetCurrentItemID()
+    {
+        _currentItemID = "";
+    }
 
 }

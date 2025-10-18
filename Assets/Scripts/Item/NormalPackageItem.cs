@@ -10,10 +10,13 @@ public abstract class NormalPackageItem : PackageItem
     [Header("使用设置")]
     [TextArea] public string useSuccessText;
     [TextArea] public string useFailedText;
-    protected UnityEvent OnUse;
+    protected UnityEvent OnUse = new UnityEvent();
     public List<Flag> flagConditions;
     public int consumeAp;
-
+    /// <summary>
+    /// 使用该物品，绑定到UI事件
+    /// </summary>
+    /// <returns></returns>
     public override bool Use()
     {
         if (!canUse)
@@ -24,7 +27,7 @@ public abstract class NormalPackageItem : PackageItem
             return false;
         }
         //TODO:UI显示使用成功文本
-        
+
         if (!GameDataManager.DecreaseCurrentAp(consumeAp))
         {
             Debug.Log("AP不足，行动失败！");
@@ -42,24 +45,36 @@ public abstract class NormalPackageItem : PackageItem
         }
         return true;
     }
-    public override bool UpdateUseState()
+    protected override void Init()
     {
-        if (canUse) return false;
+        EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateUseState);
+        InitializeUse();
+    }
+    public override void UpdateUseState()
+    {
+        if (canUse) return;
         foreach (var flag in flagConditions)
         {
-            if (!flagService.IsReached(flag)) return false;
+            if (!flagService.IsReached(flag)) return;
         }
         canUse = true;
-        return false;
+        return;
     }
-    public override bool UpdateState()
+    public override void UpdateState()
     {
-        return false;
+        return;
     }
-    public override string Examine()
+    public override void Examine()
     {
-        return examineText;
+        if(hoverTime >= examineTime)
+        {
+            //TODO:调用UI接口，传入examineText，显示介绍
+
+            Debug.Log("展示介绍");
+
+        }
     }
-    
+
     protected abstract void InitializeUse();
+    
 }
