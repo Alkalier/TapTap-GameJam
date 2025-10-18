@@ -15,6 +15,7 @@ public class GameContext : MonoBehaviour
     public FlagService FlagService { get; private set; }
     public CursorService CursorService { get; private set; }
     public SaveLoadService SaveLoadService { get; private set; }
+    public PackageService PackageService { get; private set; }
 
     private void Awake()
     {
@@ -29,6 +30,7 @@ public class GameContext : MonoBehaviour
         InitFlagService();
         InitCursorService();
         InitSaveLoadService();
+        InitPackageService();
     }
 
     // 初始化FlagService
@@ -43,10 +45,15 @@ public class GameContext : MonoBehaviour
         CursorService = new CursorService();
         CursorService.Initialize(allCursorsos, defaultCursorType);
     }
-    
+
     private void InitSaveLoadService()
     {
         SaveLoadService = new SaveLoadService();
         SaveLoadService.Initialize(saveConfig);
+    }
+
+    private void InitPackageService()
+    {
+        PackageService = new PackageService();
     }
 }

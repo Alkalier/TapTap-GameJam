@@ -19,8 +19,10 @@ public class TestNormalSceneItem : NormalSceneItem
     private void TestInteract()
     {
         int ap = GameDataManager.GetCurrentAp();
-        GameContext.Instance.DiaLogManager.StartDialog(GameContext.Instance.DiaLogManager.dialogDataFile, 0);
-        GameContext.Instance.SaveLoadService.AutoSave();
+        // GameContext.Instance.PackageService.AddItem(1, 2);
+        // GameContext.Instance.FlagService.Reach("Test");
+        // GameContext.Instance.DiaLogManager.StartDialog(GameContext.Instance.DiaLogManager.dialogDataFile, 0);
+        GameContext.Instance.SaveLoadService.LoadAutoSave(2);
         
         Debug.Log($"行动成功！当前AP点数：{ap}");
     }

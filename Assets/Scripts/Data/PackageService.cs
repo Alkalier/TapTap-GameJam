@@ -1,37 +1,25 @@
+using System;
 using System.Collections.Generic;
 using Unity.VisualScripting.ReorderableList;
 using UnityEngine;
 
-public class PackageData
+public class PackageService
 {
-    public static PackageData _instance;
-    public static PackageData Instance
-    {
-        get
-        {
-            if (_instance == null)
-            {
-                _instance = new PackageData();
-            }
-            return _instance;
-        }
-    }
-
     public List<PackageItem> items = new List<PackageItem>();
 
-    public bool AddItem(int _id)
+    public bool AddItem(int _id, int _num = 1)
     {
         foreach (var item in items)
         {
             if (item.id == _id)
             {
-                item.num++;
+                item.num += _num;
                 return true;
             }
         }
         PackageItem newitem = new PackageItem();
         newitem.id = _id;
-        newitem.num = 1;
+        newitem.num = _num;
         newitem.isNew = true;
         items.Add(newitem);
         return true;
@@ -56,16 +44,16 @@ public class PackageData
         return items.Remove(_item);
     }
 
-    public bool ReduceItem(PackageItem _item, int _num)
+    public bool ReduceItem(int _id, int _num)
     {
         foreach (var item in items)
         {
-            if (item.id == _item.id)
+            if (item.id == _id)
             {
                 if (item.num >= _num)
                 {
                     item.num -= _num;
-                    if (item.num == 0) DeleteItem(_item);
+                    if (item.num == 0) DeleteItem(item);
                     return true;
                 }
                 else return false;
@@ -75,34 +63,22 @@ public class PackageData
         return false;
     }
 
-    public void SavePackage()
+    public List<PackageItem> SavePackage()
     {
-        string inventoryJson = JsonUtility.ToJson(this);
-        PlayerPrefs.SetString("PackageLocalDate", inventoryJson);
-        PlayerPrefs.Save();
+        return items;
     }
 
-    public List<PackageItem> LoadPackage()
+    public void LoadPackage(List<PackageItem> _items)
     {
-        if (items != null)
+        items.Clear();
+        foreach (var item in _items)
         {
-            return items;
-        }
-        if (PlayerPrefs.HasKey("PackageLocalDate"))
-        {
-            string inventoryJson = PlayerPrefs.GetString("PackageLocalDate");
-            PackageData packageLocalData = JsonUtility.FromJson<PackageData>(inventoryJson);
-            items = packageLocalData.items;
-            return items;
-        }
-        else
-        {
-            items = new List<PackageItem>();
-            return items;
+            items.Add(item);
         }
     }
 }
 
+[Serializable]
 public class PackageItem
 {
     public int id;
