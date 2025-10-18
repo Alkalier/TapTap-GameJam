@@ -11,6 +11,7 @@ public class GameContext : MonoBehaviour
     [SerializeField] private List<Flag> allFlags;
     [Header("光标配置")]
     [SerializeField] private List<CursorSO> allCursorsos;
+    [SerializeField] private SaveConfig saveConfig;
     [SerializeField] private CursorType defaultCursorType = CursorType.Default;
     [Header("物品配置")]
     [SerializeField] private List<Item> allSceneItems;
@@ -18,6 +19,9 @@ public class GameContext : MonoBehaviour
     public FlagService FlagService { get; private set; }
     public CursorService CursorService{ get; private set; }
     public ItemService ItemService { get; private set; }
+    [SerializeField] public DiaLogManager DiaLogManager;
+    public SaveLoadService SaveLoadService { get; private set; }
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -31,6 +35,7 @@ public class GameContext : MonoBehaviour
         InitFlagService();
         InitCursorService();
         InitItemService();
+        InitSaveLoadService();
     }
     // 初始化FlagService
     private void InitFlagService()
@@ -48,5 +53,10 @@ public class GameContext : MonoBehaviour
     {
         ItemService = new ItemService();
         ItemService.Initialize(allSceneItems, allBackpackItems);
+    
+    private void InitSaveLoadService()
+    {
+        SaveLoadService = new SaveLoadService();
+        SaveLoadService.Initialize(saveConfig);
     }
 }

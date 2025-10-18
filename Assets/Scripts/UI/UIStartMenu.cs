@@ -1,42 +1,27 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UIStartMenu : UIPanel
+public class UIStartMenu : MonoBehaviour
 {
-    [SerializeField] private Button startButton;
-    [SerializeField] private Button quitButton;
-    [SerializeField] private Button settingButton;
+    [Header("按钮绑定")]
+    [SerializeField] private Button startBtn;
+    [SerializeField] private Button settingBtn;
+    [SerializeField] private Button quitBtn;
 
-    public override void Init() 
+    private void Awake()
     {
-        base.Init();
-        startButton.onClick.AddListener(OnStartGame);
-        quitButton.onClick.AddListener(OnQuitGame);
+        startBtn.onClick.AddListener(OnStartGameClicked);
+        quitBtn.onClick.AddListener(OnQuitClicked);
     }
 
-    private void OnStartGame()
+    private void OnStartGameClicked()
     {
-        SceneController.instance.LoadSceneWithLoading("");
-        OnHide();
+        SceneController.instance.LoadSceneWithLoading("GameScene");
+        gameObject.SetActive(false);
     }
 
-    private void OnSetting() 
+    private void OnQuitClicked()
     {
-
-    }
-
-    private void OnQuitGame() 
-    {
-        SceneController.instance.QuitGame();
-    }
-
-    protected override void OnDestroy() 
-    { 
-        base.OnDestroy(); 
-        startButton.onClick.RemoveListener(OnStartGame);
-        quitButton.onClick.RemoveListener(OnQuitGame);
-        settingButton.onClick.RemoveListener(OnSetting);
+        UIManager.ShowFailTip("确定要退出吗？（按ESC取消）");
     }
 }

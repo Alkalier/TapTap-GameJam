@@ -18,6 +18,11 @@ public static class GameDataManager
     {
         return _maxAP;
     }
+
+    public static bool GetCanApBreakMax()
+    {
+        return _canApBreakMax;
+    }
     public static bool DecreaseCurrentAp(int ap)
     {
         if (ap > _currentAP) return false;
