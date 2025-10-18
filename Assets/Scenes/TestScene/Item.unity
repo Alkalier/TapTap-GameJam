@@ -1488,7 +1488,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemData: {fileID: 11400000, guid: 99a99f7614ab1944e8008d0e6a8d0607, type: 2}
-  isInteractable: 0
+  isInteractable: 1
   isPickable: 1
   destoryOnPickup: 1
   scaleMultiplier: 1.05
