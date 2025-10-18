@@ -53,6 +53,7 @@ public class GameContext : MonoBehaviour
     {
         ItemService = new ItemService();
         ItemService.Initialize(allSceneItems, allBackpackItems);
+    }
     
     private void InitSaveLoadService()
     {

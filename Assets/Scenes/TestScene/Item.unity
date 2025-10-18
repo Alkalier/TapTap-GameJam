@@ -174,9 +174,69 @@ MonoBehaviour:
   allCursorsos:
   - {fileID: 11400000, guid: cd053221cab271b4aa70b68e6fed2e23, type: 2}
   - {fileID: 11400000, guid: 4f22a05cbe8a11b43a991e7309ee2928, type: 2}
+  saveConfig: {fileID: 11400000, guid: 04ac5b7e14859234b9ec3634db9e779e, type: 2}
   defaultCursorType: 0
   allSceneItems: []
   allBackpackItems: []
+  DiaLogManager: {fileID: 231938504}
+--- !u!1 &231938503
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 231938505}
+  - component: {fileID: 231938504}
+  m_Layer: 0
+  m_Name: DialogManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &231938504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 231938503}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ec5216d4b40aee4388d0cfd543474be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dialogDataFile: {fileID: 0}
+  image: {fileID: 0}
+  nameText: {fileID: 0}
+  dialogText: {fileID: 0}
+  sprites: []
+  dialogIndex: 0
+  dialogRows: []
+  dialogUI: {fileID: 0}
+  next: {fileID: 0}
+  optionButton: {fileID: 0}
+  buttonGroup: {fileID: 0}
+  effectManager: {fileID: 0}
+  textSpeed: 0.05
+  corruptionChars: '!@#$%^&*()_+-=[]{}|;:,.<>?/~`'
+--- !u!4 &231938505
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 231938503}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.1333236, y: 0.19112474, z: 0.29174355}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &583832710
 GameObject:
   m_ObjectHideFlags: 0
@@ -657,3 +717,4 @@ SceneRoots:
   - {fileID: 909138013456813604}
   - {fileID: 40501972}
   - {fileID: 1880422554}
+  - {fileID: 231938505}

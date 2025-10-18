@@ -17,7 +17,7 @@ public class PackageData
         }
     }
 
-    public List<PackageItem> items = new List<PackageItem>();
+    public List<PackageItemData> items = new List<PackageItemData>();
 
     public bool AddItem(int _id)
     {
@@ -29,7 +29,7 @@ public class PackageData
                 return true;
             }
         }
-        PackageItem newitem = new PackageItem();
+        PackageItemData newitem = new PackageItemData();
         newitem.id = _id;
         newitem.num = 1;
         newitem.isNew = true;
@@ -37,7 +37,7 @@ public class PackageData
         return true;
     }
 
-    public PackageItem GetItem(int _id)
+    public PackageItemData GetItem(int _id)
     {
         foreach (var item in items)
         {
@@ -51,12 +51,12 @@ public class PackageData
         return null;
     }
 
-    public bool DeleteItem(PackageItem _item)
+    public bool DeleteItem(PackageItemData _item)
     {
         return items.Remove(_item);
     }
 
-    public bool ReduceItem(PackageItem _item, int _num)
+    public bool ReduceItem(PackageItemData _item, int _num)
     {
         foreach (var item in items)
         {
@@ -82,7 +82,7 @@ public class PackageData
         PlayerPrefs.Save();
     }
 
-    public List<PackageItem> LoadPackage()
+    public List<PackageItemData> LoadPackage()
     {
         if (items != null)
         {
@@ -97,13 +97,13 @@ public class PackageData
         }
         else
         {
-            items = new List<PackageItem>();
+            items = new List<PackageItemData>();
             return items;
         }
     }
 }
 
-public class PackageItem
+public class PackageItemData
 {
     public int id;
     public int num;
