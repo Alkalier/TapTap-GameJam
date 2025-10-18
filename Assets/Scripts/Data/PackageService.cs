@@ -1,14 +1,33 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using Unity.VisualScripting.ReorderableList;
 using UnityEngine;
 
 public class PackageService
 {
-    public List<PackageItem> items = new List<PackageItem>();
+    private List<PackageItemDate> items = new List<PackageItemDate>();
+    private int packageSize = 10;
+
+    public void SetPackageSize(int _val) => packageSize = _val;
+
+    public int GetPackageSize()
+    {
+        return packageSize;
+    }
+
+    public int GetPackageItemCount()
+    {
+        return items.Count;
+    }
 
     public bool AddItem(int _id, int _num = 1)
     {
+        if (items.Count >= packageSize)
+        {
+            Debug.Log("背包已满");
+            return false;
+        }
         foreach (var item in items)
         {
             if (item.id == _id)
@@ -17,7 +36,7 @@ public class PackageService
                 return true;
             }
         }
-        PackageItem newitem = new PackageItem();
+        PackageItemDate newitem = new PackageItemDate();
         newitem.id = _id;
         newitem.num = _num;
         newitem.isNew = true;
@@ -25,7 +44,7 @@ public class PackageService
         return true;
     }
 
-    public PackageItem GetItem(int _id)
+    public PackageItemDate GetItem(int _id)
     {
         foreach (var item in items)
         {
@@ -39,7 +58,7 @@ public class PackageService
         return null;
     }
 
-    public bool DeleteItem(PackageItem _item)
+    public bool DeleteItem(PackageItemDate _item)
     {
         return items.Remove(_item);
     }
@@ -63,12 +82,12 @@ public class PackageService
         return false;
     }
 
-    public List<PackageItem> SavePackage()
+    public List<PackageItemDate> SavePackage()
     {
         return items;
     }
 
-    public void LoadPackage(List<PackageItem> _items)
+    public void LoadPackage(List<PackageItemDate> _items)
     {
         items.Clear();
         foreach (var item in _items)
@@ -79,7 +98,7 @@ public class PackageService
 }
 
 [Serializable]
-public class PackageItem
+public class PackageItemDate
 {
     public int id;
     public int num;

@@ -320,7 +320,7 @@ public class SaveLoadService
         };
     }
     
-    private List<PackageItem> GatherBackpackData()
+    private List<PackageItemDate> GatherBackpackData()
     {
         // 从背包系统获取数据
         var backpack = GameContext.Instance.PackageService.SavePackage();
@@ -369,7 +369,7 @@ public class SaveLoadService
         Debug.Log($"恢复游戏状态: 第{data.currentDay}天，目标: {data.currentObjective}");
     }
     
-    private void ApplyBackpackData(List<PackageItem> data)
+    private void ApplyBackpackData(List<PackageItemDate> data)
     {
         // 应用到背包系统
         GameContext.Instance.PackageService.LoadPackage(data);
@@ -395,6 +395,9 @@ public class SaveLoadService
     private void ApplyAPData(APData data)
     {
         // 应用到行动点系统
+        GameDataManager.SetApBreakMax(data.canApBreakMax);
+        GameDataManager.SetCurrentAp(data.currentAP);
+        GameDataManager.SetMaxAp(data.maxAP);
         Debug.Log($"恢复行动点: {data.currentAP}/{data.maxAP}");
     }
     

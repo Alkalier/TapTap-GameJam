@@ -44,11 +44,8 @@ public static class GameDataManager
         _maxAP = Mathf.Max(0, _maxAP - ap);
     }
 
-    public static void SetApBreakMax(bool canApBreakMax)
-    {
-        _canApBreakMax = canApBreakMax;
-    }
-
-
+    public static void SetApBreakMax(bool canApBreakMax) => _canApBreakMax = canApBreakMax;
+    public static void SetCurrentAp(int val) => _currentAP = val;
+    public static void SetMaxAp(int val) => _maxAP = val;
 
 }

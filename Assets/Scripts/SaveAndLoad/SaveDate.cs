@@ -13,7 +13,7 @@ public struct SaveData
     [Header("游戏数据")]
     public List<string> flagData;
     public APData apData;
-    public List<PackageItem> packageData;
+    public List<PackageItemDate> packageData;
     public SceneData sceneData;
     public GameStateData gameStateData;
     
@@ -29,7 +29,7 @@ public struct SaveData
             triggerReason = reason,
             flagData = new List<string>(),
             apData = new APData(),
-            packageData = new List<PackageItem>(),
+            packageData = new List<PackageItemDate>(),
             sceneData = new SceneData(),
             gameStateData = new GameStateData()
         };
