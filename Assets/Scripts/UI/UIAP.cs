@@ -11,7 +11,7 @@ public class UIAP : MonoBehaviour
     private void OnEnable()
     {
         // 注册行动点变化事件的监听
-        GameDataManager.OnActionPointChanged += UpdateAPUI;
+        EventCenter.AddListener(GameEvents.OnActionPointChanged, UpdateAPUI);
         // 初始化显示
         UpdateAPUI();
     }
@@ -19,7 +19,7 @@ public class UIAP : MonoBehaviour
     private void OnDisable()
     {
         // 取消行动点变化事件的监听
-        GameDataManager.OnActionPointChanged -= UpdateAPUI;
+        EventCenter.RemoveListener(GameEvents.OnActionPointChanged, UpdateAPUI);
     }
 
     // 更新行动点 UI 显示的方法
