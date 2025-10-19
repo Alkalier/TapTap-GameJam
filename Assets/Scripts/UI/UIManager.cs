@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class UIManager : MonoBehaviour
 {
@@ -6,6 +8,8 @@ public class UIManager : MonoBehaviour
 
     [SerializeField] private UIMessenger messenger;
     [SerializeField] private UILoading loading;
+    [SerializeField] private List<UITask> tasks = new List<UITask>();
+    [SerializeField] private Text taskText;
 
     private void Awake()
     {
@@ -29,12 +33,12 @@ public class UIManager : MonoBehaviour
     }
 
     // 提示文本
-    public static void ShowSuccessTip(string message) => Instance.messenger?.ShowSuccess(message);
-    public static void ShowFailTip(string message) => Instance.messenger?.ShowFail(message);
+    public static void ShowTip(string message) => Instance.messenger?.ShowTip(message);
 
     // 加载界面
     public static void ShowLoading(string status) => Instance.loading?.Show(status);
     public static void UpdateLoadingProgress(float progress) => Instance.loading?.UpdateProgress(progress);
     public static void UpdateLoadingStatus(string status) => Instance.loading?.UpdateStatus(status);
     public static void HideLoading() => Instance.loading?.Hide();
+
 }

@@ -5,37 +5,23 @@ using System.Collections;
 public class UIMessenger : MonoBehaviour
 {
     [Header("提示文本配置")]
-    [SerializeField] private GameObject successText;
-    [SerializeField] private GameObject failText;
+    [SerializeField] private GameObject tipPrefab;
     [SerializeField] private Transform tipParent;
     [SerializeField] private float showDuration = 2f;
 
     // 初始化
     public void Initialize()
     {
-        if (successText == null) Debug.LogWarning("成功提示预制体未配置！");
-        if (failText == null) Debug.LogWarning("失败提示预制体未配置！");
+        if (tipPrefab == null) Debug.LogWarning("提示文本预制体未配置！");
         if (tipParent == null) tipParent = FindObjectOfType<Canvas>().transform;
     }
 
-    // 显示成功提示
-    public void ShowSuccess(string message)
+    // 显示提示文本
+    public void ShowTip(string message)
     {
-        ShowTip(successText, message);
-    }
+        if (tipPrefab == null) return;
 
-    // 显示失败提示
-    public void ShowFail(string message)
-    {
-        ShowTip(failText, message);
-    }
-
-    // 实例化提示文本并自动销毁
-    private void ShowTip(GameObject prefab, string message)
-    {
-        if (prefab == null) return;
-
-        GameObject tipObj = Instantiate(prefab, tipParent);
+        GameObject tipObj = Instantiate(tipPrefab, tipParent);
         Text tipText = tipObj.GetComponent<Text>();
         if (tipText != null) tipText.text = message;
 

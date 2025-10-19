@@ -22,6 +22,6 @@ public class UIStartMenu : MonoBehaviour
 
     private void OnQuitClicked()
     {
-        UIManager.ShowFailTip("确定要退出吗？（按ESC取消）");
+        UIManager.ShowTip("确定要退出吗？（按ESC取消）");
     }
 }

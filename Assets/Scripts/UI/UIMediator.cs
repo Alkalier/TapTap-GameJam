@@ -63,7 +63,7 @@ public class SceneUIMediator : MonoBehaviour
         {
             isLoading = false;
             UIManager.HideLoading();
-            UIManager.ShowSuccessTip($"已进入{scene.name}");
+            UIManager.ShowTip($"已进入{scene.name}");
         }
     }
 
