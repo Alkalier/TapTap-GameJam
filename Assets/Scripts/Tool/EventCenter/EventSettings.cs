@@ -2,6 +2,7 @@
 public enum GameEvents
 {
     OnFlagChanged,
+    OnActionPointChanged
 }
 
 public delegate void CallBack();

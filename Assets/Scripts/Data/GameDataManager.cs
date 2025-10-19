@@ -3,8 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// 定义一个委托，用于行动点变化时的事件处理
-public delegate void ActionPointChanged();
 
 public static class GameDataManager
 {
@@ -13,8 +11,6 @@ public static class GameDataManager
     private static bool _canApBreakMax = false;
     private static string _currentItemID;
 
-    // 定义行动点变化事件
-    public static event ActionPointChanged OnActionPointChanged;
 
     public static int GetCurrentAp()
     {
@@ -35,7 +31,7 @@ public static class GameDataManager
     {
         if (ap > _currentAP) return false;
         _currentAP -= ap;
-        OnActionPointChanged?.Invoke(); // 触发行动点变化事件
+        EventCenter.Broadcast(GameEvents.OnActionPointChanged);
         return true;
     }
 
@@ -43,19 +39,19 @@ public static class GameDataManager
     {
         if (!_canApBreakMax) _currentAP = Mathf.Min(ap + _currentAP, _maxAP);
         else _currentAP += ap;
-        OnActionPointChanged?.Invoke(); // 触发行动点变化事件
+        EventCenter.Broadcast(GameEvents.OnActionPointChanged);
     }
 
     public static void IncreaseMaxAp(int ap)
     {
         _maxAP += ap;
-        OnActionPointChanged?.Invoke(); // 触发行动点变化事件
+        EventCenter.Broadcast(GameEvents.OnActionPointChanged);
     }
 
     public static void DecreaseMaxAp(int ap)
     {
         _maxAP = Mathf.Max(0, _maxAP - ap);
-        OnActionPointChanged?.Invoke(); // 触发行动点变化事件
+        EventCenter.Broadcast(GameEvents.OnActionPointChanged);
     }
 
     public static void SetCurrentItemID(string useItemID)
@@ -77,11 +73,11 @@ public static class GameDataManager
     public static void SetCurrentAp(int val)
     {
         _currentAP = val;
-        OnActionPointChanged?.Invoke(); // 触发行动点变化事件
+        EventCenter.Broadcast(GameEvents.OnActionPointChanged);
     }
     public static void SetMaxAp(int val)
     {
         _maxAP = val;
-        OnActionPointChanged?.Invoke(); // 触发行动点变化事件
+        EventCenter.Broadcast(GameEvents.OnActionPointChanged);
     }
 }
