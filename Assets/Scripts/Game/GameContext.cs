@@ -14,8 +14,8 @@ public class GameContext : MonoBehaviour
     [SerializeField] private SaveConfig saveConfig;
     [SerializeField] private CursorType defaultCursorType = CursorType.Default;
     [Header("物品配置")]
-    [SerializeField] private List<Item> allSceneItems;
-    [SerializeField] private List<Item> allBackpackItems;
+    [SerializeField] private List<GameObject> allSceneItems;
+    [SerializeField] private List<GameObject> allPackageItems;
     public FlagService FlagService { get; private set; }
     public CursorService CursorService{ get; private set; }
     public ItemService ItemService { get; private set; }
@@ -54,7 +54,7 @@ public class GameContext : MonoBehaviour
     private void InitItemService()
     {
         ItemService = new ItemService();
-        ItemService.Initialize(allSceneItems, allBackpackItems);
+        ItemService.Initialize(allSceneItems, allPackageItems);
     }
 
     private void InitSaveLoadService()

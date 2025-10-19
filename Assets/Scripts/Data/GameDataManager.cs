@@ -6,10 +6,10 @@ using UnityEngine;
 public static class GameDataManager
 {
 
-    private static int _currentAP = 10;
-    private static int _maxAP = 10;
-    private static bool _canApBreakMax = false;
-    private static string _currentItemID;
+    private static int _currentAP = 100;                     //当前AP
+    private static int _maxAP = 100;                         //最大AP
+    private static bool _canApBreakMax = false;             //AP是否可以超过最大值
+    private static string _currentItemID;                   //当前使用的物品ID
     public static int GetCurrentAp()
     {
         return _currentAP;

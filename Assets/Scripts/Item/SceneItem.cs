@@ -6,7 +6,6 @@ using UnityEngine.Events;
 public abstract class SceneItem : Item
 {
     [Header("基础设置")]
-    public ItemData itemData;
     public bool isInteractable = true;
     public bool isPickable = true;
     public bool destoryOnPickup = true;
@@ -122,4 +121,8 @@ public abstract class SceneItem : Item
     public abstract void Interact();
     protected abstract void Init();
     protected abstract bool IsFlagReached();
+    public override bool Use()
+    {
+        return false; 
+    }
 }

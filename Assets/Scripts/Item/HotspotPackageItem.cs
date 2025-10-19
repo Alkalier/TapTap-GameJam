@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,24 +9,47 @@ public abstract class HotspotPackageItem : PackageItem
     public List<UseState> useStates;
 
 
-    public List<List<Flag>> flagConditions;
-    protected List<UnityEvent> OnUses;
+    public List<FlagSubList> flagConditions;
+    protected List<UnityEvent> OnUses = new List<UnityEvent>();
     protected int currentState = 0;
-    public override void Examine()
+    protected override void Examine()
     {
-        
+        if(hoverTime >= examineTime)
+        {
+            //TODO:调用UI接口，传入useStates[currentState].examinText，显示介绍
+
+            Debug.Log("展示介绍");
+
+        }
     }
-    public override void UpdateState()
+    protected override void Init()
     {
-        foreach (var flag in flagConditions[currentState])
+        EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateState);
+        EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateUseState);
+        InitializeState();
+        InitializeUses();
+    }
+    protected override void UpdateState()
+    {
+        while (currentState < flagConditions.Count)
+        {
+            if (!IsFlagReached()) return;
+            Debug.Log($"物品 {itemData.itemName}状态已切换至第{++currentState + 1}阶段");
+            canUse = false;
+        }
+    }
+    protected override void UpdateUseState()
+    {
+        if (canUse) return;
+        foreach (var flag in useStates[currentState].useFlagCondition)
         {
             if (!flagService.IsReached(flag))
             {
-                Debug.Log($"有条件未达成，无法切换物品{itemData.itemName}状态");
+                Debug.Log($"有条件未完成{flag},背包物品{itemId}无法使用");
                 return;
             }
         }
-        Debug.Log($"物品 {itemData.itemName}状态已切换至第{++currentState}阶段");
+        canUse = true;
         return;
     }
     public override bool Use()
@@ -63,7 +87,7 @@ public abstract class HotspotPackageItem : PackageItem
         currentState = 0;
         while(currentState < flagConditions.Count)
         {
-            foreach (var flag in flagConditions[currentState])
+            foreach (var flag in flagConditions[currentState].flags)
             {
                 if (!flagService.IsReached(flag)) return;
             }
@@ -71,16 +95,30 @@ public abstract class HotspotPackageItem : PackageItem
         }
     }
 
+    protected bool IsFlagReached()
+    {
+        foreach (var flag in flagConditions[currentState].flags)
+        {
+            if (!flagService.IsReached(flag))
+            {
+                Debug.Log($"有条件未达成，无法切换物品{itemData.itemName}状态");
+                return false;
+            }
+        }
+        return true;
+    }
+    [Serializable]
     public class UseState
     {
-        [TextArea] public string examineTexts;
-        [TextArea] public string successTest;
+        [TextArea] public string examineText;
+        [TextArea] public string successText;
         [TextArea] public string failureText;
+        public List<Flag> useFlagCondition;
         public bool consumeOnUse;
         public int consumeAp;
     }
     
     
-    protected abstract void InitializeConditions();
+
     protected abstract void InitializeUses();
 }

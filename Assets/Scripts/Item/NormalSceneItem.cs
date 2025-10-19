@@ -5,6 +5,8 @@ using UnityEngine;
 using UnityEngine.Events;
 public abstract class NormalSceneItem : SceneItem
 {
+    [Header("描述文本")]
+    [TextArea] public string examineText;
     protected UnityEvent OnInteract = new UnityEvent();
     public List<Flag> flagConditions;
     public int consumeAp;
