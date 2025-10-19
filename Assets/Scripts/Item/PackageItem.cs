@@ -6,7 +6,6 @@ using UnityEngine.UIElements;
 public abstract class PackageItem : Item
 {
     [Header("基础设置")]
-    public ItemData itemData;
     public int stackSize = 1;
     public bool canUse = true;
     public bool consumeOnUse;
@@ -49,6 +48,7 @@ public abstract class PackageItem : Item
         isHovering = false;
         hoverTime = 0;
         isExaming = false;
+        GameDataManager.SetCurrentItemID("");
         cursorService.SetCursor(lastCursorType);
         //TODO:调用UI接口，关闭物品介绍
 
@@ -62,14 +62,13 @@ public abstract class PackageItem : Item
             GameDataManager.SetCurrentItemID(itemId);
 
 
-            //测试用 后期删掉
+            //TODO:测试用 后期删掉
             Use();
         }
     }
-    public abstract void Examine();
-    public abstract bool Use();
-    public abstract void UpdateUseState();
-    public abstract void UpdateState();
+    protected abstract void Examine();
+    protected abstract void UpdateUseState();
+    protected abstract void UpdateState();
     protected abstract void Init();
     
     

@@ -5,6 +5,9 @@ using UnityEngine;
 using UnityEngine.Events;
 public abstract class HotspotSceneItem : SceneItem
 {
+    [Header("描述文本")]
+    [TextArea] public List<string> examineText;
+    [Header("AP设置")]
     public List<int> ConsumeAps;
     protected List<UnityEvent> OnInteracts = new List<UnityEvent>();
     public List<FlagSubList> flagConditions;

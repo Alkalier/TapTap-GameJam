@@ -50,7 +50,7 @@ public abstract class NormalPackageItem : PackageItem
         EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateUseState);
         InitializeUse();
     }
-    public override void UpdateUseState()
+    protected override void UpdateUseState()
     {
         if (canUse) return;
         foreach (var flag in flagConditions)
@@ -60,11 +60,11 @@ public abstract class NormalPackageItem : PackageItem
         canUse = true;
         return;
     }
-    public override void UpdateState()
+    protected override void UpdateState()
     {
         return;
     }
-    public override void Examine()
+    protected override void Examine()
     {
         if(hoverTime >= examineTime)
         {
