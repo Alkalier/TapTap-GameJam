@@ -1,7 +1,7 @@
 //事件列表
 public enum GameEvents
 {
-
+    OnFlagChanged,
 }
 
 public delegate void CallBack();

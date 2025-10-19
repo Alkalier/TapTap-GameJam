@@ -1,0 +1,78 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Events;
+public abstract class HotspotSceneItem : SceneItem
+{
+    [Header("描述文本")]
+    [TextArea] public List<string> examineText;
+    [Header("AP设置")]
+    public List<int> ConsumeAps;
+    protected List<UnityEvent> OnInteracts = new List<UnityEvent>();
+    public List<FlagSubList> flagConditions;
+    protected int currentState = 0;
+    protected override void Init()
+    {
+        EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateState);
+        InitializeState();
+        InitializeInteracts();
+    
+    }
+    protected override void UpdateState()
+    {
+        while (currentState < flagConditions.Count)
+        {
+            if (!IsFlagReached()) return;
+            Debug.Log($"物品 {itemData.itemName}状态已切换至第{++currentState + 1}阶段");
+        }
+    }
+    protected override bool IsFlagReached()
+    {
+        foreach (var flag in flagConditions[currentState].flags)
+        {
+            if (!flagService.IsReached(flag))
+            {
+                Debug.Log($"有条件未达成，无法切换物品{itemData.itemName}状态");
+                return false;
+            }
+        }
+        return true;
+    }
+    public override void Interact()
+    {
+        if (!GameDataManager.DecreaseCurrentAp(ConsumeAps[currentState]))
+        {
+            Debug.Log("AP不足，行动失败！");
+            //TODO:UI显示AP不足文本
+
+
+            return;
+        }
+        OnInteracts[currentState]?.Invoke();
+
+        
+        if(isPickable)
+        {
+            //TODO:进入背包
+
+
+            
+        }
+    }
+    
+    protected virtual void InitializeState()
+    {
+        currentState = 0;
+        while(currentState < flagConditions.Count)
+        {
+            foreach (var flag in flagConditions[currentState].flags)
+            {
+                if (!flagService.IsReached(flag)) return;
+            }
+            currentState++;
+        }
+    }
+    protected abstract void InitializeInteracts();
+
+}

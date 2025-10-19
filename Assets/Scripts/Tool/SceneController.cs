@@ -25,26 +25,23 @@ public class SceneController : MonoBehaviour
         }
 
         currentSceneName = SceneManager.GetActiveScene().name;
-
         LoadSceneWithLoading("start");
     }
 
     // 切换到目标场景（通过中转场景）
-    public void LoadSceneWithLoading(string sceneName)
+    public void LoadSceneWithLoading(string _sceneName)
     {
-        if (currentSceneName == sceneName) return;
-
-        targetSceneName = sceneName;
-
+        if (currentSceneName == _sceneName) return;
+        targetSceneName = _sceneName;
         // 启动加载协程
         StartCoroutine(LoadSceneRoutine());
     }
 
     // 直接切换场景（无中转）
-    public void LoadSceneDirect(string sceneName)
+    public void LoadSceneDirect(string _sceneName)
     {
-        SceneManager.LoadScene(sceneName);
-        currentSceneName = sceneName;
+        SceneManager.LoadScene(_sceneName);
+        currentSceneName = _sceneName;
     }
 
     // 重新加载当前场景

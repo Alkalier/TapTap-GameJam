@@ -1,0 +1,62 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Events;
+public abstract class NormalSceneItem : SceneItem
+{
+    [Header("描述文本")]
+    [TextArea] public string examineText;
+    protected UnityEvent OnInteract = new UnityEvent();
+    public List<Flag> flagConditions;
+    public int consumeAp;
+    protected override void Init()
+    {
+        EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateState);
+        InitializeInteract();
+    }
+    protected override void Update()
+    {
+        base.Update();
+    }
+    protected override void UpdateState()
+    {
+        if (isInteractable) return;
+        if (!IsFlagReached()) return;
+        isInteractable = true;
+    }
+    public override void Interact()
+    {
+        if (!GameDataManager.DecreaseCurrentAp(consumeAp))
+        {
+            Debug.Log("AP不足，行动失败！");
+            //TODO:UI显示AP不足文本
+
+
+            return;
+        }
+        OnInteract?.Invoke();
+
+        
+        if(isPickable)
+        {
+            //TODO:进入背包
+
+
+            
+        }
+    }
+
+    protected override bool IsFlagReached()
+    {
+        foreach (var flag in flagConditions)
+        {
+            if (!flagService.IsReached(flag))
+                return false;
+        }
+        return true;
+    }
+
+    
+    protected abstract void InitializeInteract();
+}
