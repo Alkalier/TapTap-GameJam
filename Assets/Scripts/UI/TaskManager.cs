@@ -1,13 +1,13 @@
-using System.Collections.Generic;
 using UnityEngine;
+using System.Collections.Generic;
 using UnityEngine.UI;
 
+// 任务管理类
 public class TaskManager : MonoBehaviour
 {
     public static TaskManager Instance { get; private set; }
-
-    private List<UITask> tasks = new List<UITask>();
-    [SerializeField] private Text taskText;
+    private List<Task> tasks = new List<Task>();
+    [SerializeField] private Text taskText; // 用于显示任务信息的 UI Text 组件
 
     private void Awake()
     {
@@ -22,48 +22,50 @@ public class TaskManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// 向任务列表中添加一个新任务，并更新任务文本显示。
-    /// </summary>
-    /// <param name="task">要添加的任务对象</param>
-    public void AddTask(UITask task)
+    // 添加任务的方法
+    public void AddTask(Task newTask)
     {
-        tasks.Add(task);
+        tasks.Add(newTask);
         UpdateTaskText();
     }
 
-    /// <summary>
-    /// 根据任务名称查找任务，并将其标记为已完成，然后更新任务文本显示。
-    /// </summary>
-    /// <param name="taskName">要完成的任务名称</param>
-    public void CompleteTask(string taskName)
+    // 完成任务的方法
+    public void CompleteTask(Task taskToComplete)
     {
-        foreach (UITask task in tasks)
+        foreach (Task task in tasks)
         {
-            if (task.taskName == taskName)
+            if (task == taskToComplete)
             {
                 task.isCompleted = true;
                 break;
             }
         }
-        UpdateTaskText();
+        // 完成任务后，隐藏文本提示
+        HideTaskText();
     }
 
-    /// <summary>
-    /// 根据当前任务列表更新任务文本的显示内容。
-    /// 遍历所有任务，将任务名称、描述和完成状态拼接成字符串并显示在UI Text组件上。
-    /// </summary>
+    // 更新任务显示文本的方法
     private void UpdateTaskText()
     {
         string text = "";
-        foreach (UITask task in tasks)
+        foreach (Task task in tasks)
         {
             string completedMark = task.isCompleted ? "[已完成]" : "[未完成]";
-            text += completedMark + task.taskName + ": " + task.taskDescription + "\n";
+            text += completedMark + task.taskName + "\n";
         }
         if (taskText != null)
         {
             taskText.text = text;
+            taskText.gameObject.SetActive(true); // 确保添加任务时文本可见
+        }
+    }
+
+    // 隐藏任务文本提示的方法
+    private void HideTaskText()
+    {
+        if (taskText != null)
+        {
+            taskText.gameObject.SetActive(false);
         }
     }
 }
