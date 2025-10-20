@@ -10,9 +10,8 @@ using UnityEngine;
 public enum WwiseSoundSwitch
 {
     TotalVolume,
-    LevelVolume,
-    SoundEffectVolume,
-    MenuVolume
+    MusicVolume,
+    SFXVolume,
 }
 
 /// <summary>
@@ -49,16 +48,13 @@ public static class WwiseManager
         switch (newSoundSwitch)
         {
             case WwiseSoundSwitch.TotalVolume:
-                AkUnitySoundEngine.SetRTPCValue("TotalVolume", currentVolume);
+                AkUnitySoundEngine.SetRTPCValue("vol_all", currentVolume);
                 break;
-            case WwiseSoundSwitch.LevelVolume:
-                AkUnitySoundEngine.SetRTPCValue("LevelVolume", currentVolume);
+            case WwiseSoundSwitch.MusicVolume:
+                AkUnitySoundEngine.SetRTPCValue("vol_music", currentVolume);
                 break;
-            case WwiseSoundSwitch.MenuVolume:
-                AkUnitySoundEngine.SetRTPCValue("MenuVolume", currentVolume);
-                break;
-            case WwiseSoundSwitch.SoundEffectVolume:
-                AkUnitySoundEngine.SetRTPCValue("SoundEffectVolume", currentVolume);
+            case WwiseSoundSwitch.SFXVolume:
+                AkUnitySoundEngine.SetRTPCValue("vol_sfx", currentVolume);
                 break;
         }
     }

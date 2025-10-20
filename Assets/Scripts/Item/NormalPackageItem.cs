@@ -74,7 +74,10 @@ public abstract class NormalPackageItem : PackageItem
 
         }
     }
-
+    protected virtual void OnDisable()
+    {
+        EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateUseState);
+    }
     protected abstract void InitializeUse();
     
 }

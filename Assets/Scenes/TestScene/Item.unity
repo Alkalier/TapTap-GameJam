@@ -177,8 +177,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4f22a05cbe8a11b43a991e7309ee2928, type: 2}
   saveConfig: {fileID: 11400000, guid: 04ac5b7e14859234b9ec3634db9e779e, type: 2}
   defaultCursorType: 0
-  allSceneItems: []
-  allBackpackItems: []
+  allSceneItems:
+  - {fileID: 909138013456813605}
+  allPackageItems: []
   DiaLogManager: {fileID: 231938504}
 --- !u!1 &231938503
 GameObject:
@@ -827,6 +828,8 @@ MonoBehaviour:
   OnPickup:
     m_PersistentCalls:
       m_Calls: []
+  examineText:
+  - 
   ConsumeAps: 010000000200000003000000
   flagConditions:
   - flags:
@@ -976,6 +979,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0933887b88ed49248863e198d1b1eff7, type: 3}
+--- !u!1 &909138013456813605 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5842120939405393737, guid: 0933887b88ed49248863e198d1b1eff7, type: 3}
+  m_PrefabInstance: {fileID: 909138013456813604}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

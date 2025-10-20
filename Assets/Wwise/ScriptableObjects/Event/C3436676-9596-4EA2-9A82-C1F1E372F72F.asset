@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ee5cb479ce3f5745b1b6ebfc9311214, type: 3}
+  m_Name: C3436676-9596-4EA2-9A82-C1F1E372F72F
+  m_EditorClassIdentifier: 
+  objectName: doorlocked
+  id: 116600283
+  guid: C3436676-9596-4EA2-9A82-C1F1E372F72F
+  IsInUserDefinedSoundBank: 1
