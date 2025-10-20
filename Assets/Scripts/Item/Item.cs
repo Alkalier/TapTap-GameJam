@@ -5,7 +5,7 @@ using UnityEngine;
 [Serializable]
 public abstract class Item : MonoBehaviour
 {
-    public string itemId;
+    [NonSerialized]public string itemId;
     public ItemData itemData;
     /// <summary>
     /// 背包物品用接口：使用背包物品

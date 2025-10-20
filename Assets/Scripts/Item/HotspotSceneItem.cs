@@ -60,7 +60,10 @@ public abstract class HotspotSceneItem : SceneItem
             
         }
     }
-    
+     protected virtual void OnDisable()
+    {
+        EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateState);
+    }
     protected virtual void InitializeState()
     {
         currentState = 0;

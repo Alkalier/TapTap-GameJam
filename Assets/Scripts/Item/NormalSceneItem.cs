@@ -56,7 +56,10 @@ public abstract class NormalSceneItem : SceneItem
         }
         return true;
     }
-
+    protected virtual void OnDisable()
+    {
+        EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateState);
+    }
     
     protected abstract void InitializeInteract();
 }

@@ -107,6 +107,13 @@ public abstract class HotspotPackageItem : PackageItem
         }
         return true;
     }
+
+    protected virtual void OnDisable()
+    {
+        EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateState);
+        EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateUseState);
+    }
+
     [Serializable]
     public class UseState
     {
@@ -117,7 +124,6 @@ public abstract class HotspotPackageItem : PackageItem
         public bool consumeOnUse;
         public int consumeAp;
     }
-    
     
 
     protected abstract void InitializeUses();
