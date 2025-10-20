@@ -4,48 +4,53 @@ using System.Collections;
 
 public class UIMessenger : MonoBehaviour
 {
-    [Header("提示文本配置")]
-    [SerializeField] private GameObject successText;
-    [SerializeField] private GameObject failText;
-    [SerializeField] private Transform tipParent;
-    [SerializeField] private float showDuration = 2f;
+    // 用于显示提示文本的预制体，确保预制体包含一个 Text 组件
+    [SerializeField] private GameObject textPromptPrefab;
+    // 提示文本显示的时长，单位为秒
+    [SerializeField] private float displayDuration = 3f;
 
-    // 初始化
-    public void Initialize()
+    /// <summary>
+    /// 显示文本提示的方法。
+    /// 实例化提示文本预制体，设置文本内容，然后在指定时间后销毁。
+    /// </summary>
+    /// <param name="message">要显示的文本内容</param>
+    public void ShowTextPrompt(string message)
     {
-        if (successText == null) Debug.LogWarning("成功提示预制体未配置！");
-        if (failText == null) Debug.LogWarning("失败提示预制体未配置！");
-        if (tipParent == null) tipParent = FindObjectOfType<Canvas>().transform;
+        if (textPromptPrefab == null)
+        {
+            Debug.LogError("提示文本预制体未设置！");
+            return;
+        }
+
+        // 实例化提示文本预制体
+        GameObject promptInstance = Instantiate(textPromptPrefab, transform);
+
+        // 获取预制体中的 Text 组件并设置文本内容
+        Text promptText = promptInstance.GetComponent<Text>();
+        if (promptText != null)
+        {
+            promptText.text = message;
+        }
+        else
+        {
+            Debug.LogError("提示文本预制体中未找到 Text 组件！");
+            Destroy(promptInstance);
+            return;
+        }
+
+        // 启动协程，在指定时间后销毁提示文本
+        StartCoroutine(DestroyPromptAfterDelay(promptInstance, displayDuration));
     }
 
-    // 显示成功提示
-    public void ShowSuccess(string message)
-    {
-        ShowTip(successText, message);
-    }
-
-    // 显示失败提示
-    public void ShowFail(string message)
-    {
-        ShowTip(failText, message);
-    }
-
-    // 实例化提示文本并自动销毁
-    private void ShowTip(GameObject prefab, string message)
-    {
-        if (prefab == null) return;
-
-        GameObject tipObj = Instantiate(prefab, tipParent);
-        Text tipText = tipObj.GetComponent<Text>();
-        if (tipText != null) tipText.text = message;
-
-        StartCoroutine(DestroyAfterDelay(tipObj, showDuration));
-    }
-
-    // 延迟销毁
-    private IEnumerator DestroyAfterDelay(GameObject obj, float delay)
+    /// <summary>
+    /// 延迟销毁提示文本的协程。
+    /// 在等待指定的时间后，销毁传入的提示文本游戏对象。
+    /// </summary>
+    /// <param name="promptObject">要销毁的提示文本游戏对象</param>
+    /// <param name="delay">延迟的时间，单位为秒</param>
+    private IEnumerator DestroyPromptAfterDelay(GameObject promptObject, float delay)
     {
         yield return new WaitForSeconds(delay);
-        Destroy(obj);
+        Destroy(promptObject);
     }
 }
