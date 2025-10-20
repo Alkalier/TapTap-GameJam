@@ -15,6 +15,7 @@
 						<ObjectRef Name="downstairs" ID="{44D56D8B-9F81-40C5-A497-D8CDF8101C09}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="buttonclick" ID="{610CF855-60C2-42EB-A13A-94149C04B598}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="radio" ID="{59D15EE1-58AA-435C-AFD8-EE5200679903}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="glass" ID="{1819623E-3460-4377-AA25-0D1C9098F310}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="score_down" ID="{FD1FFB94-57D1-4381-B7BF-20F8C485DD3D}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="crysound" ID="{A880DDFB-5CFF-4406-AC34-00A10F11CE02}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="signwoman" ID="{AF0734CD-1A14-47F8-A8E8-FDF2BC7DF21F}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
@@ -22,6 +23,7 @@
 						<ObjectRef Name="broadcast02wea" ID="{DD2FD896-AFAD-4A87-B091-E291CAFB3CCA}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="buttonon" ID="{70B08369-5EA6-4A95-866C-E47B50862ABC}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="book" ID="{40A0CB51-5329-4A97-B9A5-053CFFCE82B9}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="people" ID="{A55B62DA-8B14-4B1D-8627-97B2E1839B73}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="clue" ID="{43A01C41-64E8-4C39-BA97-B0885EC45016}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="broadcast01" ID="{5C9FAB98-0C8D-4C56-B6A8-11C32CAE771D}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="opendoor" ID="{C88C0253-323F-4DD2-A988-AC619E0714E7}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
