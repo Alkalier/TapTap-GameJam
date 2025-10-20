@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WwiseDocument Type="WorkUnit" ID="{183CCCC8-E5B6-4D3B-9684-F5A149B8F09B}" SchemaVersion="123">
 	<AudioObjects>
-		<WorkUnit Name="Default Work Unit" ID="{183CCCC8-E5B6-4D3B-9684-F5A149B8F09B}" PersistMode="Standalone"/>
+		<WorkUnit Name="Default Work Unit" ID="{183CCCC8-E5B6-4D3B-9684-F5A149B8F09B}" PersistMode="Standalone">
+			<PropertyList>
+				<Property Name="Inclusion" Type="bool">
+					<ValueList>
+						<Value>False</Value>
+					</ValueList>
+				</Property>
+			</PropertyList>
+		</WorkUnit>
 	</AudioObjects>
 </WwiseDocument>
