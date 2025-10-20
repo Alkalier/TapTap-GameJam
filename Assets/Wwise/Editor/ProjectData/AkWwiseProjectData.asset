@@ -331,8 +331,22 @@ MonoBehaviour:
     ParentPath: SoundBanks\Default Work Unit
     guid: 5c7ada4a153cc74385151189f9ec5955
     GuidInternal: 
-    m_lastTime: -8584412580258841720
+    m_lastTime: -8584406619841874779
     List:
+    - name: GJ2025
+      guid: ffa9084a25a4864c9cbc733125a7da99
+      id: 2202973335
+      PathAndIcons:
+      - ElementName: SoundBanks
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 5c7ada4a153cc74385151189f9ec5955
+      - ElementName: GJ2025
+        ObjectType: 7
+        guid: ffa9084a25a4864c9cbc733125a7da99
+      Path: SoundBanks\Default Work Unit\GJ2025
     - name: Main
       guid: 5b76e9b1bf255a40b3214cb03ae34857
       id: 3161908922
@@ -359,11 +373,11 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: a9d6907fecff514fb1ab4d11d37de202
     GuidInternal: 
-    m_lastTime: -8584410796747728412
+    m_lastTime: -8584406619843173851
     List:
-    - name: Play_Test
-      guid: e15ed159aa585c43afd8ee5200679903
-      id: 3187507146
+    - name: book
+      guid: 51cba0402953974ab9a5053cffce82b9
+      id: 1761501022
       PathAndIcons:
       - ElementName: Events
         ObjectType: 5
@@ -371,10 +385,231 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
-      - ElementName: Play_Test
+      - ElementName: book
+        ObjectType: 3
+        guid: 51cba0402953974ab9a5053cffce82b9
+      Path: Events\Default Work Unit\book
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: broadcast01
+      guid: 98ab9f5c8d0c564cb6a811c32cae771d
+      id: 297487227
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: broadcast01
+        ObjectType: 3
+        guid: 98ab9f5c8d0c564cb6a811c32cae771d
+      Path: Events\Default Work Unit\broadcast01
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: broadcast02wea
+      guid: 96d82fddadaf874ab091e291cafb3cca
+      id: 163504537
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: broadcast02wea
+        ObjectType: 3
+        guid: 96d82fddadaf874ab091e291cafb3cca
+      Path: Events\Default Work Unit\broadcast02wea
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: buttonclick
+      guid: 55f80c61c260eb42a13a94149c04b598
+      id: 4051332235
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: buttonclick
+        ObjectType: 3
+        guid: 55f80c61c260eb42a13a94149c04b598
+      Path: Events\Default Work Unit\buttonclick
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: buttonon
+      guid: 6983b070a65e954a866ce47b50862abc
+      id: 2929507982
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: buttonon
+        ObjectType: 3
+        guid: 6983b070a65e954a866ce47b50862abc
+      Path: Events\Default Work Unit\buttonon
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: clue
+      guid: 411ca043e864394cba97b0885ec45016
+      id: 4072605218
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: clue
+        ObjectType: 3
+        guid: 411ca043e864394cba97b0885ec45016
+      Path: Events\Default Work Unit\clue
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: crysound
+      guid: fbdd80a8ff5c0644ac3400a10f11ce02
+      id: 1849692216
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: crysound
+        ObjectType: 3
+        guid: fbdd80a8ff5c0644ac3400a10f11ce02
+      Path: Events\Default Work Unit\crysound
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: doorlocked
+      guid: 766643c39695a24e9a82c1f1e372f72f
+      id: 116600283
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: doorlocked
+        ObjectType: 3
+        guid: 766643c39695a24e9a82c1f1e372f72f
+      Path: Events\Default Work Unit\doorlocked
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: downstairs
+      guid: 8b6dd544819fc540a497d8cdf8101c09
+      id: 4106209011
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: downstairs
+        ObjectType: 3
+        guid: 8b6dd544819fc540a497d8cdf8101c09
+      Path: Events\Default Work Unit\downstairs
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: opendoor
+      guid: 53028cc83f32d24da988ac619e0714e7
+      id: 2122995345
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: opendoor
+        ObjectType: 3
+        guid: 53028cc83f32d24da988ac619e0714e7
+      Path: Events\Default Work Unit\opendoor
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: radio
+      guid: e15ed159aa585c43afd8ee5200679903
+      id: 2548238350
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: radio
         ObjectType: 3
         guid: e15ed159aa585c43afd8ee5200679903
-      Path: Events\Default Work Unit\Play_Test
+      Path: Events\Default Work Unit\radio
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: score_down
+      guid: 94fb1ffdd1578143b7bf20f8c485dd3d
+      id: 18713424
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: score_down
+        ObjectType: 3
+        guid: 94fb1ffdd1578143b7bf20f8c485dd3d
+      Path: Events\Default Work Unit\score_down
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: signwoman
+      guid: cd3407af141af847a8e8fdf2bc7df21f
+      id: 404702068
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: signwoman
+        ObjectType: 3
+        guid: cd3407af141af847a8e8fdf2bc7df21f
+      Path: Events\Default Work Unit\signwoman
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: task
+      guid: e5e20b32f08d1c49a4e4a63eb6fb6037
+      id: 2753751826
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: task
+        ObjectType: 3
+        guid: e5e20b32f08d1c49a4e4a63eb6fb6037
+      Path: Events\Default Work Unit\task
       maxAttenuation: 0
       maxDuration: -1
       minDuration: -1
@@ -390,7 +625,7 @@ MonoBehaviour:
     ParentPath: Game Parameters\Default Work Unit
     guid: b8a5cfe4f0564c4daf4c7cd6ebc552d5
     GuidInternal: 
-    m_lastTime: -8584410796747728412
+    m_lastTime: -8584406619843173851
     List:
     - name: HP
       guid: 11d6a412ed8f00419bba6028549aabf6
@@ -406,6 +641,48 @@ MonoBehaviour:
         ObjectType: 13
         guid: 11d6a412ed8f00419bba6028549aabf6
       Path: Game Parameters\Default Work Unit\HP
+    - name: vol_all
+      guid: 2b49f047c59a1448b91e3483908a4bca
+      id: 2565740564
+      PathAndIcons:
+      - ElementName: Game Parameters
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: b8a5cfe4f0564c4daf4c7cd6ebc552d5
+      - ElementName: vol_all
+        ObjectType: 13
+        guid: 2b49f047c59a1448b91e3483908a4bca
+      Path: Game Parameters\Default Work Unit\vol_all
+    - name: vol_music
+      guid: 9cf614b899ecb049b789ccf4b094ab8f
+      id: 1004648580
+      PathAndIcons:
+      - ElementName: Game Parameters
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: b8a5cfe4f0564c4daf4c7cd6ebc552d5
+      - ElementName: vol_music
+        ObjectType: 13
+        guid: 9cf614b899ecb049b789ccf4b094ab8f
+      Path: Game Parameters\Default Work Unit\vol_music
+    - name: vol_sfx
+      guid: 4cc17081e922c64a9427a9c41930a5f1
+      id: 3273357900
+      PathAndIcons:
+      - ElementName: Game Parameters
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: b8a5cfe4f0564c4daf4c7cd6ebc552d5
+      - ElementName: vol_sfx
+        ObjectType: 13
+        guid: 4cc17081e922c64a9427a9c41930a5f1
+      Path: Game Parameters\Default Work Unit\vol_sfx
   - PhysicalPath: Game Parameters\Factory Soundseed Air Game Syncs.wwu
     PathAndIcons:
     - ElementName: Game Parameters
