@@ -75,6 +75,11 @@ public class DiaLogManager : MonoBehaviour
     private bool isTyping = false; // 是否正在显示文本
     private Coroutine typingCoroutine; // 打字效果的协程引用
 
+    void Awake()
+    {
+        DontDestroyOnLoad(this);
+    }
+
     //更新图片信息
     public void UpdateImage(string _name)
     {

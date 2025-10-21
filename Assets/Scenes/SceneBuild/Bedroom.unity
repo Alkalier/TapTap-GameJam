@@ -1262,6 +1262,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1228846896}
     m_Modifications:
+    - target: {fileID: 485163888942915765, guid: 7757706b7efd4df4e8481a4d8052ae94, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 4051873703875496038, guid: 7757706b7efd4df4e8481a4d8052ae94, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1346,6 +1350,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vase
       objectReference: {fileID: 0}
+    - target: {fileID: 5860321727935969535, guid: 7757706b7efd4df4e8481a4d8052ae94, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1359,6 +1367,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1228846896}
     m_Modifications:
+    - target: {fileID: 374106693525876211, guid: 01b7a0b96ff067941a0f2aef481a56d3, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 4961445541854155457, guid: 01b7a0b96ff067941a0f2aef481a56d3, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1421,11 +1433,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4961445541854155457, guid: 01b7a0b96ff067941a0f2aef481a56d3, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -584
+      value: -563.3
       objectReference: {fileID: 0}
     - target: {fileID: 4961445541854155457, guid: 01b7a0b96ff067941a0f2aef481a56d3, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: 0.000015259
       objectReference: {fileID: 0}
     - target: {fileID: 4961445541854155457, guid: 01b7a0b96ff067941a0f2aef481a56d3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1440,9 +1452,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7179465277675006841, guid: 01b7a0b96ff067941a0f2aef481a56d3, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+      propertyPath: outlineMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 52fbecc8f620e3848a04c3d4fb7407f1, type: 2}
     - target: {fileID: 7937859411599976277, guid: 01b7a0b96ff067941a0f2aef481a56d3, type: 3}
       propertyPath: m_Name
       value: Calendar
@@ -1543,6 +1555,10 @@ PrefabInstance:
     - target: {fileID: 8048315135776865810, guid: 91d0436876605ae4a8ade36e93f921a1, type: 3}
       propertyPath: m_Name
       value: Wardrobe
+      objectReference: {fileID: 0}
+    - target: {fileID: 8048315135776865810, guid: 91d0436876605ae4a8ade36e93f921a1, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
