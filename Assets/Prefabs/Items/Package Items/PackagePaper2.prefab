@@ -88,7 +88,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71233bd862cd4de4392cba94749ec4c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemData: {fileID: 0}
+  itemData: {fileID: 11400000, guid: dd97fbb9fcbcf6c47a27e2e1434d1b17, type: 2}
   stackSize: 1
   canUse: 1
   consumeOnUse: 0

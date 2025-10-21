@@ -88,7 +88,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93295201ed7dfbe448aa907f369f652d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemData: {fileID: 0}
+  itemData: {fileID: 11400000, guid: fed098c4f1ffb674c990498f8d562e27, type: 2}
   stackSize: 1
   canUse: 1
   consumeOnUse: 0
@@ -96,4 +96,5 @@ MonoBehaviour:
   cursorType: 0
   hoverTime: 0
   useStates: []
-  flagConditions: []
+  flagConditions:
+  - flags: []
