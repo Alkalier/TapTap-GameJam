@@ -74,7 +74,7 @@ public abstract class HotspotPackageItem : PackageItem
 
         OnUses[currentState]?.Invoke();
 
-        if (consumeOnUse)
+        if (useStates[currentState].consumeOnUse)
         {
             //TODO:在背包中消耗该物品
 
@@ -122,7 +122,7 @@ public abstract class HotspotPackageItem : PackageItem
         [TextArea] public string failureText;
         public List<Flag> useFlagCondition;
         public bool consumeOnUse;
-        public int consumeAp;
+        public int consumeAp = 1;
     }
     
 

@@ -9,7 +9,7 @@ public abstract class NormalSceneItem : SceneItem
     [TextArea] public string examineText;
     protected UnityEvent OnInteract = new UnityEvent();
     public List<Flag> flagConditions;
-    public int consumeAp;
+    public int consumeAp = 1;
     protected override void Init()
     {
         EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateState);

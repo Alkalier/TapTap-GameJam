@@ -6,10 +6,9 @@ using UnityEngine.EventSystems;
 using UnityEngine.UIElements;
 public abstract class PackageItem : Item
 {
+    private int stackSize = 1;
     [Header("基础设置")]
-    public int stackSize = 1;
     public bool canUse = true;
-    public bool consumeOnUse;
 
     [Header("信息设置")]
     public float examineTime = 1.5f;

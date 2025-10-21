@@ -95,5 +95,11 @@ MonoBehaviour:
   examineTime: 1.5
   cursorType: 0
   hoverTime: 0
-  useStates: []
+  useStates:
+  - examineText: 
+    successText: 
+    failureText: 
+    useFlagCondition: []
+    consumeOnUse: 0
+    consumeAp: 0
   flagConditions: []

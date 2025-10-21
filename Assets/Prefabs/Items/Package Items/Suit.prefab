@@ -95,5 +95,8 @@ MonoBehaviour:
   examineTime: 1.5
   cursorType: 0
   hoverTime: 0
-  useStates: []
+  examineText: 
+  useSuccessText: 
+  useFailedText: 
   flagConditions: []
+  consumeAp: 0
