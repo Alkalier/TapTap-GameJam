@@ -17,11 +17,21 @@ public class Calendar : HotspotSceneItem
 
     private void FirstState()
     {
+        //TODO:显示特写图片（正常版本）
+
+        //TODO：显示文本
+
         
+        flagService.Reach("FLG_STAGE01_TASK_FIND_EXIT");
     }
     private void SecondState()
     {
-
+        //TODO:显示特写图片（数字乱码版本）
+    }
+    protected override void UpdateState()
+    {
+        base.UpdateState();
+        if (currentState == 2) isInteractable = false;
     }
     private void ThirdState()
     {
