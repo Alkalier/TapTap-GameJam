@@ -20,7 +20,6 @@ public class GameContext : MonoBehaviour
     public CursorService CursorService{ get; private set; }
     public ItemService ItemService { get; private set; }
     [SerializeField] public DiaLogManager DiaLogManager;
-    public SaveLoadService SaveLoadService { get; private set; }
     public PackageService PackageService { get; private set; }
 
     private void Awake()
@@ -36,7 +35,6 @@ public class GameContext : MonoBehaviour
         InitFlagService();
         InitCursorService();
         InitItemService();
-        InitSaveLoadService();
         InitPackageService();
     }
     // 初始化FlagService
@@ -55,12 +53,6 @@ public class GameContext : MonoBehaviour
     {
         ItemService = new ItemService();
         ItemService.Initialize(allSceneItems, allPackageItems);
-    }
-
-    private void InitSaveLoadService()
-    {
-        SaveLoadService = new SaveLoadService();
-        SaveLoadService.Initialize(saveConfig);
     }
     
     private void InitPackageService()
