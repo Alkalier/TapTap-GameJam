@@ -2,9 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Suit : HotspotPackageItem
+public class Suit : NormalPackageItem
 {
-    protected override void InitializeUses()
+    protected override void InitializeUse()
     {
         
     }

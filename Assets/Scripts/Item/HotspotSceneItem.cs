@@ -17,7 +17,7 @@ public abstract class HotspotSceneItem : SceneItem
         EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateState);
         InitializeState();
         InitializeInteracts();
-    
+        
     }
     protected override void UpdateState()
     {
