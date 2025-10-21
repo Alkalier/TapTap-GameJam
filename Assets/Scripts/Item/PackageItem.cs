@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.UIElements;
 public abstract class PackageItem : Item
 {
@@ -37,13 +38,13 @@ public abstract class PackageItem : Item
             isExaming = true;
         }
     }
-    protected virtual void OnMouseEnter()
+    public override void OnPointerEnter(PointerEventData eventData)
     {
         isHovering = true;
         lastCursorType = cursorService.GetCursorType();
         cursorService.SetCursor(cursorType);
     }
-    protected virtual void OnMouseExit()
+    public override void OnPointerExit(PointerEventData eventData)
     {
         isHovering = false;
         hoverTime = 0;
@@ -54,7 +55,7 @@ public abstract class PackageItem : Item
 
 
     }
-    protected virtual void OnMouseDown()
+    public override void OnPointerDown(PointerEventData eventData)
     {
         if (canUse)
         {
