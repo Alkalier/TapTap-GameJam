@@ -19,7 +19,7 @@ public class TestNormalSceneItem : NormalSceneItem
     {
         int ap = GameDataManager.GetCurrentAp();
         GameContext.Instance.SaveLoadService.LoadAutoSave(1);
-
+        
         Debug.Log($"{GameContext.Instance.PackageService.GetPackageItemCount()}, {GameDataManager.GetCurrentAp()}");
         // Debug.Log($"行动成功！当前AP点数：{ap}");
     }
