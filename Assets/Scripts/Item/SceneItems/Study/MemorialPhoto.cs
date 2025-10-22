@@ -16,6 +16,6 @@ public class MemorialPhoto : HotspotSceneItem
     {
         //TODO:显示特写图片（正常版本）
 
-        DisplayText();
+        
     }
 }

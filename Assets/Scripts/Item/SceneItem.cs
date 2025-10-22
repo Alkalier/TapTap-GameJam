@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Data.Common;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
@@ -13,6 +14,7 @@ public abstract class SceneItem : Item
     public bool isPickable = true;
     public bool destoryOnPickup = true;
     public bool outLineOnHover = true;
+    public bool isDisplayText = true;
     private Material standardMaterial;
 
     [Header("缩放设置")]
@@ -126,6 +128,10 @@ public abstract class SceneItem : Item
         if (isInteractable)
         {
             Interact();
+        }
+        if (isDisplayText)
+        {
+            DisplayText();
         }
     }
 
