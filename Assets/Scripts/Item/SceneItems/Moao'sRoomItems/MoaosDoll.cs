@@ -2,9 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MoaosDoll : NormalPackageItem
+public class MoaosDoll : NormalSceneItem
 {
-    protected override void InitializeUse()
+    protected override void InitializeInteract()
     {
         //TODO
     }

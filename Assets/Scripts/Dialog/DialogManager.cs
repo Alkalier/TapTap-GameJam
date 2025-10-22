@@ -93,6 +93,7 @@ public class DiaLogManager : MonoBehaviour
         diaLogType = DiaLogType.NPC;
         dialogIndex = _id;
         ReadText(_textAsset);
+        image.gameObject.SetActive(false);
         dialogUI.SetActive(true);
         ShowDiaLogRow();
     }
@@ -110,6 +111,7 @@ public class DiaLogManager : MonoBehaviour
     #region 物品文本显示
     public void DisplayItemText(string _name, string _text)
     {
+        image.gameObject.SetActive(false);
         corruptionRate = 0f;
         diaLogType = DiaLogType.Item;
         dialogUI.SetActive(true);

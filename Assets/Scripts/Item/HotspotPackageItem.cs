@@ -124,7 +124,13 @@ public abstract class HotspotPackageItem : PackageItem
         public bool consumeOnUse;
         public int consumeAp = 1;
     }
-    
 
+    protected override void DisplayItemText()
+    {
+        PackageUI.Instance.packageItemText.text = useStates[currentState].examineText;
+        PackageUI.Instance.packageItemText.transform.position = transform.position + new Vector3(0, 25, 0);
+        PackageUI.Instance.packageItemText.gameObject.SetActive(true);
+    }
+    
     protected abstract void InitializeUses();
 }
