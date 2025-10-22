@@ -292,7 +292,7 @@ MonoBehaviour:
   - {fileID: 6508263329041720742, guid: 6e27e09c3f5fc384ea7612b9ed6d0d17, type: 3}
   - {fileID: 8395150054483007244, guid: 8c46e281ef3c022429a9a93d51aa0bc2, type: 3}
   outlineMaterial: {fileID: 2100000, guid: 52fbecc8f620e3848a04c3d4fb7407f1, type: 2}
-  eventConfig: {fileID: 0}
+  eventConfig: {fileID: 11400000, guid: 42839e064bfe1c9409a0cfcdcae307ea, type: 2}
   DiaLogManager: {fileID: 1629613703}
 --- !u!4 &179709433
 Transform:
@@ -1636,6 +1636,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1347859685}
   m_CullTransparentMesh: 1
+--- !u!1 &1400689586
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1400689587}
+  m_Layer: 0
+  m_Name: AudioEmitter
+  m_TagString: AudioEmitter
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1400689587
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1400689586}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1077.7441, y: 582.12787, z: -0.19960852}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1452946482
 GameObject:
   m_ObjectHideFlags: 0
@@ -2423,3 +2454,4 @@ SceneRoots:
   - {fileID: 1629613702}
   - {fileID: 416098508}
   - {fileID: 1127375553}
+  - {fileID: 1400689587}
