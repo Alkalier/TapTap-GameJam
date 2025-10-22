@@ -1654,7 +1654,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1629613703}
         m_TargetAssemblyTypeName: DiaLogManager, Assembly-CSharp
         m_MethodName: OnClickNext
         m_Mode: 1
@@ -1858,6 +1858,7 @@ MonoBehaviour:
   effectManager: {fileID: 213412799}
   textSpeed: 0.05
   corruptionChars: '!@#$%^&*()_+-=[]{}|;:,.<>?/~`'
+  diaLogType: 0
 --- !u!1 &1760868805
 GameObject:
   m_ObjectHideFlags: 0

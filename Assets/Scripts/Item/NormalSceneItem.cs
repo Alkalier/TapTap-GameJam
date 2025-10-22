@@ -60,6 +60,11 @@ public abstract class NormalSceneItem : SceneItem
     {
         EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateState);
     }
+
+    protected override void DisplayText()
+    {
+        GameContext.Instance.DiaLogManager.DisplayItemText(itemData.name, examineText);
+    }
     
     protected abstract void InitializeInteract();
 }

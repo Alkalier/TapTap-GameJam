@@ -146,6 +146,8 @@ public abstract class SceneItem : Item
     protected abstract bool IsFlagReached();
     public override bool Use()
     {
-        return false; 
+        return false;
     }
+
+    protected abstract void DisplayText();
 }

@@ -92,7 +92,7 @@ public abstract class HotspotSceneItem : SceneItem
     protected virtual void InitializeState()
     {
         currentState = 0;
-        while(currentState < flagConditions.Count)
+        while (currentState < flagConditions.Count)
         {
             foreach (var flag in flagConditions[currentState].flags)
             {
@@ -101,6 +101,12 @@ public abstract class HotspotSceneItem : SceneItem
             currentState++;
         }
     }
+    
+    protected override void DisplayText()
+    {
+        GameContext.Instance.DiaLogManager.DisplayItemText(itemData.name, examineText[currentState]);
+    }
+
     protected abstract void InitializeInteracts();
 
 }
