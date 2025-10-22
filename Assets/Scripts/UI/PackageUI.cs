@@ -25,7 +25,7 @@ public class PackageUI : MonoBehaviour
     }
 
     //刷新背包UI内容
-    private void UpdateUI()
+    public void UpdateUI()
     {
         for (int i = 0; i < packageItemGroup.childCount; i++)
         {
@@ -43,6 +43,9 @@ public class PackageUI : MonoBehaviour
 
     public void OnBackgroundClick()
     {
-        itemUseButton.gameObject.SetActive(false);
+        if (itemUseButton.gameObject.activeInHierarchy)
+            itemUseButton.gameObject.SetActive(false);
+        else
+            gameObject.SetActive(false);
     }
 }
