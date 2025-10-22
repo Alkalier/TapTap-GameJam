@@ -10,6 +10,7 @@ public class AtticToCorridor : NormalSceneItem
     }
     private void ChangeToCorridor()
     {
+        //TODO:更改为动态模糊切换
         SceneController.instance.LoadSceneDirect("Corridor");
     }
 }

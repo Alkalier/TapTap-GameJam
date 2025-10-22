@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d55161e78d5808a40892c766791fc6fc, type: 3}
-  m_Name: Moao's Room
+  m_Name: LivingRoomToMoao
   m_EditorClassIdentifier: 
-  itemId: Scene_Moao_Room
-  itemName: "\u6478\u50B2\u7684\u623F\u95F4"
+  itemId: SCENE_MOAO_LIVINGROOM
+  itemName: "\u53BB\u83AB\u50B2\u623F\u95F4"
   isHotspot: 0

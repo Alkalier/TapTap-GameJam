@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Menu.unity
     guid: 54b79d4bc2d3e774094c16cd55a857f5
   - enabled: 1
-    path: Assets/Scenes/SceneBuild/All Scene.unity
+    path: Assets/Scenes/SceneBuild/SpecialSceneGroup.unity
     guid: c3e3c6d71be1b204faa126ba94c13ed5
   - enabled: 1
     path: Assets/Scenes/SceneBuild/Attic.unity

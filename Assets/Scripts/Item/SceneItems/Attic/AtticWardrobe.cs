@@ -8,8 +8,11 @@ public class AtticWardrobe : HotspotSceneItem
     {
         OnInteracts.Add(new UnityEngine.Events.UnityEvent());
         OnInteracts.Add(new UnityEngine.Events.UnityEvent());
+        OnInteracts.Add(new UnityEngine.Events.UnityEvent());
         OnInteracts[0].AddListener(FirstStage);
         OnInteracts[1].AddListener(SecondStage);
+        OnInteracts[1].AddListener(ThirdStage);
+
     }
     private void FirstStage()
     {
@@ -17,6 +20,10 @@ public class AtticWardrobe : HotspotSceneItem
         //TODO:衣服到背包中
     }
     private void SecondStage()
+    {
+        
+    }
+    private void ThirdStage()
     {
         
     }

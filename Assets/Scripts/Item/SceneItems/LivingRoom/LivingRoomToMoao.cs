@@ -1,8 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
-public class MoaoRoom : NormalSceneItem
+using UnityEngine.Events;
+public class LivingRoomToMoao : NormalSceneItem
 {
     protected override void InitializeInteract()
     {
