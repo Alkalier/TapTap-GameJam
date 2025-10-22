@@ -10,8 +10,6 @@ public static class GameDataManager
     private static int _maxAP = 10;
     private static bool _canApBreakMax = false;
     private static string _currentItemID;
-
-
     public static int GetCurrentAp()
     {
         return _currentAP;
