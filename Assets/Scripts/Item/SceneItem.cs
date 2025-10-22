@@ -13,7 +13,6 @@ public abstract class SceneItem : Item
     public bool isPickable = true;
     public bool destoryOnPickup = true;
     public bool outLineOnHover = true;
-    public Material outlineMaterial;
     private Material standardMaterial;
 
     [Header("缩放设置")]
@@ -35,7 +34,7 @@ public abstract class SceneItem : Item
     protected virtual void OutLine()
     {
         standardMaterial = GetComponent<Image>().material;
-        GetComponent<Image>().material = outlineMaterial;
+        GetComponent<Image>().material = GameContext.Instance.outlineMaterial;
     }
 
     protected virtual void RecoverMaterial()
