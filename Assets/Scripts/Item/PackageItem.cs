@@ -2,13 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.UIElements;
 public abstract class PackageItem : Item
 {
+    private int stackSize = 1;
     [Header("基础设置")]
-    public int stackSize = 1;
     public bool canUse = true;
-    public bool consumeOnUse;
 
     [Header("信息设置")]
     public float examineTime = 1.5f;
@@ -37,13 +37,13 @@ public abstract class PackageItem : Item
             isExaming = true;
         }
     }
-    protected virtual void OnMouseEnter()
+    public override void OnPointerEnter(PointerEventData eventData)
     {
         isHovering = true;
         lastCursorType = cursorService.GetCursorType();
         cursorService.SetCursor(cursorType);
     }
-    protected virtual void OnMouseExit()
+    public override void OnPointerExit(PointerEventData eventData)
     {
         isHovering = false;
         hoverTime = 0;
@@ -54,7 +54,7 @@ public abstract class PackageItem : Item
 
 
     }
-    protected virtual void OnMouseDown()
+    public override void OnPointerDown(PointerEventData eventData)
     {
         if (canUse)
         {

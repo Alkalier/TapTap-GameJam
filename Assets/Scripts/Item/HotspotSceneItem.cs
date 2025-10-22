@@ -11,13 +11,15 @@ public abstract class HotspotSceneItem : SceneItem
     public List<int> ConsumeAps;
     protected List<UnityEvent> OnInteracts = new List<UnityEvent>();
     public List<FlagSubList> flagConditions;
+    public List<Flag> interactFlagConditions;
     protected int currentState = 0;
     protected override void Init()
     {
         EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateState);
+        EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateInteractState);
         InitializeState();
         InitializeInteracts();
-    
+        
     }
     protected override void UpdateState()
     {
@@ -27,9 +29,31 @@ public abstract class HotspotSceneItem : SceneItem
             Debug.Log($"物品 {itemData.itemName}状态已切换至第{++currentState + 1}阶段");
         }
     }
+    protected virtual void UpdateInteractState()
+    {
+        if (isInteractable) return;
+        foreach(var flag in interactFlagConditions)
+        {
+            if (!IsInteractFlagReached()) return;
+            isInteractable = true;
+            Debug.Log($"物品{itemData.itemName}可交互！");
+        }
+    }
     protected override bool IsFlagReached()
     {
         foreach (var flag in flagConditions[currentState].flags)
+        {
+            if (!flagService.IsReached(flag))
+            {
+                Debug.Log($"有条件未达成，无法切换物品{itemData.itemName}状态");
+                return false;
+            }
+        }
+        return true;
+    }
+    protected virtual bool IsInteractFlagReached()
+    {
+        foreach (var flag in interactFlagConditions)
         {
             if (!flagService.IsReached(flag))
             {
@@ -60,7 +84,11 @@ public abstract class HotspotSceneItem : SceneItem
             
         }
     }
-    
+     protected virtual void OnDisable()
+    {
+        EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateState);
+        EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateInteractState);
+    }
     protected virtual void InitializeState()
     {
         currentState = 0;

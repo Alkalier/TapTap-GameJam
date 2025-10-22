@@ -1,0 +1,41 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Events;
+
+public class Calendar : HotspotSceneItem
+{
+    protected override void InitializeInteracts()
+    {
+        OnInteracts.Add(new UnityEvent());
+        OnInteracts.Add(new UnityEvent());
+        OnInteracts.Add(new UnityEvent());
+        OnInteracts[0].AddListener(FirstState);
+        OnInteracts[1].AddListener(SecondState);
+        OnInteracts[2].AddListener(ThirdState);
+    }
+
+    private void FirstState()
+    {
+        //TODO:显示特写图片（正常版本）
+
+        //TODO：显示文本
+
+        
+        flagService.Reach("FLG_STAGE01_TASK_FIND_EXIT");
+    }
+    private void SecondState()
+    {
+        //TODO:显示特写图片（数字乱码版本）
+    }
+    protected override void UpdateState()
+    {
+        base.UpdateState();
+        if (currentState == 2) isInteractable = false;
+    }
+    private void ThirdState()
+    {
+        
+    }
+    
+}

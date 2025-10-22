@@ -24,7 +24,7 @@ MonoBehaviour:
     ParentPath: Virtual Acoustics\Default Work Unit
     guid: ed9d831f7bbc4348a2f463844bec9641
     GuidInternal: 
-    m_lastTime: -8584412724873289227
+    m_lastTime: -8584405899950000782
     List: []
   - PhysicalPath: Virtual Acoustics\Factory Acoustic Textures.wwu
     PathAndIcons:
@@ -37,7 +37,7 @@ MonoBehaviour:
     ParentPath: Virtual Acoustics\Factory Acoustic Textures
     guid: 6b663d46a83ca54f8b4a5fef12b883f6
     GuidInternal: 
-    m_lastTime: -8584412724873278141
+    m_lastTime: -8584405899949990780
     List:
     - name: Acoustic_Banner
       guid: f2532d2fccda8e408b8898b1b52a26d6
@@ -303,7 +303,7 @@ MonoBehaviour:
     ParentPath: Master-Mixer Hierarchy\Default Work Unit
     guid: 8cfd43de11af7d47b5e692b4ce1095e1
     GuidInternal: 
-    m_lastTime: -8584412724873965711
+    m_lastTime: -8584405899951581167
     List:
     - name: Master Audio Bus
       guid: d8a41415a61d2a41a17e75ca0c2149f3
@@ -331,7 +331,7 @@ MonoBehaviour:
     ParentPath: SoundBanks\Default Work Unit
     guid: 5c7ada4a153cc74385151189f9ec5955
     GuidInternal: 
-    m_lastTime: -8584406619841874779
+    m_lastTime: -8584405653404507803
     List:
     - name: GJ2025
       guid: ffa9084a25a4864c9cbc733125a7da99
@@ -347,20 +347,6 @@ MonoBehaviour:
         ObjectType: 7
         guid: ffa9084a25a4864c9cbc733125a7da99
       Path: SoundBanks\Default Work Unit\GJ2025
-    - name: Main
-      guid: 5b76e9b1bf255a40b3214cb03ae34857
-      id: 3161908922
-      PathAndIcons:
-      - ElementName: SoundBanks
-        ObjectType: 5
-        guid: 00000000000000000000000000000000
-      - ElementName: Default Work Unit
-        ObjectType: 12
-        guid: 5c7ada4a153cc74385151189f9ec5955
-      - ElementName: Main
-        ObjectType: 7
-        guid: 5b76e9b1bf255a40b3214cb03ae34857
-      Path: SoundBanks\Default Work Unit\Main
   EventWwu:
   - PhysicalPath: Events\Default Work Unit.wwu
     PathAndIcons:
@@ -373,7 +359,7 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: a9d6907fecff514fb1ab4d11d37de202
     GuidInternal: 
-    m_lastTime: -8584406619843173851
+    m_lastTime: -8584405899952081153
     List:
     - name: book
       guid: 51cba0402953974ab9a5053cffce82b9
@@ -390,8 +376,8 @@ MonoBehaviour:
         guid: 51cba0402953974ab9a5053cffce82b9
       Path: Events\Default Work Unit\book
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 3.2595
+      minDuration: 3.2595
     - name: broadcast01
       guid: 98ab9f5c8d0c564cb6a811c32cae771d
       id: 297487227
@@ -407,8 +393,8 @@ MonoBehaviour:
         guid: 98ab9f5c8d0c564cb6a811c32cae771d
       Path: Events\Default Work Unit\broadcast01
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 6.798625
+      minDuration: 6.798625
     - name: broadcast02wea
       guid: 96d82fddadaf874ab091e291cafb3cca
       id: 163504537
@@ -424,8 +410,8 @@ MonoBehaviour:
         guid: 96d82fddadaf874ab091e291cafb3cca
       Path: Events\Default Work Unit\broadcast02wea
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 11.4174795
+      minDuration: 11.4174795
     - name: buttonclick
       guid: 55f80c61c260eb42a13a94149c04b598
       id: 4051332235
@@ -441,8 +427,8 @@ MonoBehaviour:
         guid: 55f80c61c260eb42a13a94149c04b598
       Path: Events\Default Work Unit\buttonclick
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 0.30629167
+      minDuration: 0.30629167
     - name: buttonon
       guid: 6983b070a65e954a866ce47b50862abc
       id: 2929507982
@@ -458,8 +444,8 @@ MonoBehaviour:
         guid: 6983b070a65e954a866ce47b50862abc
       Path: Events\Default Work Unit\buttonon
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 0.30629167
+      minDuration: 0.30629167
     - name: clue
       guid: 411ca043e864394cba97b0885ec45016
       id: 4072605218
@@ -475,8 +461,8 @@ MonoBehaviour:
         guid: 411ca043e864394cba97b0885ec45016
       Path: Events\Default Work Unit\clue
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 0.6212292
+      minDuration: 0.6212292
     - name: crysound
       guid: fbdd80a8ff5c0644ac3400a10f11ce02
       id: 1849692216
@@ -492,8 +478,8 @@ MonoBehaviour:
         guid: fbdd80a8ff5c0644ac3400a10f11ce02
       Path: Events\Default Work Unit\crysound
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 4.083854
+      minDuration: 4.083854
     - name: doorlocked
       guid: 766643c39695a24e9a82c1f1e372f72f
       id: 116600283
@@ -509,8 +495,8 @@ MonoBehaviour:
         guid: 766643c39695a24e9a82c1f1e372f72f
       Path: Events\Default Work Unit\doorlocked
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 2.0515833
+      minDuration: 2.0515833
     - name: downstairs
       guid: 8b6dd544819fc540a497d8cdf8101c09
       id: 4106209011
@@ -526,8 +512,8 @@ MonoBehaviour:
         guid: 8b6dd544819fc540a497d8cdf8101c09
       Path: Events\Default Work Unit\downstairs
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 6.403458
+      minDuration: 6.403458
     - name: opendoor
       guid: 53028cc83f32d24da988ac619e0714e7
       id: 2122995345
@@ -543,8 +529,8 @@ MonoBehaviour:
         guid: 53028cc83f32d24da988ac619e0714e7
       Path: Events\Default Work Unit\opendoor
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 0.35797918
+      minDuration: 0.35797918
     - name: radio
       guid: e15ed159aa585c43afd8ee5200679903
       id: 2548238350
@@ -560,8 +546,8 @@ MonoBehaviour:
         guid: e15ed159aa585c43afd8ee5200679903
       Path: Events\Default Work Unit\radio
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 11.725146
+      minDuration: 11.725146
     - name: score_down
       guid: 94fb1ffdd1578143b7bf20f8c485dd3d
       id: 18713424
@@ -577,8 +563,8 @@ MonoBehaviour:
         guid: 94fb1ffdd1578143b7bf20f8c485dd3d
       Path: Events\Default Work Unit\score_down
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 0.51695836
+      minDuration: 0.51695836
     - name: signwoman
       guid: cd3407af141af847a8e8fdf2bc7df21f
       id: 404702068
@@ -594,8 +580,8 @@ MonoBehaviour:
         guid: cd3407af141af847a8e8fdf2bc7df21f
       Path: Events\Default Work Unit\signwoman
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 1.5001667
+      minDuration: 1.5001667
     - name: task
       guid: e5e20b32f08d1c49a4e4a63eb6fb6037
       id: 2753751826
@@ -611,8 +597,8 @@ MonoBehaviour:
         guid: e5e20b32f08d1c49a4e4a63eb6fb6037
       Path: Events\Default Work Unit\task
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 0.35291666
+      minDuration: 0.35291666
   RtpcWwu:
   - PhysicalPath: Game Parameters\Default Work Unit.wwu
     PathAndIcons:
@@ -625,7 +611,7 @@ MonoBehaviour:
     ParentPath: Game Parameters\Default Work Unit
     guid: b8a5cfe4f0564c4daf4c7cd6ebc552d5
     GuidInternal: 
-    m_lastTime: -8584406619843173851
+    m_lastTime: -8584405899952081153
     List:
     - name: HP
       guid: 11d6a412ed8f00419bba6028549aabf6
@@ -694,7 +680,7 @@ MonoBehaviour:
     ParentPath: Game Parameters\Factory Soundseed Air Game Syncs
     guid: 5577163b42fb8b4598bf96f557afb3b9
     GuidInternal: 
-    m_lastTime: -8584412724874005713
+    m_lastTime: -8584405899952071127
     List:
     - name: SS_Air_Fear
       guid: 59062ef746431c4ea1b1dab46a05101e
@@ -848,7 +834,7 @@ MonoBehaviour:
     ParentPath: States\Default Work Unit
     guid: 3f95915123e5ec47beb384a927913e7a
     GuidInternal: 
-    m_lastTime: -8584412724873318254
+    m_lastTime: -8584405899950020779
     List: []
   SwitchWwu:
   - PhysicalPath: Switches\Default Work Unit.wwu
@@ -862,7 +848,7 @@ MonoBehaviour:
     ParentPath: Switches\Default Work Unit
     guid: 84214e4e3f386148baaee2b95c5d4c1d
     GuidInternal: 
-    m_lastTime: -8584412580258791537
+    m_lastTime: -8584405899950010781
     List: []
   TriggerWwu:
   - PhysicalPath: Triggers\Default Work Unit.wwu
@@ -876,10 +862,10 @@ MonoBehaviour:
     ParentPath: Triggers\Default Work Unit
     guid: 7bc8ef99f37be94ab043edec32fc3174
     GuidInternal: 
-    m_lastTime: -8584412724873289227
+    m_lastTime: -8584405899950000782
     List: []
   ExpandedFileSystemItemIds: 
-  ExpandedWaapiItemIds: 06000000070000000b0000000c000000
+  ExpandedWaapiItemIds: 0500000006000000070000000b0000000c000000170000001800000019000000
   AutoSyncSelection: 0
   autoPopulateEnabled: 1
   currentDataSource: 0
