@@ -12,6 +12,11 @@ public class ItemService
         foreach (var itemO in sceneItems)
         {
             Item item = itemO.GetComponent<Item>();
+            if (item.itemData == null)
+            {
+                Debug.LogWarning($"场景物品{item}Data未配置！");
+                continue;
+            }
             if (item.itemData.itemId == null)
             {
                 Debug.LogWarning($"场景物品{item}ID为空！");

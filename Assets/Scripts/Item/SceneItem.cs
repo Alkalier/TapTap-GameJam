@@ -1,7 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public abstract class SceneItem : Item
 {
@@ -9,6 +12,9 @@ public abstract class SceneItem : Item
     public bool isInteractable = true;
     public bool isPickable = true;
     public bool destoryOnPickup = true;
+    public bool outLineOnHover = true;
+    public Material outlineMaterial;
+    private Material standardMaterial;
 
     [Header("缩放设置")]
     public float scaleMultiplier = 1.05f;
@@ -26,6 +32,17 @@ public abstract class SceneItem : Item
     private bool isHovering = false; // 当前是否正在悬停
     Vector3 targetScale = new Vector3(1.0f, 1.0f, 1.0f);
 
+    protected virtual void OutLine()
+    {
+        standardMaterial = GetComponent<Image>().material;
+        GetComponent<Image>().material = outlineMaterial;
+    }
+
+    protected virtual void RecoverMaterial()
+    {
+        GetComponent<Image>().material = standardMaterial;
+    }
+
     protected virtual void OnHover()
     {
         if (scaleOnHover)
@@ -37,6 +54,10 @@ public abstract class SceneItem : Item
         {
             lastCursorType = cursorService.GetCursorType();
             cursorService.SetCursor(cursorType);
+        }
+        if (outLineOnHover)
+        {
+            OutLine();
         }
     }
     protected virtual void OnExit()
@@ -50,7 +71,10 @@ public abstract class SceneItem : Item
         {
             cursorService.SetCursor(lastCursorType);
         }
-
+        if (outLineOnHover)
+        {
+            RecoverMaterial();
+        }
     }
 
     protected virtual void Start()
@@ -84,21 +108,21 @@ public abstract class SceneItem : Item
         }
     }
     // 鼠标进入物体时
-    protected virtual void OnMouseEnter()
+    public override void OnPointerEnter(PointerEventData eventData)
     {
         if (!isInteractable) return;
         OnHover();
     }
 
     // 鼠标离开物体时
-    protected virtual void OnMouseExit()
+    public override void OnPointerExit(PointerEventData eventData)
     {
         if (!isInteractable) return;
         OnExit();
     }
 
     // 鼠标点击时触发交互
-    protected virtual void OnMouseDown()
+    public override void OnPointerDown(PointerEventData eventData)
     {
         if (isInteractable)
         {

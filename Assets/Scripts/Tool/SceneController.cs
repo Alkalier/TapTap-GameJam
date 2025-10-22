@@ -25,7 +25,6 @@ public class SceneController : MonoBehaviour
         }
 
         currentSceneName = SceneManager.GetActiveScene().name;
-        LoadSceneWithLoading("start");
     }
 
     // 切换到目标场景（通过中转场景）
