@@ -6,7 +6,6 @@ public class Wardrobe : NormalSceneItem
 {
     protected override void InitializeInteract()
     {
-        
-
+        OnInteract.AddListener(() => { });
     }
 }

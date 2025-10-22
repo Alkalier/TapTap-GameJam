@@ -4,7 +4,6 @@ public enum GameEvents
     OnFlagChanged,
     OnActionPointChanged,
     OnAPClear,
-    OnApDown
 }
 
 public delegate void CallBack();

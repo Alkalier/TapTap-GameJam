@@ -17,8 +17,8 @@ public abstract class HotspotSceneItem : SceneItem
     {
         EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateState);
         EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateInteractState);
-        InitializeState();
         InitializeInteracts();
+        InitializeState();
         
     }
     protected override void UpdateState()
@@ -26,7 +26,9 @@ public abstract class HotspotSceneItem : SceneItem
         while (currentState < flagConditions.Count)
         {
             if (!IsFlagReached()) return;
+            BeforeStateChange?.Invoke();
             Debug.Log($"物品 {itemData.itemName}状态已切换至第{++currentState + 1}阶段");
+            AfterStateChange?.Invoke();
         }
     }
     protected virtual void UpdateInteractState()
@@ -74,20 +76,15 @@ public abstract class HotspotSceneItem : SceneItem
             return;
         }
         OnInteracts[currentState]?.Invoke();
-
-        
-        if(isPickable)
-        {
-            //TODO:进入背包
-
-
-            
-        }
     }
      protected virtual void OnDisable()
     {
         EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateState);
         EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateInteractState);
+        foreach(var events in OnInteracts)
+        {
+            events.RemoveAllListeners();
+        }
     }
     protected virtual void InitializeState()
     {
@@ -98,7 +95,9 @@ public abstract class HotspotSceneItem : SceneItem
             {
                 if (!flagService.IsReached(flag)) return;
             }
+            BeforeStateChange?.Invoke();
             currentState++;
+            AfterStateChange?.Invoke();
         }
     }
     
@@ -106,7 +105,7 @@ public abstract class HotspotSceneItem : SceneItem
     {
         GameContext.Instance.DiaLogManager.DisplayItemText(itemData.name, examineText[currentState]);
     }
-
     protected abstract void InitializeInteracts();
-
+    protected UnityEvent BeforeStateChange;
+    protected UnityEvent AfterStateChange;
 }

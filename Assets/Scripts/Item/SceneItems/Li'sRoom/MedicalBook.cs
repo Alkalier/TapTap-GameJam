@@ -6,6 +6,10 @@ public class MedicalBook : NormalSceneItem
 {
     protected override void InitializeInteract()
     {
+        OnInteract.AddListener(MedicalBookInteract);
+    }
+    private void MedicalBookInteract()
+    {
         
     }
 }

@@ -90,10 +90,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemData: {fileID: 11400000, guid: dcf81648f4d83144c89d7cb89c8db02a, type: 2}
   isInteractable: 1
-  isPickable: 1
-  destoryOnPickup: 1
+  isPickable: 0
+  destoryOnPickup: 0
   outLineOnHover: 1
-  outlineMaterial: {fileID: 0}
+  isDisplayText: 1
   scaleMultiplier: 1.05
   scaleSpeed: 10
   scaleOnHover: 1
@@ -103,7 +103,11 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   examineText:
-  - "\u5C0F\u4EBA\u5728\u91CC\u9762\u8DD1\uFF0C\u8FD8\u602A\u6709\u610F\u601D\u7684"
+  - "\u6563\u53D1\u7740\u5947\u602A\u7684\u5149"
+  - "\u6563\u53D1\u7740\u5947\u602A\u7684\u5149"
   ConsumeAps: 00000000
-  flagConditions: []
+  flagConditions:
+  - flags:
+    - {fileID: 11400000, guid: 283ad3fb310d27f4eab89e6ff68aba56, type: 2}
   interactFlagConditions: []
+  paper: {fileID: 0}

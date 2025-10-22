@@ -6,6 +6,7 @@ public class ClutterPile : NormalSceneItem
 {
     protected override void InitializeInteract()
     {
+        OnInteract.AddListener(() => { });
         
     }
 }

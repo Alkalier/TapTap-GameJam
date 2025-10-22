@@ -91,10 +91,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemData: {fileID: 11400000, guid: 9b8f7e88042a09f4984be34c457e686a, type: 2}
   isInteractable: 1
-  isPickable: 1
-  destoryOnPickup: 1
-  outLineOnHover: 1
-  outlineMaterial: {fileID: 0}
+  isPickable: 0
+  destoryOnPickup: 0
+  outLineOnHover: 0
+  isDisplayText: 1
   scaleMultiplier: 1.05
   scaleSpeed: 10
   scaleOnHover: 1

@@ -6,6 +6,10 @@ public class MoaoRoom : NormalSceneItem
 {
     protected override void InitializeInteract()
     {
-        
+        OnInteract.AddListener(ChangeToMoao);
+    }
+    private void ChangeToMoao()
+    {
+        SceneController.instance.LoadSceneDirect("Moao's Room");
     }
 }

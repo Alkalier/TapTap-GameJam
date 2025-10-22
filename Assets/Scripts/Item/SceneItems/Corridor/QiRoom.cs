@@ -6,7 +6,10 @@ public class QiRoom : NormalSceneItem
 {
     protected override void InitializeInteract()
     {
-        
+        OnInteract.AddListener(ChangeToQi);
+    }
+    private void ChangeToQi()
+    {
+        SceneController.instance.LoadSceneDirect("Qi's Room");
     }
 }
-

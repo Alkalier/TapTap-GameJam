@@ -6,6 +6,6 @@ public class Window : NormalSceneItem
 {
     protected override void InitializeInteract()
     {
-        
+        OnInteract.AddListener(() => { });
     }
 }

@@ -6,6 +6,11 @@ public class RestaurantSchedule : HotspotSceneItem
 {
     protected override void InitializeInteracts()
     {
-        //TODO
+        OnInteracts.Add(new UnityEngine.Events.UnityEvent());
+        OnInteracts[0].AddListener(FirstStage);
+    }
+    private void FirstStage()
+    {
+        
     }
 }

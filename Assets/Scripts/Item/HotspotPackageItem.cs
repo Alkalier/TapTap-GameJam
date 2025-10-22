@@ -112,6 +112,10 @@ public abstract class HotspotPackageItem : PackageItem
     {
         EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateState);
         EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateUseState);
+        foreach(var events in OnUses)
+        {
+            events.RemoveAllListeners();
+        }
     }
 
     [Serializable]

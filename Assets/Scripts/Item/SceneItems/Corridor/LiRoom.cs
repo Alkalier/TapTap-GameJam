@@ -6,6 +6,10 @@ public class LiRoom : NormalSceneItem
 {
     protected override void InitializeInteract()
     {
-        
+        OnInteract.AddListener(ChangeToLi);
+    }
+    private void ChangeToLi()
+    {
+        SceneController.instance.LoadSceneDirect("Li's Room");
     }
 }

@@ -30,6 +30,7 @@ public static class GameDataManager
         if (ap > _currentAP) return false;
         _currentAP -= ap;
         EventCenter.Broadcast(GameEvents.OnActionPointChanged);
+        
         return true;
     }
 

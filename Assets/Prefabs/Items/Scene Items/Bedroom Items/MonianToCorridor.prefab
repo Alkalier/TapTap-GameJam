@@ -94,6 +94,7 @@ MonoBehaviour:
   isPickable: 1
   destoryOnPickup: 1
   outLineOnHover: 1
+  isDisplayText: 0
   scaleMultiplier: 1.05
   scaleSpeed: 10
   scaleOnHover: 1

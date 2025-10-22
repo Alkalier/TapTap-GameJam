@@ -4,8 +4,17 @@ using UnityEngine;
 
 public class RestaurantRadio : HotspotSceneItem
 {
+    [SerializeField] private GameObject radio;
     protected override void InitializeInteracts()
     {
-        //TODO
+        
+    }
+    private void FirstStage()
+    {
+        //TODO:显示特写物品
+    }
+    private void SecondStage()
+    {
+        //TODO:显示特写物品
     }
 }
