@@ -79,6 +79,13 @@ public abstract class NormalPackageItem : PackageItem
     {
         EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateUseState);
     }
-    protected abstract void InitializeUse();
+
+    protected override void DisplayItemText()
+    {
+        PackageUI.Instance.packageItemText.text = examineText;
+        PackageUI.Instance.packageItemText.transform.position = transform.position + new Vector3(0, 25, 0);
+        PackageUI.Instance.packageItemText.gameObject.SetActive(true);
+    }
     
+    protected abstract void InitializeUse();
 }
