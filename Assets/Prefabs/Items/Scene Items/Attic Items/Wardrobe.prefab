@@ -210,10 +210,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79e61ed20754e7e47ab7b98cc7a8f7ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemData: {fileID: 0}
+  itemData: {fileID: 11400000, guid: 90d4c7bf05a629f4782ee072ce7a5c6a, type: 2}
   isInteractable: 1
   isPickable: 1
   destoryOnPickup: 1
+  outLineOnHover: 1
+  outlineMaterial: {fileID: 0}
   scaleMultiplier: 1.05
   scaleSpeed: 10
   scaleOnHover: 1
@@ -222,9 +224,9 @@ MonoBehaviour:
   OnPickup:
     m_PersistentCalls:
       m_Calls: []
-  examineText: 
+  examineText: "\u9601\u697C\u7684\u65E7\u8863\u67DC\uFF0C\u5E74\u8F7B\u65F6\u7684\u8863\u7269\u90FD\u5728\u8FD9\u91CC\u3002"
   flagConditions: []
-  consumeAp: 0
+  consumeAp: 1
 --- !u!1 &4206633591114653609
 GameObject:
   m_ObjectHideFlags: 0

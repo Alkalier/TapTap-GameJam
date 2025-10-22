@@ -88,10 +88,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 552d2a4a41a3cfe4680ad24638fca39c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemData: {fileID: 0}
+  itemData: {fileID: 11400000, guid: 0eedc848ea9c08c48922491ba14338a6, type: 2}
   isInteractable: 1
   isPickable: 1
   destoryOnPickup: 1
+  outLineOnHover: 1
+  outlineMaterial: {fileID: 0}
   scaleMultiplier: 1.05
   scaleSpeed: 10
   scaleOnHover: 1
@@ -100,6 +102,8 @@ MonoBehaviour:
   OnPickup:
     m_PersistentCalls:
       m_Calls: []
-  examineText: []
-  ConsumeAps: 
+  examineText:
+  - "\u8FD9\u680B\u623F\u5B50\u7684\u6784\u9020\u8FD8\u633A\u7B80\u5355"
+  ConsumeAps: 00000000
   flagConditions: []
+  interactFlagConditions: []

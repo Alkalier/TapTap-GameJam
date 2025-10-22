@@ -89,12 +89,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemData: {fileID: 11400000, guid: fed098c4f1ffb674c990498f8d562e27, type: 2}
-  stackSize: 1
   canUse: 1
-  consumeOnUse: 0
   examineTime: 1.5
   cursorType: 0
   hoverTime: 0
-  useStates: []
+  useStates:
+  - examineText: "\u6253\u5F00\u25A1\u25A1\u67DC\u5B50\u7684\u94A5\u5319"
+    successText: "\u6210\u529F\u6253\u5F00\uFF01"
+    failureText: "\u4E0D\u662F\u5F00\u8FD9\u4E2A\u25A1"
+    useFlagCondition: []
+    consumeOnUse: 0
+    consumeAp: 1
+  - examineText: "\u6253\u5F00\u25A1\u25A1\u67DC\u5B50\u7684\u94A5\u5319"
+    successText: "\u6210\u529F\u6253\u5F00\uFF01"
+    failureText: "\u4E0D\u662F\u5F00\u8FD9\u4E2A\u25A1"
+    useFlagCondition: []
+    consumeOnUse: 0
+    consumeAp: 1
+  - examineText: "\u6253\u5F00\u25A1\u25A1\u67DC\u5B50\u7684\u94A5\u5319"
+    successText: "\u6210\u529F\u6253\u5F00\uFF01"
+    failureText: "\u4E0D\u662F\u5F00\u8FD9\u4E2A\u25A1"
+    useFlagCondition: []
+    consumeOnUse: 0
+    consumeAp: 1
   flagConditions:
-  - flags: []
+  - flags:
+    - {fileID: 11400000, guid: daa4ba1da1bd6704ea3206d7956e2113, type: 2}
+    - {fileID: 11400000, guid: 7f3f569ba6bdc5c4585999ceeadd6a2c, type: 2}
