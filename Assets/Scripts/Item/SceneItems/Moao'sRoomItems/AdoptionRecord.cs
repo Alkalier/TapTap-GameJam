@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class AdoptionRecord : HotspotSceneItem
 {
+    [SerializeField] private GameObject FirstObj;
+    [SerializeField] private GameObject SecondObj;
+    [SerializeField] private GameObject ThirdObj;
     protected override void InitializeInteracts()
     {
         //TODO
@@ -17,7 +20,7 @@ public class AdoptionRecord : HotspotSceneItem
 
     private void FirstStage()
     {
-
+        //TODO:每个阶段显示不同对应OBJ
     }
     private void SecondStage()
     {

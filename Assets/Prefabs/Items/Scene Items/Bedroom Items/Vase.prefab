@@ -91,8 +91,9 @@ MonoBehaviour:
   itemData: {fileID: 11400000, guid: 6d5230b5c6ece2243bd131105dd90ddf, type: 2}
   isInteractable: 0
   isPickable: 1
-  destoryOnPickup: 1
+  destoryOnPickup: 0
   outLineOnHover: 1
+  isDisplayText: 1
   scaleMultiplier: 1.05
   scaleSpeed: 10
   scaleOnHover: 1

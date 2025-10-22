@@ -142,7 +142,7 @@ public abstract class SceneItem : Item
         if (!isPickable) return;
 
         OnPickup?.Invoke();
-
+        packageService.AddItem(itemId);
         if (destoryOnPickup) Destroy(gameObject);
         else gameObject.SetActive(false);
     }

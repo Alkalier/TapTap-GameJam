@@ -5,25 +5,34 @@ using UnityEngine.Events;
 
 public class Cranes : HotspotSceneItem
 {
+    private int _interactCount = 0;
+    [SerializeField] private GameObject paper;
+
     protected override void InitializeInteracts()
     {
+        paper.SetActive(false);
+        OnInteracts.Add(new UnityEvent());
         OnInteracts.Add(new UnityEvent());
         OnInteracts[0].AddListener(FirstStage);
+        OnInteracts[1].AddListener(SecondStage);
+        if(flagService.IsReached("FLG_STAGE01_AO_CRANE_INTERACTED") && !flagService.IsReached("FLG_STAGE01_AO_PAPER2"))
+        {
+            paper.SetActive(true);
+        }
     }
     private void FirstStage()
     {
-        if (!isPickable) return;
-        PickUp();
-        //TODO:如果背包的纸条数小于两个
-        if (true)
+        _interactCount++;
+        if (_interactCount == 4)
         {
-            //TODO:将纸条收入背包
-
+            examineText[0] = "好像有什么东西突然出现了";
+            flagService.Reach("FLG_STAGE01_AO_CRANE_INTERACTED");
+            paper.SetActive(true);
         }
-        else
-        {
-            //TODO:提示，三条纸条合成钥匙
-            
-        }
+    }
+    private void SecondStage()
+    {
+        
+        
     }
 }

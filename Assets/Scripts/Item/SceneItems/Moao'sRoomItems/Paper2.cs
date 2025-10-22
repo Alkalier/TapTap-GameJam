@@ -14,16 +14,14 @@ public class Paper2 : HotspotSceneItem
     {
         if (!isPickable) return;
         PickUp();
-        //TODO:如果背包的纸条数小于两个
-        if (true)
+        flagService.Reach("FLG_STAGE01_AO_PAPER2");
+        if (packageService.GetItem("ITEM_PAPER_1") != null && packageService.GetItem("ITEM_PAPER_3") != null) 
         {
-            //TODO:将纸条收入背包
-
-        }
-        else
-        {
-            //TODO:提示，三条纸条合成钥匙
-            
+            packageService.DeleteItem(itemId);   
+            packageService.DeleteItem("ITEM_PAPER_1");
+            packageService.DeleteItem("ITEM_PAPER_3");
+            packageService.AddItem("ITEM_KEY_BANANA_BACKPACK");
+            flagService.Reach("FLG_STAGE01_PAPERS_COMBINED");
         }
     }
 }

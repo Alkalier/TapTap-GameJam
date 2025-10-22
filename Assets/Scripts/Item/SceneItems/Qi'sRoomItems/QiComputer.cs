@@ -8,6 +8,7 @@ public class QiComputer : HotspotSceneItem
     [SerializeField] private GameObject paper;
     protected override void InitializeInteracts()
     {
+        paper.SetActive(false);
         OnInteracts.Add(new UnityEvent());
         OnInteracts.Add(new UnityEvent());
         OnInteracts[0].AddListener(FirstStage);
