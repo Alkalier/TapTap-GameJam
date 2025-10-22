@@ -17,6 +17,8 @@ public class GameContext : MonoBehaviour
     [SerializeField] private List<GameObject> allSceneItems;
     [SerializeField] private List<GameObject> allPackageItems;
     [SerializeField] public Material outlineMaterial;
+    [Header("Wwise配置")]
+    [SerializeField] private WwiseEventConfig eventConfig;
     public FlagService FlagService { get; private set; }
     public CursorService CursorService{ get; private set; }
     public ItemService ItemService { get; private set; }
@@ -37,6 +39,7 @@ public class GameContext : MonoBehaviour
         InitCursorService();
         InitItemService();
         InitPackageService();
+        InitWwiseEvents();
     }
     // 初始化FlagService
     private void InitFlagService()
@@ -55,9 +58,14 @@ public class GameContext : MonoBehaviour
         ItemService = new ItemService();
         ItemService.Initialize(allSceneItems, allPackageItems);
     }
-    
+
     private void InitPackageService()
     {
         PackageService = new PackageService();
+    }
+    private void InitWwiseEvents()
+    {
+        WwiseManager.Init();
+        WwiseEvents.Init(eventConfig);
     }
 }

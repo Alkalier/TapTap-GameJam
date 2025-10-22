@@ -93,7 +93,6 @@ MonoBehaviour:
   isPickable: 1
   destoryOnPickup: 1
   outLineOnHover: 1
-  outlineMaterial: {fileID: 0}
   scaleMultiplier: 1.05
   scaleSpeed: 10
   scaleOnHover: 1
@@ -104,6 +103,6 @@ MonoBehaviour:
       m_Calls: []
   examineText:
   - "\u65F6\u523B\u7559\u610F\u4ED6\u7684\u884C\u52A8"
-  ConsumeAps: 01000000010000000100000001000000
+  ConsumeAps: 01000000
   flagConditions: []
   interactFlagConditions: []

@@ -23,6 +23,7 @@ public class Calendar : HotspotSceneItem
 
         
         flagService.Reach("FLG_STAGE01_TASK_FIND_EXIT");
+        flagService.Reach("FLG_STAGE01_BEDROOM_CALENDAR");
     }
     private void SecondState()
     {

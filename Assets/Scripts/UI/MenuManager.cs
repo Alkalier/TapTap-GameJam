@@ -17,23 +17,32 @@ public class MenuManager : MonoBehaviour
     public void Start()
     {
         StartButton.onClick?.AddListener(StartGame);
-        //TODO:Load操作
+        LoadButton.onClick?.AddListener(LoadGame);
         EndButton.onClick?.AddListener(EndGame);
+        WwiseManager.SetVolume(WwiseSoundSwitch.TotalVolume, 100);
+        WwiseManager.SetVolume(WwiseSoundSwitch.SFXVolume, 100);
     }
     public void OnDisable()
     {
         StartButton.onClick?.RemoveAllListeners();
         LoadButton.onClick?.RemoveAllListeners();
         EndButton.onClick?.RemoveAllListeners();
-        
+
+    }
+    public void LoadGame()
+    {
+        WwiseManager.Play(WwiseEvents.ButtonClick);
+        //TODO:Load操作
     }
     public void StartGame()
     {
         flagService.Reach("FLG_STAGE01_ENTERED");
+        WwiseManager.Play(WwiseEvents.ButtonClick);
         SceneController.instance.LoadSceneDirect("Monian's Room");
     }
     public void EndGame()
     {
+        WwiseManager.Play(WwiseEvents.ButtonClick);
         Application.Quit();
     }
 }

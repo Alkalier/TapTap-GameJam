@@ -89,11 +89,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemData: {fileID: 11400000, guid: 6d5230b5c6ece2243bd131105dd90ddf, type: 2}
-  isInteractable: 1
+  isInteractable: 0
   isPickable: 1
   destoryOnPickup: 1
   outLineOnHover: 1
-  outlineMaterial: {fileID: 2100000, guid: 52fbecc8f620e3848a04c3d4fb7407f1, type: 2}
   scaleMultiplier: 1.05
   scaleSpeed: 10
   scaleOnHover: 1
@@ -106,4 +105,5 @@ MonoBehaviour:
   - "\u5C0F\u79BB\u9001\u7684\u82B1\u74F6"
   ConsumeAps: 01000000
   flagConditions: []
-  interactFlagConditions: []
+  interactFlagConditions:
+  - {fileID: 11400000, guid: 053dc97664087c640990515d2b9bcf8d, type: 2}

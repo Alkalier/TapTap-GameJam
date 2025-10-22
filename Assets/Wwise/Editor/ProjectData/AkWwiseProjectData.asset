@@ -331,7 +331,7 @@ MonoBehaviour:
     ParentPath: SoundBanks\Default Work Unit
     guid: 5c7ada4a153cc74385151189f9ec5955
     GuidInternal: 
-    m_lastTime: -8584404808695692237
+    m_lastTime: -8584404792783032438
     List:
     - name: GJ2025
       guid: ffa9084a25a4864c9cbc733125a7da99
@@ -359,7 +359,7 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: a9d6907fecff514fb1ab4d11d37de202
     GuidInternal: 
-    m_lastTime: -8584404808696354766
+    m_lastTime: -8584404792783565075
     List:
     - name: book
       guid: 51cba0402953974ab9a5053cffce82b9
@@ -529,8 +529,8 @@ MonoBehaviour:
         guid: 3e62191860347743aa250d1c9098f310
       Path: Events\Default Work Unit\glass
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 0.64754164
+      minDuration: 0.64754164
     - name: opendoor
       guid: 53028cc83f32d24da988ac619e0714e7
       id: 2122995345
@@ -563,8 +563,8 @@ MonoBehaviour:
         guid: da625ba5148b1d4b862797b2e1839b73
       Path: Events\Default Work Unit\people
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 20.083376
+      minDuration: 20.083376
     - name: radio
       guid: e15ed159aa585c43afd8ee5200679903
       id: 2548238350
@@ -899,7 +899,7 @@ MonoBehaviour:
     m_lastTime: -8584405899950000782
     List: []
   ExpandedFileSystemItemIds: 
-  ExpandedWaapiItemIds: 0500000006000000070000000b0000000c000000170000001800000019000000
+  ExpandedWaapiItemIds: 0500000006000000070000000b0000000c0000001700000018000000190000001a000000
   AutoSyncSelection: 0
   autoPopulateEnabled: 1
   currentDataSource: 0
