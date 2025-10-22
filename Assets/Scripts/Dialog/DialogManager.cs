@@ -9,11 +9,6 @@ using System.Text.RegularExpressions;
 public class DiaLogManager : MonoBehaviour
 {
     /// <summary>
-    /// 对话内容文本文件，csv格式
-    /// </summary> 
-    public TextAsset dialogDataFile;
-
-    /// <summary>
     /// 对话角色图像
     /// </summary>
     public Image image;
@@ -41,12 +36,12 @@ public class DiaLogManager : MonoBehaviour
     /// <summary>
     /// 当前对话索引值
     /// </summary>
-    public int dialogIndex;
+    private int dialogIndex;
 
     /// <summary>
     /// 对话文本按行分割
     /// </summary>
-    public string[] dialogRows;
+    private string[] dialogRows;
 
     /// <summary>
     /// 继续按钮

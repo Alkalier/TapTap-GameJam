@@ -291,6 +291,7 @@ MonoBehaviour:
   - {fileID: 7931310780107615646, guid: 3aacfc14dad2a9144adaa5795eab7ecf, type: 3}
   - {fileID: 6508263329041720742, guid: 6e27e09c3f5fc384ea7612b9ed6d0d17, type: 3}
   - {fileID: 8395150054483007244, guid: 8c46e281ef3c022429a9a93d51aa0bc2, type: 3}
+  outlineMaterial: {fileID: 2100000, guid: 52fbecc8f620e3848a04c3d4fb7407f1, type: 2}
   DiaLogManager: {fileID: 1629613703}
 --- !u!4 &179709433
 Transform:
@@ -1846,13 +1847,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ec5216d4b40aee4388d0cfd543474be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dialogDataFile: {fileID: 0}
   image: {fileID: 191566811}
   nameText: {fileID: 1153525096}
   dialogText: {fileID: 213412802}
   sprites: []
-  dialogIndex: 0
-  dialogRows: []
   dialogUI: {fileID: 199522585}
   next: {fileID: 1452946486}
   optionButton: {fileID: 1790170750020570719, guid: 9f6dce32359c8fe4fbecf100d15ad204, type: 3}
