@@ -30,7 +30,7 @@ public class MenuManager : MonoBehaviour
     public void StartGame()
     {
         flagService.Reach("FLG_STAGE01_ENTERED");
-        SceneController.instance.LoadSceneDirect("Bedroom");
+        SceneController.instance.LoadSceneDirect("Monian's Room");
     }
     public void EndGame()
     {

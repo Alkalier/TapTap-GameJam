@@ -16,6 +16,7 @@ public class GameContext : MonoBehaviour
     [Header("物品配置")]
     [SerializeField] private List<GameObject> allSceneItems;
     [SerializeField] private List<GameObject> allPackageItems;
+    [SerializeField] public Material outlineMaterial;
     public FlagService FlagService { get; private set; }
     public CursorService CursorService{ get; private set; }
     public ItemService ItemService { get; private set; }

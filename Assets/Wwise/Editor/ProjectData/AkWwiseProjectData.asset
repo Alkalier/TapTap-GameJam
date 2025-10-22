@@ -331,7 +331,7 @@ MonoBehaviour:
     ParentPath: SoundBanks\Default Work Unit
     guid: 5c7ada4a153cc74385151189f9ec5955
     GuidInternal: 
-    m_lastTime: -8584405653404507803
+    m_lastTime: -8584404808695692237
     List:
     - name: GJ2025
       guid: ffa9084a25a4864c9cbc733125a7da99
@@ -359,7 +359,7 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: a9d6907fecff514fb1ab4d11d37de202
     GuidInternal: 
-    m_lastTime: -8584405899952081153
+    m_lastTime: -8584404808696354766
     List:
     - name: book
       guid: 51cba0402953974ab9a5053cffce82b9
@@ -514,6 +514,23 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 6.403458
       minDuration: 6.403458
+    - name: glass
+      guid: 3e62191860347743aa250d1c9098f310
+      id: 2449969375
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: glass
+        ObjectType: 3
+        guid: 3e62191860347743aa250d1c9098f310
+      Path: Events\Default Work Unit\glass
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
     - name: opendoor
       guid: 53028cc83f32d24da988ac619e0714e7
       id: 2122995345
@@ -531,6 +548,23 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 0.35797918
       minDuration: 0.35797918
+    - name: people
+      guid: da625ba5148b1d4b862797b2e1839b73
+      id: 1417401084
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: people
+        ObjectType: 3
+        guid: da625ba5148b1d4b862797b2e1839b73
+      Path: Events\Default Work Unit\people
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
     - name: radio
       guid: e15ed159aa585c43afd8ee5200679903
       id: 2548238350

@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{4A08A9FF-A425-4C86-9CBC-733125A7DA99}",
     "Language": "SFX",
-    "Hash": "{D41D675A-3E23-B2CB-D7A5-28F8EB3F9F9A}",
+    "Hash": "{ABD66727-B7D2-5D7E-D6FB-1B59C645F774}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\GJ2025",
     "ShortName": "GJ2025",
     "Path": "GJ2025.bnk",
@@ -53,7 +53,15 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "broadcast_02.wav",
-      "CachePath": "18/{181A6F99-4574-E113-CDFA-882675D1A779}.wem"
+      "CachePath": "89/{896CF375-09BE-39BE-4DE3-2E906E1C254A}.wem"
+     },
+     {
+      "Id": "605499182",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "glass.wav",
+      "CachePath": "9F/{9F180E88-37BA-0AD8-43C8-87BA6DEF28B0}.wem"
      },
      {
       "Id": "651235621",
@@ -85,7 +93,15 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "score down.wav",
-      "CachePath": "C5/{C5F4132F-AC28-81E1-5653-053ECB726631}.wem"
+      "CachePath": "38/{3899EBD1-A7BD-E78D-25BB-A6704CFA2C52}.wem"
+     },
+     {
+      "Id": "826092949",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "people.wav",
+      "CachePath": "7F/{7F418452-9648-FA7B-373B-FB5DD99234EE}.wem"
      },
      {
       "Id": "890612224",
@@ -117,7 +133,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "task.wav",
-      "CachePath": "F6/{F668D8BE-978B-0740-55BE-9D0EA931BB37}.wem"
+      "CachePath": "CB/{CB6893A4-A098-208F-60BC-C62280C92DAB}.wem"
      },
      {
       "Id": "1058938647",
@@ -256,6 +272,20 @@
       ]
      },
      {
+      "Id": "2449969375",
+      "Name": "glass",
+      "ObjectPath": "\\Events\\Default Work Unit\\glass",
+      "GUID": "{1819623E-3460-4377-AA25-0D1C9098F310}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.64754164",
+      "DurationMax": "0.64754164",
+      "MediaRefs": [
+       {
+        "Id": "605499182"
+       }
+      ]
+     },
+     {
       "Id": "2122995345",
       "Name": "opendoor",
       "ObjectPath": "\\Events\\Default Work Unit\\opendoor",
@@ -266,6 +296,20 @@
       "MediaRefs": [
        {
         "Id": "142558626"
+       }
+      ]
+     },
+     {
+      "Id": "1417401084",
+      "Name": "people",
+      "ObjectPath": "\\Events\\Default Work Unit\\people",
+      "GUID": "{A55B62DA-8B14-4B1D-8627-97B2E1839B73}",
+      "DurationType": "OneShot",
+      "DurationMin": "20.083376",
+      "DurationMax": "20.083376",
+      "MediaRefs": [
+       {
+        "Id": "826092949"
        }
       ]
      },
@@ -342,6 +386,6 @@
     ]
    }
   ],
-  "FileHash": "{EE5094DE-1672-A64E-B5E8-1216ED20D977}"
+  "FileHash": "{49497E48-8170-CC84-7AC5-C5D7E7B950F1}"
  }
 }
