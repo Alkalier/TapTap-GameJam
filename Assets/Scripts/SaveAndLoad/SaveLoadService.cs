@@ -344,7 +344,7 @@ public static class SaveLoadService
         };
     }
     
-    private static List<PackageItemDate> GatherBackpackData()
+    private static List<PackageItemData> GatherBackpackData()
     {
         // 从背包系统获取数据
         var backpack = GameContext.Instance.PackageService.SavePackage();
@@ -377,7 +377,7 @@ public static class SaveLoadService
         GameDataManager.SetCurrentGameStage(data.currentGameStage);
     }
     
-    private static void ApplyBackpackData(List<PackageItemDate> data)
+    private static void ApplyBackpackData(List<PackageItemData> data)
     {
         // 应用到背包系统
         GameContext.Instance.PackageService.LoadPackage(data);
