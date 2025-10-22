@@ -22,6 +22,11 @@ public class PackageUI : MonoBehaviour
         }
     }
 
+    private void UpdateUI()
+    {
+        
+    }
+
     public void OnBackgroundClick()
     {
         itemUseButton.gameObject.SetActive(false);

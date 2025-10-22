@@ -21,7 +21,7 @@ public class PackageService
         return items.Count;
     }
 
-    public bool AddItem(int _id, int _num = 1)
+    public bool AddItem(string _id, int _num = 1)
     {
         if (items.Count >= packageSize)
         {
@@ -44,7 +44,7 @@ public class PackageService
         return true;
     }
 
-    public PackageItemDate GetItem(int _id)
+    public PackageItemDate GetItem(string _id)
     {
         foreach (var item in items)
         {
@@ -63,7 +63,18 @@ public class PackageService
         return items.Remove(_item);
     }
 
-    public bool ReduceItem(int _id, int _num)
+    public bool DeleteItem(string _id)
+    {
+        PackageItemDate targetItem = GetItem(_id);
+        if (targetItem == null) return false;
+        else
+        {
+            items.Remove(targetItem);
+            return true;
+        }
+    }
+
+    public bool ReduceItem(string _id, int _num)
     {
         foreach (var item in items)
         {
@@ -100,7 +111,7 @@ public class PackageService
 [Serializable]
 public class PackageItemDate
 {
-    public int id;
+    public string id;
     public int num;
     public bool isNew;
 

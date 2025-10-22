@@ -4,8 +4,13 @@ using UnityEngine;
 
 public class PackagePaper1 : HotspotPackageItem
 {
+    void Awake()
+    {
+        
+    }
     protected override void InitializeUses()
     {
         
     }
+
 }
