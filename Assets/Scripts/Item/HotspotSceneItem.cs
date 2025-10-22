@@ -106,6 +106,6 @@ public abstract class HotspotSceneItem : SceneItem
         GameContext.Instance.DiaLogManager.DisplayItemText(itemData.name, examineText[currentState]);
     }
     protected abstract void InitializeInteracts();
-    protected UnityEvent BeforeStateChange;
-    protected UnityEvent AfterStateChange;
+    protected UnityEvent BeforeStateChange = new UnityEvent();
+    protected UnityEvent AfterStateChange = new UnityEvent();
 }
