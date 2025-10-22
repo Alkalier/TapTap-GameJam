@@ -110,6 +110,7 @@ public class DiaLogManager : MonoBehaviour
     #region 物品文本显示
     public void DisplayItemText(string _name, string _text)
     {
+        corruptionRate = 0f;
         diaLogType = DiaLogType.Item;
         dialogUI.SetActive(true);
         UpdateText(_name, _text);
