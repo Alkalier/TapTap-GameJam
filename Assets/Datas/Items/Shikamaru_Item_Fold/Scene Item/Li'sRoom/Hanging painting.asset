@@ -9,7 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eff16a8399c2a0b4e9ef8247471d7074, type: 3}
-  m_Name: FLG_STAGE01_PAPERS_COMBINED
+  m_Script: {fileID: 11500000, guid: d55161e78d5808a40892c766791fc6fc, type: 3}
+  m_Name: Hanging painting
   m_EditorClassIdentifier: 
-  FlagId: FLG_STAGE01_BEDROOM_BASE_INTERACTIONS
+  itemId: OBJ_FRAME_LI
+  itemName: "\u6302\u753B"
+  isHotspot: 1

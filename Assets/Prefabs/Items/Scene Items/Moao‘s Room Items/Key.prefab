@@ -88,12 +88,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ce9156e804f3084d8279d07a8a135e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemData: {fileID: 0}
-  stackSize: 1
+  itemData: {fileID: 11400000, guid: 3729b062f3bdcd348bc1d9fb1c3769ce, type: 2}
   canUse: 1
-  consumeOnUse: 0
   examineTime: 1.5
   cursorType: 0
   hoverTime: 0
-  useStates: []
-  flagConditions: []
+  useStates:
+  - examineText: "\u6302\u5728\u53EF\u7231\u73A9\u5076\u4E0A\u7684\u94A5\u5319\u4F3C\u4E4E\u80FD\u591F\u6253\u5F00\u4EC0\u4E48"
+    successText: 
+    failureText: 
+    useFlagCondition: []
+    consumeOnUse: 0
+    consumeAp: 1
+  - examineText: "\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u6253\u5F00\u25A1\u25A1"
+    successText: 
+    failureText: 
+    useFlagCondition: []
+    consumeOnUse: 0
+    consumeAp: 1
+  flagConditions:
+  - flags:
+    - {fileID: 11400000, guid: 8155d93277a29fc459913d2771e40990, type: 2}

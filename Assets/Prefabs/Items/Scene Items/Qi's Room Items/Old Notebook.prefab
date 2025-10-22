@@ -88,7 +88,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed48a347ad1f960488f1b327b85e363b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemData: {fileID: 0}
+  itemData: {fileID: 11400000, guid: e620499bc1b1c8e409f873752eb4f886, type: 2}
   isInteractable: 0
   isPickable: 1
   destoryOnPickup: 1
@@ -102,6 +102,13 @@ MonoBehaviour:
   OnPickup:
     m_PersistentCalls:
       m_Calls: []
-  examineText: []
-  ConsumeAps: 
-  flagConditions: []
+  examineText:
+  - "\u25A1\u25A11942\u5E74\u51FA\u751F\uFF0C\u5F53\u8FC7\u4E52\uFF0C\u6253\u8FC7\u25A1\u25A1\u6218\u4E89\u3002\u4ED6\u4E00\u76F4\u4EE5\u8FD9\u4E2A\u4E8B\u8FF9\u9A84\u50B2\uFF0C\u7ECF\u5E38\u8BF4\u4ED6\u5F53\u73ED\u957F\u7684\u6545\u4E8B\u3002\u4E0E\u4F73\u4F73\u7ED3\u5A5A\uFF0C\u80B2\u6709\u4E00\u5B50\uFF0C\u4E0E\u4E24\u4E2A\u5B59\u5973\uFF0C\u5FEB\u4E50\u7684\u5B89\u4EAB\u665A\u5E74\u3002\u6700\u5927\u7684\u4E50\u8DA3\u6536\u542C\u662F\u4F53\u80B2\u54A8\u8BE2
+    98.74"
+  - "\u25A1\u25A11942\u5E74\u51FA\u751F\uFF0C\u5F53\u8FC7\u25A1\uFF0C\u6253\u8FC7\u25A1\u25A1\u6218\u4E89\u3002\u4ED6\u4E00\u76F4\u4EE5\u8FD9\u4E2A\u4E8B\u8FF9\u9A84\u50B2\uFF0C\u7ECF\u5E38\u8BF4\u4ED6\u5F53\u73ED\u957F\u7684\u6545\u4E8B\u3002\u4E0E\u25A1\u25A1\u25A1\u25A1\uFF0C\u25A1\u25A1\u25A1\u5B50\uFF0C\u4E0E\u4E24\u4E2A\u25A1\u25A1\uFF0C\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u3002\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u4F53\u80B2\u54A8\u8BE2
+    98.74"
+  ConsumeAps: 01000000
+  flagConditions:
+  - flags:
+    - {fileID: 11400000, guid: 95ed8b854f174f5428128df27611b471, type: 2}
+  interactFlagConditions: []

@@ -88,15 +88,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a1fd3956626e8748bb1ba16dd9183ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemData: {fileID: 0}
-  stackSize: 1
+  itemData: {fileID: 11400000, guid: a998af505e2d39f438d13ea10889583c, type: 2}
   canUse: 1
-  consumeOnUse: 0
   examineTime: 1.5
   cursorType: 0
   hoverTime: 0
-  examineText: 
-  useSuccessText: 
+  examineText: "\u770B\u4E0A\u53BB\u5F88\u53EF\u7231\uFF0C\u5F88\u50CF\u25A1\u25A1\u968F\u8EAB\u643A\u5E26\u7684\u6302\u4EF6\u3002"
+  useSuccessText: "\u83B7\u5F97\u7EB8\u67612"
   useFailedText: 
+  consumeOnUse: 0
   flagConditions: []
-  consumeAp: 0
+  consumeAp: 1
