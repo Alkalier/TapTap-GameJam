@@ -3222,6 +3222,42 @@ PrefabInstance:
       propertyPath: ConsumeAps.Array.data[0]
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4570316256953085640, guid: 4dd51aa14718ba742b5b56de6f734446, type: 3}
+      propertyPath: examineText.Array.data[0]
+      value: "\u4E00\u4E2A\u5BC6\u7801\u76D2\uFF0C\u770B\u6837\u5B50\u9700\u8981\u56DB\u4F4D\u5BC6\u7801\u624D\u80FD\u6253\u5F00"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4570316256953085640, guid: 4dd51aa14718ba742b5b56de6f734446, type: 3}
+      propertyPath: examineText.Array.data[1]
+      value: "\u88AB\u6253\u5F00\u4E86\u7684\u5BC6\u7801\u76D2\uFF0C\u91CC\u9762\u4EC0\u4E48\u90FD\u6CA1\u6709"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4570316256953085640, guid: 4dd51aa14718ba742b5b56de6f734446, type: 3}
+      propertyPath: examineText.Array.data[2]
+      value: "\u4E00\u4E2A\u76D2\u5B50"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4570316256953085640, guid: 4dd51aa14718ba742b5b56de6f734446, type: 3}
+      propertyPath: flagConditions.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4570316256953085640, guid: 4dd51aa14718ba742b5b56de6f734446, type: 3}
+      propertyPath: flagConditions.Array.data[0].flags.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4570316256953085640, guid: 4dd51aa14718ba742b5b56de6f734446, type: 3}
+      propertyPath: flagConditions.Array.data[1].flags.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4570316256953085640, guid: 4dd51aa14718ba742b5b56de6f734446, type: 3}
+      propertyPath: flagConditions.Array.data[0].flags.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 0ff98692a4f8daf4da4c980a913c139c, type: 2}
+    - target: {fileID: 4570316256953085640, guid: 4dd51aa14718ba742b5b56de6f734446, type: 3}
+      propertyPath: flagConditions.Array.data[0].flags.Array.data[2]
+      value: 
+      objectReference: {fileID: 11400000, guid: 0ff98692a4f8daf4da4c980a913c139c, type: 2}
+    - target: {fileID: 4570316256953085640, guid: 4dd51aa14718ba742b5b56de6f734446, type: 3}
+      propertyPath: flagConditions.Array.data[1].flags.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 05c773bb6eac7a64f986c320c6ac88f3, type: 2}
     - target: {fileID: 5198370564810743510, guid: 4dd51aa14718ba742b5b56de6f734446, type: 3}
       propertyPath: m_Name
       value: Password Box

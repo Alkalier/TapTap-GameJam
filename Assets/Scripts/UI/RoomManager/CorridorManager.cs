@@ -32,6 +32,7 @@ public class CorridorManager : MonoBehaviour
         flagService.Reach("FLG_STAGE01_CORRIDOR_RETURN_EVENT");
         SaveLoadService.StageSave(GameStateManager.Instance.GetCurrentGameState(), "一阶段存档");
         
+        
         //TODO:日常BGM播放 目前还没做出来
     }
 

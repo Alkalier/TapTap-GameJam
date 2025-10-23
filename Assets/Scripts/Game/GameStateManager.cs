@@ -44,7 +44,7 @@ public class GameStateManager : MonoBehaviour
     {
         return _currentGameState;
     }
-    public void SetCurrGameState(int gameState)
+    public void SetCurrentGameState(int gameState)
     {
         _currentGameState = gameState; 
     }
