@@ -10,8 +10,7 @@ public class LivingRoomToRestaurant : NormalSceneItem
     }
     private void ChangeToRestaurant()
     {
-        SpecialCameraManager.instance.ChangeCamera("餐厅");
-        SceneController.instance.LoadSceneDirect("Restaurant");
+        SpecialCameraManager.instance.ChangeCameraWithBlurEffect("餐厅");
         WwiseManager.Play(WwiseEvents.OpenDoor);
     }
 }

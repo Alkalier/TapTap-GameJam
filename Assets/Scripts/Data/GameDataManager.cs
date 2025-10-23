@@ -18,6 +18,11 @@ public static class GameDataManager
         return _specialCameraName;
     }
 
+    public static int GetCurrentGameStage()
+    {
+        return _currentGameStage;
+    }
+
     public static int GetCurrentAp()
     {
         return _currentAP;
@@ -79,6 +84,11 @@ public static class GameDataManager
 
     public static void SetApBreakMax(bool canApBreakMax) => _canApBreakMax = canApBreakMax;
     public static void SetSpecialCameraName(string specialCameraName) => _specialCameraName = specialCameraName;
+
+    public static void SetCurrentGameStage(int val)
+    {
+        _currentGameStage = val;
+    }
     public static void SetCurrentAp(int val)
     {
         _currentAP = val;

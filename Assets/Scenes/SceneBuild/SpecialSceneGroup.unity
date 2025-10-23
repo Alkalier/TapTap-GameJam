@@ -1666,6 +1666,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 303362986644435398, guid: 9bd6aabb4c585924096b8e98b174bdd1, type: 3}
+      propertyPath: isInteractable
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 303362986644435398, guid: 9bd6aabb4c585924096b8e98b174bdd1, type: 3}
       propertyPath: outLineOnHover
       value: 0
       objectReference: {fileID: 0}
@@ -2292,6 +2296,10 @@ PrefabInstance:
     - target: {fileID: 6842871364213624098, guid: e73323de4cfebe14592bc54cb3d93db3, type: 3}
       propertyPath: isDisplayText
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6842871364213624098, guid: e73323de4cfebe14592bc54cb3d93db3, type: 3}
+      propertyPath: isInteractable
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6842871364213624098, guid: e73323de4cfebe14592bc54cb3d93db3, type: 3}
       propertyPath: outLineOnHover
@@ -4055,6 +4063,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4931365608789170814, guid: 0ec62ebeb5837c4408df8e92b5e700c4, type: 3}
+      propertyPath: isInteractable
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8861199033032372869, guid: 0ec62ebeb5837c4408df8e92b5e700c4, type: 3}
       propertyPath: m_Name
       value: Moao's Room
@@ -4831,7 +4843,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 621632853565059768, guid: 27cf2869a7862124e8aae9b266c1b789, type: 3}
       propertyPath: isInteractable
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 621632853565059768, guid: 27cf2869a7862124e8aae9b266c1b789, type: 3}
       propertyPath: outLineOnHover
@@ -5257,6 +5269,10 @@ PrefabInstance:
     - target: {fileID: 7095691828484556306, guid: a3142444479ec014db6ff12012c7d04a, type: 3}
       propertyPath: isDisplayText
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7095691828484556306, guid: a3142444479ec014db6ff12012c7d04a, type: 3}
+      propertyPath: isInteractable
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7832650105689636095, guid: a3142444479ec014db6ff12012c7d04a, type: 3}
       propertyPath: m_Pivot.x

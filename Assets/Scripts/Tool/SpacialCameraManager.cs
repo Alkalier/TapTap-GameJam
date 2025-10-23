@@ -35,6 +35,20 @@ public class SpecialCameraManager : MonoBehaviour
                 currentActiveCamera.Priority = 10;
                 specialCamera.VirtualCamera.Priority = 20;
                 currentActiveCamera = specialCamera.VirtualCamera;
+                break;
+            }
+        }
+    }
+
+    public void ChangeCameraWithBlurEffect(string _roomName)
+    {
+        foreach (var specialCamera in specialCameras)
+        {
+            if (specialCamera.roomName == _roomName)
+            {
+                currentActiveCamera.Priority = 10;
+                specialCamera.VirtualCamera.Priority = 20;
+                currentActiveCamera = specialCamera.VirtualCamera;
                 StartCoroutine(ApplyBlurEffect(BlurEffectDuration));
                 break;
             }
