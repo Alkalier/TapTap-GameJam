@@ -17,6 +17,6 @@ public class MainGate : HotspotSceneItem
     }
     private void SecondStage()
     {
-        
+        flagService.Reach("FLG_STAGE01_FOYER_BANANA_ATTEMPT");
     }
 }

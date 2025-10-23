@@ -62,6 +62,12 @@ public class GameStateManager : MonoBehaviour
 
         //TODO:重新读取该阶段档 回到阶段最开始
         SaveLoadService.LoadStageSave(_currentGameState);
+        WwiseManager.StopAll();
+        if(_currentGameState == 1)
+        {
+            GameDataManager.SetCurrentAp(GameDataManager.GetMaxAp());
+            SceneController.instance.LoadSceneDirect("Monian's Room");
+        }
         
     }
     private void StateChange()

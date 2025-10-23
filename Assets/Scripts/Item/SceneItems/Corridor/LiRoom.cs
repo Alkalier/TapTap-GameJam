@@ -11,5 +11,6 @@ public class LiRoom : NormalSceneItem
     private void ChangeToLi()
     {
         SceneController.instance.LoadSceneDirect("Li's Room");
+        WwiseManager.Play(WwiseEvents.OpenDoor);
     }
 }

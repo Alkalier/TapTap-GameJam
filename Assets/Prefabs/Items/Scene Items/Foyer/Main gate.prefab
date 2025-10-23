@@ -106,10 +106,10 @@ MonoBehaviour:
   examineText:
   - "\u591A\u5E0C\u671B\u80FD\u591F\u548C\u8001\u670B\u53CB\u89C1\u9762\u554A"
   - "\u4E0A\u6B21\u8001\u738B\u8BF4\u89C1\u9762\u7684\u65F6\u5019\uFF0C\u5F97\u91CD\u75C5\u6CA1\u6765\u3002\u8FD9\u6B21\u5F97\u597D\u597D\u95EE\u95EE\u4ED6"
-  ConsumeAps: 01000000
+  ConsumeAps: 0100000001000000
   flagConditions:
   - flags:
-    - {fileID: 11400000, guid: 9df2d1bc762c62e4395510d886d37b7b, type: 2}
+    - {fileID: 11400000, guid: e97a16493f2b6134fa03df4f706e85b0, type: 2}
   interactFlagConditions: []
 --- !u!1 &6114518687627627138
 GameObject:
