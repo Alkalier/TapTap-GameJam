@@ -105,7 +105,7 @@ MonoBehaviour:
       m_Calls: []
   examineText: 
   flagConditions: []
-  consumeAp: 1
+  consumeAp: 0
 --- !u!1 &1241665095214431362
 GameObject:
   m_ObjectHideFlags: 0

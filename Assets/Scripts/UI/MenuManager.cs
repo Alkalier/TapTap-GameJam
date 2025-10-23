@@ -9,7 +9,6 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private Button LoadButton;
     [SerializeField] private Button EndButton;
     private FlagService flagService;
-
     public void Awake()
     {
         flagService = GameContext.Instance.FlagService;
@@ -36,8 +35,13 @@ public class MenuManager : MonoBehaviour
     }
     public void StartGame()
     {
+        flagService.ResetAll();
+        GameStateManager.Instance.SetCurrGameState(1);
         flagService.Reach("FLG_STAGE01_ENTERED");
+
         WwiseManager.Play(WwiseEvents.ButtonClick);
+        //TODO:第一阶段存档
+        
         SceneController.instance.LoadSceneDirect("Monian's Room");
     }
     public void EndGame()

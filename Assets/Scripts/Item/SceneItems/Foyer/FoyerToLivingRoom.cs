@@ -12,5 +12,6 @@ public class FoyerToLivingRoom : NormalSceneItem
     {
         //TODO:运动模糊转场
         SceneController.instance.LoadSceneDirect("LivingRoom");
+        WwiseManager.Play(WwiseEvents.OpenDoor);
     }
 }

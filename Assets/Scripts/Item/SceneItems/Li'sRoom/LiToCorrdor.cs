@@ -11,5 +11,6 @@ public class LiToCorrdor : NormalSceneItem
     private void ChangeToCorrdor()
     {
         SceneController.instance.LoadSceneDirect("Corridor");
+        WwiseManager.Play(WwiseEvents.OpenDoor);
     }
 }

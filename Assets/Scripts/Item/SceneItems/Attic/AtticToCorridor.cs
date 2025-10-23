@@ -12,5 +12,6 @@ public class AtticToCorridor : NormalSceneItem
     {
         //TODO:更改为动态模糊切换
         SceneController.instance.LoadSceneDirect("Corridor");
+        WwiseManager.Play(WwiseEvents.DownStairs);
     }
 }

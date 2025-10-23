@@ -169,11 +169,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemData: {fileID: 11400000, guid: efa135b2de112fd43a7296d60f507bd3, type: 2}
-  isInteractable: 1
+  isInteractable: 0
   isPickable: 0
   destoryOnPickup: 0
   outLineOnHover: 0
-  isDisplayText: 1
+  isDisplayText: 0
   scaleMultiplier: 1.05
   scaleSpeed: 10
   scaleOnHover: 1
@@ -183,5 +183,6 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   examineText: 
-  flagConditions: []
-  consumeAp: 1
+  flagConditions:
+  - {fileID: 11400000, guid: e4750b906c4c85849902a01c39106217, type: 2}
+  consumeAp: 0

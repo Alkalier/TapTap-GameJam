@@ -59,6 +59,7 @@ public abstract class NormalSceneItem : SceneItem
     protected virtual void OnDisable()
     {
         EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateState);
+        OnInteract.RemoveAllListeners();
     }
 
     protected override void DisplayText()

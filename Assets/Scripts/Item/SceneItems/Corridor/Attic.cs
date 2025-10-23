@@ -12,5 +12,6 @@ public class Attic : NormalSceneItem
     {
         //TODO:动态模糊转场
         SceneController.instance.LoadSceneDirect("Attic");
+        WwiseManager.Play(WwiseEvents.DownStairs);
     }
 }

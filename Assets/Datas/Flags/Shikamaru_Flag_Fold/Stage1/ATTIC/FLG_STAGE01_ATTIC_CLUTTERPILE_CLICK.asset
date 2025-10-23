@@ -10,6 +10,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eff16a8399c2a0b4e9ef8247471d7074, type: 3}
-  m_Name: FLG_STAGE01_CORRIDOR_RETURN_EVEN
+  m_Name: FLG_STAGE01_ATTIC_CLUTTERPILE_CLICK
   m_EditorClassIdentifier: 
-  FlagId: FLG_STAGE01_CORRIDOR_RETURN_EVEN
+  FlagId: FLG_STAGE01_ATTIC_CLUTTERPILE_CLICK

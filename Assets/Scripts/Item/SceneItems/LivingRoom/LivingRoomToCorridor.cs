@@ -12,5 +12,6 @@ public class LivingRoomToCorridor : NormalSceneItem
     {
         //TODO:运动模糊转场
         SceneController.instance.LoadSceneDirect("Corridor");
+        WwiseManager.Play(WwiseEvents.DownStairs);
     }
 }

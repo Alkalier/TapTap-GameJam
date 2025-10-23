@@ -11,5 +11,6 @@ public class LivingRoomToMoao : NormalSceneItem
     private void ChangeToMoao()
     {
         SceneController.instance.LoadSceneDirect("Moao's Room");
+        WwiseManager.Play(WwiseEvents.OpenDoor);
     }
 }

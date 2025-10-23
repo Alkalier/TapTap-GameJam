@@ -11,5 +11,6 @@ public class StudyToLivingRoom : NormalSceneItem
     private void ChangeToLivingRoom()
     {
         SceneController.instance.LoadSceneDirect("LivingRoom");
+        WwiseManager.Play(WwiseEvents.OpenDoor);
     }
 }

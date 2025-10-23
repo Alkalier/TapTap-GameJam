@@ -11,5 +11,6 @@ public class QiToCorridor : NormalSceneItem
     private void ChangeToCorridor()
     {
         SceneController.instance.LoadSceneDirect("Corridor");
+        WwiseManager.Play(WwiseEvents.OpenDoor);
     }
 }

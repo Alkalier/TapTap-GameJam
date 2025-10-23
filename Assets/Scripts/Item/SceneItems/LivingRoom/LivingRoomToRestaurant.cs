@@ -12,5 +12,6 @@ public class LivingRoomToRestaurant : NormalSceneItem
     {
         //TODO:运动模糊转场
         SceneController.instance.LoadSceneDirect("Restaurant");
+        WwiseManager.Play(WwiseEvents.OpenDoor);
     }
 }
