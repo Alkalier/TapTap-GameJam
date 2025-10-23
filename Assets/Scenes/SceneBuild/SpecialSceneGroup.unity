@@ -3263,6 +3263,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4570316256953085640, guid: 4dd51aa14718ba742b5b56de6f734446, type: 3}
+      propertyPath: ConsumeAps.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4570316256953085640, guid: 4dd51aa14718ba742b5b56de6f734446, type: 3}
       propertyPath: ConsumeAps.Array.data[0]
       value: 0
       objectReference: {fileID: 0}

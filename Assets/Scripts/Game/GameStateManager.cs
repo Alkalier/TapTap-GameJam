@@ -63,9 +63,9 @@ public class GameStateManager : MonoBehaviour
         //TODO:重新读取该阶段档 回到阶段最开始
         SaveLoadService.LoadStageSave(_currentGameState);
         WwiseManager.StopAll();
-        if(_currentGameState == 1)
+        GameDataManager.SetCurrentAp(GameDataManager.GetMaxAp());
+        if (_currentGameState == 1 || _currentGameState == 2)
         {
-            GameDataManager.SetCurrentAp(GameDataManager.GetMaxAp());
             SceneController.instance.LoadSceneDirect("Monian's Room");
         }
         
@@ -89,7 +89,7 @@ public class GameStateManager : MonoBehaviour
                         SaveLoadService.StageSave(_currentGameState, "二阶段存档");
                     }
                 }
-                else ReloadState();
+                ReloadState();
                 break;
             case 2:
             //TODO:补全切换阶段条件
@@ -103,7 +103,7 @@ public class GameStateManager : MonoBehaviour
                         
                     }
                 }
-                else ReloadState();
+                ReloadState();
                 break;
             case 3:
                 if(flagService.IsReached("FLG_STAGE03_PHOTO_ACQUIRED"))
@@ -117,7 +117,7 @@ public class GameStateManager : MonoBehaviour
                         SaveLoadService.StageSave(_currentGameState, "四阶段存档");
                     }
                 }
-                else ReloadState();
+                ReloadState();
                 break;
             case 4:
                 if (flagService.IsReached("FLG_STAGE04_ENDING_SPECIAL") || flagService.IsReached("FLG_STAGE04_LOOP_TO_STAGE01"))
@@ -130,7 +130,7 @@ public class GameStateManager : MonoBehaviour
                     }
                     //TODO:普通结局操作
                 }
-                else ReloadState();
+                ReloadState();
                 break;
         }
 

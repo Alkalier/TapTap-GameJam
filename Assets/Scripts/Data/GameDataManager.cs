@@ -41,8 +41,9 @@ public static class GameDataManager
 
     public static bool DecreaseCurrentAp(int ap)
     {
-        if (ap > _currentAP) return false;
-        _currentAP -= ap;
+        if (ap > _currentAP && GameStateManager.Instance.GetCurrentGameState() != 2) return false;
+        if (GameStateManager.Instance.GetCurrentGameState() == 2) _currentAP += ap;
+        else _currentAP -= ap;
         EventCenter.Broadcast(GameEvents.OnActionPointChanged);
         
         return true;
