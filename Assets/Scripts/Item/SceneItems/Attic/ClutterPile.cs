@@ -6,7 +6,7 @@ public class ClutterPile : NormalSceneItem
 {
     protected override void InitializeInteract()
     {
-        OnInteract.AddListener(() => { });
+        OnInteract.AddListener(() => { flagService.Reach("FLG_STAGE01_ATTIC_CLUTTERPILE_CLICK"); });
         
     }
 }

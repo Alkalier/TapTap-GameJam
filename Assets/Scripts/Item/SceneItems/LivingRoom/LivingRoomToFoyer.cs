@@ -11,6 +11,6 @@ public class LivingRoomToFoyer : NormalSceneItem
     private void ChangeToFoyer()
     {
         SpecialCameraManager.instance.ChangeCamera("玄关");
-        // SceneController.instance.LoadSceneDirect("Foyer");
+        WwiseManager.Play(WwiseEvents.OpenDoor);
     }
 }

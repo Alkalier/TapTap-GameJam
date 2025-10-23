@@ -12,5 +12,6 @@ public class LivingRoomToRestaurant : NormalSceneItem
     {
         SpecialCameraManager.instance.ChangeCamera("餐厅");
         SceneController.instance.LoadSceneDirect("Restaurant");
+        WwiseManager.Play(WwiseEvents.OpenDoor);
     }
 }

@@ -4830,9 +4830,21 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 621632853565059768, guid: 27cf2869a7862124e8aae9b266c1b789, type: 3}
+      propertyPath: isInteractable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 621632853565059768, guid: 27cf2869a7862124e8aae9b266c1b789, type: 3}
       propertyPath: outLineOnHover
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 621632853565059768, guid: 27cf2869a7862124e8aae9b266c1b789, type: 3}
+      propertyPath: flagConditions.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 621632853565059768, guid: 27cf2869a7862124e8aae9b266c1b789, type: 3}
+      propertyPath: flagConditions.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 2a8335d7f558df24da7ca4b0aa4fd1c5, type: 2}
     - target: {fileID: 5663484461771506757, guid: 27cf2869a7862124e8aae9b266c1b789, type: 3}
       propertyPath: m_Name
       value: AtticToCorridor

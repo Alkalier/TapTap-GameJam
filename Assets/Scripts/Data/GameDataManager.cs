@@ -6,8 +6,8 @@ using UnityEngine;
 
 public static class GameDataManager
 {
-    private static int _currentAP = 10;
-    private static int _maxAP = 10;
+    private static int _currentAP = 12;
+    private static int _maxAP = 12;
     private static bool _canApBreakMax = false;
     private static string _currentItemID;
     private static int _currentGameStage = 0;
@@ -33,10 +33,6 @@ public static class GameDataManager
         return _canApBreakMax;
     }
 
-    public static int GetCurrentGameStage()
-    {
-        return _currentGameStage;
-    }
 
     public static bool DecreaseCurrentAp(int ap)
     {
@@ -69,11 +65,6 @@ public static class GameDataManager
     public static void SetCurrentItemID(string useItemID)
     {
         _currentItemID = useItemID;
-    }
-
-    public static void SetCurrentGameStage(int _targetStage)
-    {
-        _currentGameStage = _targetStage;
     }
 
     public static string GetCurrentItemID()

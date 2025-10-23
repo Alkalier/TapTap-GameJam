@@ -94,7 +94,7 @@ public class FlagService
             }
         }
     }
-    private void ResetAll()
+    public void ResetAll()
     {
         foreach (var flag in _flags)
         {

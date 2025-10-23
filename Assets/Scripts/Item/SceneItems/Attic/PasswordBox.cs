@@ -15,6 +15,7 @@ public class PasswordBox : HotspotSceneItem
     }
     private void ShowPasswordBoxBefore()
     {
+        flagService.Reach("FLG_STAGE01_ATTIC_PASSWORDBOX_CLICK");
         //TODO:未破解的密码盒特写出现
 
     }

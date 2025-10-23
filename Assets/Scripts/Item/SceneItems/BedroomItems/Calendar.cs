@@ -23,14 +23,17 @@ public class Calendar : HotspotSceneItem
         
         flagService.Reach("FLG_STAGE01_TASK_FIND_EXIT");
         flagService.Reach("FLG_STAGE01_BEDROOM_CALENDAR");
+        WwiseManager.Play(WwiseEvents.Book);
     }
     private void SecondState()
     {
         //TODO:显示特写图片（数字乱码版本）
+        WwiseManager.Play(WwiseEvents.Book);
     }
     private void ThirdState()
     {
         
+        WwiseManager.Play(WwiseEvents.Book);
     }
     private void SetInteract()
     {

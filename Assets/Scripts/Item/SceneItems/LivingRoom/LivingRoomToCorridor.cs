@@ -11,6 +11,6 @@ public class LivingRoomToCorridor : NormalSceneItem
     private void ChangeToCorridor()
     {
         SpecialCameraManager.instance.ChangeCamera("走廊");
-        // SceneController.instance.LoadSceneDirect("Corridor");
+        WwiseManager.Play(WwiseEvents.DownStairs);
     }
 }

@@ -106,7 +106,7 @@ MonoBehaviour:
   examineText: "\u53BB\u5F80\u8D70\u5ECA\u7684\u95E8"
   flagConditions:
   - {fileID: 11400000, guid: 053dc97664087c640990515d2b9bcf8d, type: 2}
-  consumeAp: 1
+  consumeAp: 0
 --- !u!1 &8416573331908351856
 GameObject:
   m_ObjectHideFlags: 0

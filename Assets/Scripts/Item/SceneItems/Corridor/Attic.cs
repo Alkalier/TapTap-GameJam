@@ -11,5 +11,6 @@ public class Attic : NormalSceneItem
     private void ChangeToAttic()
     {
         SpecialCameraManager.instance.ChangeCamera("阁楼");
+        WwiseManager.Play(WwiseEvents.DownStairs);
     }
 }
