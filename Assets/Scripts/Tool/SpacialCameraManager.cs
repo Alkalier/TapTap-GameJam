@@ -25,6 +25,7 @@ public class SpecialCameraManager : MonoBehaviour
     public List<SpecialCam> specialCameras = new List<SpecialCam>();
     public CinemachineVirtualCamera currentActiveCamera;
     public float BlurEffectDuration = 2f;
+    private float startBlurValue = 6f;
 
     public void ChangeCamera(string _roomName)
     {
@@ -60,12 +61,11 @@ public class SpecialCameraManager : MonoBehaviour
         float elapsed = 0f;
         DepthOfField depthOfField;
         Camera.main.GetComponent<PostProcessVolume>().profile.TryGetSettings(out depthOfField);
-        float startBlurValue = depthOfField.focusDistance;
         while (elapsed < _time)
         {
             elapsed += Time.deltaTime;
             float t = elapsed / _time;
-            float blurValue = -4f * (t - 0.5f) * (t - 0.5f) + 2f;
+            float blurValue = -36f * (t - 0.5f) * (t - 0.5f) + 10f;
             depthOfField.focusDistance.value = startBlurValue / blurValue;
             yield return null;
         }
