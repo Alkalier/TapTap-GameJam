@@ -40,7 +40,7 @@ public class MenuManager : MonoBehaviour
         flagService.Reach("FLG_STAGE01_ENTERED");
 
         WwiseManager.Play(WwiseEvents.ButtonClick);
-        //TODO:第一阶段存档
+        SaveLoadService.StageSave(GameStateManager.Instance.GetCurrentGameState(), "一阶段存档");
         
         SceneController.instance.LoadSceneDirect("Monian's Room");
     }

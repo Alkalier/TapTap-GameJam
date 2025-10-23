@@ -30,7 +30,7 @@ public class CorridorManager : MonoBehaviour
 
 
         flagService.Reach("FLG_STAGE01_CORRIDOR_RETURN_EVENT");
-        //TODO:存阶段档，一阶段的档重新存一下，AP为最大值 其他正常存
+        SaveLoadService.StageSave(GameStateManager.Instance.GetCurrentGameState(), "一阶段存档");
         
         
         //TODO:日常BGM播放 目前还没做出来

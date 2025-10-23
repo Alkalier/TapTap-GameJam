@@ -52,14 +52,16 @@ public class GameStateManager : MonoBehaviour
     private void StateSave1()
     {
         if (_currentGameState != 1 || flagService.IsReached("FLG_STAGE01_AUTOSAVE_AP3") || GameDataManager.GetCurrentAp() != 3) return;
-        //TODO:存档 播放小离事件
+        //TODO: 播放小离事件
+        SaveLoadService.AutoSave("朋友请喝茶");
         flagService.Reach("FLG_STAGE01_AUTOSAVE_AP3");
     }
     private void ReloadState()
     {
         if (GameDataManager.GetCurrentAp() != 0) return;
-        
+
         //TODO:重新读取该阶段档 回到阶段最开始
+        SaveLoadService.LoadStageSave(_currentGameState);
         
     }
     private void StateChange()
@@ -78,8 +80,7 @@ public class GameStateManager : MonoBehaviour
                         _currentGameState++;
                         //TODO:切换第二阶段
 
-                        //TODO:第二阶段存档
-
+                        SaveLoadService.StageSave(_currentGameState, "二阶段存档");
                     }
                 }
                 else ReloadState();
@@ -107,7 +108,7 @@ public class GameStateManager : MonoBehaviour
                         _currentGameState++;
                         //TODO:切换第四阶段逻辑 回到房间中 部分UI崩坏等
 
-                        //TODO:第四阶段存档
+                        SaveLoadService.StageSave(_currentGameState, "四阶段存档");
                     }
                 }
                 else ReloadState();
@@ -129,8 +130,16 @@ public class GameStateManager : MonoBehaviour
 
     }
 
+    private void UpdateStateSave1()
+    {
+        if (flagService.IsReached("FLG_STAGE01_AP_CLEAR")) return;
 
+        SaveLoadService.StageSave(1, "一阶段存档");
 
+        flagService.Reach("FLG_STAGE01_AP_CLEAR");
+        
+        SaveLoadService.LoadStageSave(1);
+    }
 
 
     private GameStateManager()

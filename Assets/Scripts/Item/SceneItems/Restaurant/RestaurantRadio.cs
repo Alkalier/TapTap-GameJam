@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class RestaurantRadio : HotspotSceneItem
 {
-    [SerializeField] private GameObject radio;
+    [SerializeField] private RadioUI radioUI;
     protected override void InitializeInteracts()
     {
         OnInteracts.Add(new UnityEngine.Events.UnityEvent());
@@ -15,6 +15,7 @@ public class RestaurantRadio : HotspotSceneItem
     private void FirstStage()
     {
         //TODO:显示特写物品
+        radioUI.gameObject.SetActive(true);
     }
     private void SecondStage()
     {
