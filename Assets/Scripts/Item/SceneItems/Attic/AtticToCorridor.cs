@@ -10,8 +10,7 @@ public class AtticToCorridor : NormalSceneItem
     }
     private void ChangeToCorridor()
     {
-        //TODO:更改为动态模糊切换
-        SceneController.instance.LoadSceneDirect("Corridor");
+        SpecialCameraManager.instance.ChangeCameraWithBlurEffect("走廊");
         WwiseManager.Play(WwiseEvents.DownStairs);
     }
 }
