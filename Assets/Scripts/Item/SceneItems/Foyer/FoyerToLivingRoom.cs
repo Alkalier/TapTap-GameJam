@@ -10,7 +10,7 @@ public class FoyerToLivingRoom : NormalSceneItem
     }
     private void ChangeToLivingRoom()
     {
-        //TODO:运动模糊转场
-        SceneController.instance.LoadSceneDirect("LivingRoom");
+        SpecialCameraManager.instance.ChangeCamera("客厅");
+        // SceneController.instance.LoadSceneDirect("LivingRoom");
     }
 }

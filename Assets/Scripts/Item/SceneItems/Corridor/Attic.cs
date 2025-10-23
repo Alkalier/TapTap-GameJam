@@ -10,7 +10,6 @@ public class Attic : NormalSceneItem
     }
     private void ChangeToAttic()
     {
-        //TODO:动态模糊转场
-        SceneController.instance.LoadSceneDirect("Attic");
+        SpecialCameraManager.instance.ChangeCamera("阁楼");
     }
 }

@@ -23,6 +23,10 @@ public class SpecialCameraManager : MonoBehaviour
         {
             instance = this;
         }
+        if (GameDataManager.GetSpecialCameraName() != null)
+        {
+            ChangeCamera(GameDataManager.GetSpecialCameraName());
+        }
     }
 
     public List<SpecialCamera> specialCameras = new List<SpecialCamera>();

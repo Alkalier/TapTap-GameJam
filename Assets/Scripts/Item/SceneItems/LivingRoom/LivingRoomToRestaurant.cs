@@ -10,7 +10,7 @@ public class LivingRoomToRestaurant : NormalSceneItem
     }
     private void ChangeToRestaurant()
     {
-        //TODO:运动模糊转场
+        SpecialCameraManager.instance.ChangeCamera("餐厅");
         SceneController.instance.LoadSceneDirect("Restaurant");
     }
 }
