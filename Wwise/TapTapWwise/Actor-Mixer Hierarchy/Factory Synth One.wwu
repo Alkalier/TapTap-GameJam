@@ -10612,111 +10612,6 @@ Content provided by Vincent Gagnon
 								<ActiveSource Name="radio" ID="{ED5761BA-BB29-423F-BF52-F4248A7FB916}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
-						<Sound Name="people" ID="{2AA81119-F567-42F3-B24B-A380899F3720}" ShortID="604722033">
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{41FBDBBC-0CB3-4E4F-8AAD-AE23F6A62BB8}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{DE43FD8C-AF11-477D-B5E6-92B4CE1095E1}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<AudioFileSource Name="people" ID="{94296ED0-8ED5-483A-957C-E4BD4B75FA3D}">
-									<PropertyList>
-										<Property Name="FadeOutDuration" Type="Real64" Value="11.1254613561184"/>
-										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
-										<Property Name="VolumeOffset" Type="Real64">
-											<ValueList>
-												<Value>-14.5</Value>
-											</ValueList>
-										</Property>
-									</PropertyList>
-									<Language>SFX</Language>
-									<AudioFile>people.wav</AudioFile>
-									<MediaIDList>
-										<MediaID ID="826092949"/>
-									</MediaIDList>
-								</AudioFileSource>
-							</ChildrenList>
-							<ObjectLists>
-								<ObjectList Name="RTPC">
-									<Reference>
-										<Local>
-											<RTPC Name="" ID="{40D99440-97B6-4D86-A384-2532465FFE50}" ShortID="518710591">
-												<PropertyList>
-													<Property Name="PropertyName" Type="string" Value="Volume"/>
-												</PropertyList>
-												<ReferenceList>
-													<Reference Name="ControlInput">
-														<ObjectRef Name="vol_sfx" ID="{8170C14C-22E9-4AC6-9427-A9C41930A5F1}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
-													</Reference>
-													<Reference Name="Curve">
-														<Custom>
-															<Curve Name="" ID="{C0479BBC-9053-43EF-8C5B-C8E2048E6C38}">
-																<PropertyList>
-																	<Property Name="Flags" Type="int32" Value="3"/>
-																</PropertyList>
-																<PointList>
-																	<Point>
-																		<XPos>0</XPos>
-																		<YPos>-200</YPos>
-																		<Flags>5</Flags>
-																	</Point>
-																	<Point>
-																		<XPos>100</XPos>
-																		<YPos>0</YPos>
-																		<Flags>37</Flags>
-																	</Point>
-																</PointList>
-															</Curve>
-														</Custom>
-													</Reference>
-												</ReferenceList>
-											</RTPC>
-										</Local>
-									</Reference>
-									<Reference>
-										<Local>
-											<RTPC Name="" ID="{0065351B-653C-4E1F-9B6A-7CE96D9AF485}" ShortID="192056393">
-												<PropertyList>
-													<Property Name="PropertyName" Type="string" Value="Volume"/>
-												</PropertyList>
-												<ReferenceList>
-													<Reference Name="ControlInput">
-														<ObjectRef Name="vol_all" ID="{47F0492B-9AC5-4814-B91E-3483908A4BCA}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
-													</Reference>
-													<Reference Name="Curve">
-														<Custom>
-															<Curve Name="" ID="{3B0AB87C-9AE0-4A38-9CD8-7EBB6AA1D7AF}">
-																<PropertyList>
-																	<Property Name="Flags" Type="int32" Value="3"/>
-																</PropertyList>
-																<PointList>
-																	<Point>
-																		<XPos>0</XPos>
-																		<YPos>-200</YPos>
-																		<Flags>5</Flags>
-																	</Point>
-																	<Point>
-																		<XPos>100</XPos>
-																		<YPos>0</YPos>
-																		<Flags>37</Flags>
-																	</Point>
-																</PointList>
-															</Curve>
-														</Custom>
-													</Reference>
-												</ReferenceList>
-											</RTPC>
-										</Local>
-									</Reference>
-								</ObjectList>
-							</ObjectLists>
-							<ActiveSourceList>
-								<ActiveSource Name="people" ID="{94296ED0-8ED5-483A-957C-E4BD4B75FA3D}" Platform="Linked"/>
-							</ActiveSourceList>
-						</Sound>
 						<Sound Name="glass" ID="{D856BF8B-93B9-425A-BFC8-A69910BF17A8}" ShortID="741076254">
 							<ReferenceList>
 								<Reference Name="Conversion">
@@ -10818,6 +10713,418 @@ Content provided by Vincent Gagnon
 							</ObjectLists>
 							<ActiveSourceList>
 								<ActiveSource Name="glass" ID="{2200ADBC-5E16-4475-8E80-EEC169195935}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="people" ID="{F6D4853D-0EC2-425F-A1D3-7150E0049402}" ShortID="281442283">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{41FBDBBC-0CB3-4E4F-8AAD-AE23F6A62BB8}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{DE43FD8C-AF11-477D-B5E6-92B4CE1095E1}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="people" ID="{F29AF5C2-588F-4196-8D57-2042C80D7B05}">
+									<PropertyList>
+										<Property Name="VolumeOffset" Type="Real64">
+											<ValueList>
+												<Value>-16.6</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>people.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="826092949"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{DDF80C54-E111-4BFF-A0C9-54DCEC2124B1}" ShortID="624300322">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_all" ID="{47F0492B-9AC5-4814-B91E-3483908A4BCA}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{E78B927A-C3AD-4A43-80B2-7642BE920010}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{19824F89-67CA-434B-BBB0-806BFE03A363}" ShortID="471629074">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_sfx" ID="{8170C14C-22E9-4AC6-9427-A9C41930A5F1}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{5B07DB7F-8025-4D9F-BFD1-7A44A8B7A93A}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+							<ActiveSourceList>
+								<ActiveSource Name="people" ID="{F29AF5C2-588F-4196-8D57-2042C80D7B05}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="sigh_man" ID="{979A2436-EF85-41C9-8F89-71326EAA6530}" ShortID="217758329">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{41FBDBBC-0CB3-4E4F-8AAD-AE23F6A62BB8}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{DE43FD8C-AF11-477D-B5E6-92B4CE1095E1}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="sigh_man" ID="{9CA0053D-C1AC-4FCD-8854-919B45AD3904}">
+									<PropertyList>
+										<Property Name="VolumeOffset" Type="Real64">
+											<ValueList>
+												<Value>-11.6</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>sigh_man.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="859836631"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{8079CAE0-F902-49ED-8B66-0AA44D760311}" ShortID="725474186">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_all" ID="{47F0492B-9AC5-4814-B91E-3483908A4BCA}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{76ABC7B8-B4BA-4B24-AAC7-FB67D046B870}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{41F68002-371A-4126-A454-1897D8886DF6}" ShortID="281394772">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_sfx" ID="{8170C14C-22E9-4AC6-9427-A9C41930A5F1}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{13597DF6-3393-4B2C-92EA-BCA626FED0F7}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+							<ActiveSourceList>
+								<ActiveSource Name="sigh_man" ID="{9CA0053D-C1AC-4FCD-8854-919B45AD3904}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="puffing" ID="{C3CE4653-ABCE-4A89-82C4-2710235FA9B2}" ShortID="1071605985">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{41FBDBBC-0CB3-4E4F-8AAD-AE23F6A62BB8}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{DE43FD8C-AF11-477D-B5E6-92B4CE1095E1}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="puffing" ID="{FF02A96A-431A-44A3-A752-EFF83490E8C3}">
+									<PropertyList>
+										<Property Name="VolumeOffset" Type="Real64">
+											<ValueList>
+												<Value>-2.7</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>puffing.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="606767863"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{1FA38296-9589-45CA-A97F-B7BCAAFC73C3}" ShortID="112699607">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_all" ID="{47F0492B-9AC5-4814-B91E-3483908A4BCA}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{C4040BD4-5EBE-42A5-A939-4BC168A9AACD}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{C6CC7472-235C-4277-8BE6-C4E64FFD5BF7}" ShortID="76521157">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_sfx" ID="{8170C14C-22E9-4AC6-9427-A9C41930A5F1}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{A8612699-F1B6-4430-816D-BB8E16BD97B0}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+							<ActiveSourceList>
+								<ActiveSource Name="puffing" ID="{FF02A96A-431A-44A3-A752-EFF83490E8C3}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="turnover" ID="{A6492940-CE2F-4F5B-9E03-22DA4A858E6B}" ShortID="817847740">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{41FBDBBC-0CB3-4E4F-8AAD-AE23F6A62BB8}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{DE43FD8C-AF11-477D-B5E6-92B4CE1095E1}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="turn over" ID="{76457E03-1AD5-4B44-978F-E2EB0ADD3A6A}">
+									<PropertyList>
+										<Property Name="VolumeOffset" Type="Real64">
+											<ValueList>
+												<Value>9.4</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>turn over.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="541798095"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{725A9A9C-80D9-4BBF-B961-94B0B14BF453}" ShortID="946764929">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_all" ID="{47F0492B-9AC5-4814-B91E-3483908A4BCA}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{3F523B85-578B-4779-BE8F-5D92D64D586B}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{0D57704F-D8A3-4719-BB56-C03AB1AFB244}" ShortID="94310315">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_sfx" ID="{8170C14C-22E9-4AC6-9427-A9C41930A5F1}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{0FF39B1E-697A-4E9B-9700-79D47C54D1F0}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+							<ActiveSourceList>
+								<ActiveSource Name="turn over" ID="{76457E03-1AD5-4B44-978F-E2EB0ADD3A6A}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 					</ChildrenList>
@@ -16931,6 +17238,217 @@ Content provided by Vincent Gagnon
 							</ObjectLists>
 							<ActiveSourceList>
 								<ActiveSource Name="broadcast_01 weather" ID="{0C4F7A3B-B23E-43B9-A9B2-99B1EB963B87}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+					</ChildrenList>
+				</Folder>
+				<Folder Name="music" ID="{222A71DD-1046-466B-9946-4FDB8F0B71B0}" ShortID="752542073">
+					<ChildrenList>
+						<Sound Name="dailymusic" ID="{91C4895E-4D32-4C51-8A65-B07421BA5E1C}" ShortID="729839732">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{41FBDBBC-0CB3-4E4F-8AAD-AE23F6A62BB8}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{DE43FD8C-AF11-477D-B5E6-92B4CE1095E1}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="daily music" ID="{BCAFD4C2-B39E-4FEB-85A1-10AC760FCE5A}">
+									<PropertyList>
+										<Property Name="VolumeOffset" Type="Real64">
+											<ValueList>
+												<Value>-24</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>daily music.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="747017731"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{23695365-A237-4D85-A9D4-09769C8053D3}" ShortID="901682570">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_all" ID="{47F0492B-9AC5-4814-B91E-3483908A4BCA}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{100B3728-95B7-4BF8-8F86-A1F92B150D8D}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{9F309C4A-6858-4EA0-8363-0A4B73D9E659}" ShortID="54204230">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_music" ID="{B814F69C-EC99-49B0-B789-CCF4B094AB8F}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{C526E1DC-5319-4AFA-9356-33F732705891}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+							<ActiveSourceList>
+								<ActiveSource Name="daily music" ID="{BCAFD4C2-B39E-4FEB-85A1-10AC760FCE5A}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="warm" ID="{70F23D52-CB81-49F6-8845-013D2115E1D0}" ShortID="1056695643">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{41FBDBBC-0CB3-4E4F-8AAD-AE23F6A62BB8}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{DE43FD8C-AF11-477D-B5E6-92B4CE1095E1}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="warm emotion music" ID="{56B68177-BF45-43E3-9F95-B16D23B0D4B2}">
+									<PropertyList>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="VolumeOffset" Type="Real64">
+											<ValueList>
+												<Value>-20</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>warm emotion music.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="38340443"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{B1C91277-608F-4F87-9C82-BCA227B735D4}" ShortID="828074345">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_all" ID="{47F0492B-9AC5-4814-B91E-3483908A4BCA}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{35CFD804-5C96-49A0-AA65-6E9EFC145379}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{DA55C06D-B550-46A4-8BA1-A835338AB0C6}" ShortID="936105714">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_music" ID="{B814F69C-EC99-49B0-B789-CCF4B094AB8F}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{097BE816-B1CA-4700-AE59-CB5167AACBFB}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+							<ActiveSourceList>
+								<ActiveSource Name="warm emotion music" ID="{56B68177-BF45-43E3-9F95-B16D23B0D4B2}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 					</ChildrenList>

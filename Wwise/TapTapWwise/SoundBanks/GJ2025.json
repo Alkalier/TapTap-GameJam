@@ -10,11 +10,19 @@
     "Type": "User",
     "GUID": "{4A08A9FF-A425-4C86-9CBC-733125A7DA99}",
     "Language": "SFX",
-    "Hash": "{ABD66727-B7D2-5D7E-D6FB-1B59C645F774}",
+    "Hash": "{CF2E5DA2-C8A7-D8E6-F2E1-F94DB61158C9}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\GJ2025",
     "ShortName": "GJ2025",
     "Path": "GJ2025.bnk",
     "Media": [
+     {
+      "Id": "38340443",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "warm emotion music.wav",
+      "CachePath": "49/{49F644D8-4543-60C4-AE6C-814D616F760B}.wem"
+     },
      {
       "Id": "101690224",
       "Language": "SFX",
@@ -56,12 +64,28 @@
       "CachePath": "89/{896CF375-09BE-39BE-4DE3-2E906E1C254A}.wem"
      },
      {
+      "Id": "541798095",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "turn over.wav",
+      "CachePath": "1D/{1D56D80C-A1A7-B942-46BE-43CE342816C7}.wem"
+     },
+     {
       "Id": "605499182",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "glass.wav",
       "CachePath": "9F/{9F180E88-37BA-0AD8-43C8-87BA6DEF28B0}.wem"
+     },
+     {
+      "Id": "606767863",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "puffing.wav",
+      "CachePath": "50/{500529DA-CAD5-6AD9-0DAE-872A0C0B7E53}.wem"
      },
      {
       "Id": "651235621",
@@ -88,6 +112,14 @@
       "CachePath": "4B/{4B3E272C-1281-7AB5-1A67-8B795125FF1D}.wem"
      },
      {
+      "Id": "747017731",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "daily music.wav",
+      "CachePath": "62/{623AD290-8D40-1E81-781B-C9D1BE0D0170}.wem"
+     },
+     {
       "Id": "769014969",
       "Language": "SFX",
       "Streaming": "false",
@@ -101,7 +133,15 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "people.wav",
-      "CachePath": "7F/{7F418452-9648-FA7B-373B-FB5DD99234EE}.wem"
+      "CachePath": "B7/{B7172507-0EBB-EE83-7A7B-ACF0FE3A0016}.wem"
+     },
+     {
+      "Id": "859836631",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "sigh_man.wav",
+      "CachePath": "01/{018EC1EF-2B13-8612-AEC5-9365D45898B0}.wem"
      },
      {
       "Id": "890612224",
@@ -286,6 +326,34 @@
       ]
      },
      {
+      "Id": "819319636",
+      "Name": "music_daily",
+      "ObjectPath": "\\Events\\Default Work Unit\\music_daily",
+      "GUID": "{A6FD6C5C-31BC-430E-884B-FD2D887C4D52}",
+      "DurationType": "OneShot",
+      "DurationMin": "50.19654",
+      "DurationMax": "50.19654",
+      "MediaRefs": [
+       {
+        "Id": "747017731"
+       }
+      ]
+     },
+     {
+      "Id": "4038525294",
+      "Name": "music_warm",
+      "ObjectPath": "\\Events\\Default Work Unit\\music_warm",
+      "GUID": "{E274CA7B-CA9D-4C24-8101-3408C9DD8A4B}",
+      "DurationType": "OneShot",
+      "DurationMin": "54.649082",
+      "DurationMax": "54.649082",
+      "MediaRefs": [
+       {
+        "Id": "38340443"
+       }
+      ]
+     },
+     {
       "Id": "2122995345",
       "Name": "opendoor",
       "ObjectPath": "\\Events\\Default Work Unit\\opendoor",
@@ -305,11 +373,25 @@
       "ObjectPath": "\\Events\\Default Work Unit\\people",
       "GUID": "{A55B62DA-8B14-4B1D-8627-97B2E1839B73}",
       "DurationType": "OneShot",
-      "DurationMin": "20.083376",
-      "DurationMax": "20.083376",
+      "DurationMin": "21.347437",
+      "DurationMax": "21.347437",
       "MediaRefs": [
        {
         "Id": "826092949"
+       }
+      ]
+     },
+     {
+      "Id": "3530510668",
+      "Name": "puffing",
+      "ObjectPath": "\\Events\\Default Work Unit\\puffing",
+      "GUID": "{924E36F6-D22E-4248-98FB-CE8075A196EF}",
+      "DurationType": "OneShot",
+      "DurationMin": "5.602958",
+      "DurationMax": "5.602958",
+      "MediaRefs": [
+       {
+        "Id": "606767863"
        }
       ]
      },
@@ -342,9 +424,23 @@
       ]
      },
      {
-      "Id": "404702068",
-      "Name": "signwoman",
-      "ObjectPath": "\\Events\\Default Work Unit\\signwoman",
+      "Id": "549245189",
+      "Name": "sigh_man",
+      "ObjectPath": "\\Events\\Default Work Unit\\sigh_man",
+      "GUID": "{068FFF6C-FF4C-4A5B-BE83-853C1FF280CC}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.74775",
+      "DurationMax": "1.74775",
+      "MediaRefs": [
+       {
+        "Id": "859836631"
+       }
+      ]
+     },
+     {
+      "Id": "1853861093",
+      "Name": "sign_woman",
+      "ObjectPath": "\\Events\\Default Work Unit\\sign_woman",
       "GUID": "{AF0734CD-1A14-47F8-A8E8-FDF2BC7DF21F}",
       "DurationType": "OneShot",
       "DurationMin": "1.5001667",
@@ -368,9 +464,29 @@
         "Id": "995226792"
        }
       ]
+     },
+     {
+      "Id": "2274456170",
+      "Name": "turnover",
+      "ObjectPath": "\\Events\\Default Work Unit\\turnover",
+      "GUID": "{36465CE5-8FB4-44C3-BF4C-F34D4970AF69}",
+      "DurationType": "OneShot",
+      "DurationMin": "4.4930835",
+      "DurationMax": "4.4930835",
+      "MediaRefs": [
+       {
+        "Id": "541798095"
+       }
+      ]
      }
     ],
     "GameParameters": [
+     {
+      "Id": "1004648580",
+      "Name": "vol_music",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\vol_music",
+      "GUID": "{B814F69C-EC99-49B0-B789-CCF4B094AB8F}"
+     },
      {
       "Id": "2565740564",
       "Name": "vol_all",
@@ -386,6 +502,6 @@
     ]
    }
   ],
-  "FileHash": "{49497E48-8170-CC84-7AC5-C5D7E7B950F1}"
+  "FileHash": "{4272EB83-42FF-C162-1567-C4FF63E14F7C}"
  }
 }

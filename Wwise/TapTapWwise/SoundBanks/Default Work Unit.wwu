@@ -6,17 +6,22 @@
 				<SoundBank Name="GJ2025" ID="{4A08A9FF-A425-4C86-9CBC-733125A7DA99}">
 					<ObjectInclusionList>
 						<ObjectRef Name="downstairs" ID="{44D56D8B-9F81-40C5-A497-D8CDF8101C09}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="puffing" ID="{924E36F6-D22E-4248-98FB-CE8075A196EF}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="buttonclick" ID="{610CF855-60C2-42EB-A13A-94149C04B598}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="music_daily" ID="{A6FD6C5C-31BC-430E-884B-FD2D887C4D52}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="radio" ID="{59D15EE1-58AA-435C-AFD8-EE5200679903}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="glass" ID="{1819623E-3460-4377-AA25-0D1C9098F310}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="score_down" ID="{FD1FFB94-57D1-4381-B7BF-20F8C485DD3D}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="crysound" ID="{A880DDFB-5CFF-4406-AC34-00A10F11CE02}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
-						<ObjectRef Name="signwoman" ID="{AF0734CD-1A14-47F8-A8E8-FDF2BC7DF21F}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="turnover" ID="{36465CE5-8FB4-44C3-BF4C-F34D4970AF69}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="sign_woman" ID="{AF0734CD-1A14-47F8-A8E8-FDF2BC7DF21F}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="task" ID="{320BE2E5-8DF0-491C-A4E4-A63EB6FB6037}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="sigh_man" ID="{068FFF6C-FF4C-4A5B-BE83-853C1FF280CC}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="broadcast02wea" ID="{DD2FD896-AFAD-4A87-B091-E291CAFB3CCA}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="buttonon" ID="{70B08369-5EA6-4A95-866C-E47B50862ABC}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="book" ID="{40A0CB51-5329-4A97-B9A5-053CFFCE82B9}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="people" ID="{A55B62DA-8B14-4B1D-8627-97B2E1839B73}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="music_warm" ID="{E274CA7B-CA9D-4C24-8101-3408C9DD8A4B}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="clue" ID="{43A01C41-64E8-4C39-BA97-B0885EC45016}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="broadcast01" ID="{5C9FAB98-0C8D-4C56-B6A8-11C32CAE771D}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="opendoor" ID="{C88C0253-323F-4DD2-A988-AC619E0714E7}" WorkUnitID="{7F90D6A9-FFEC-4F51-B1AB-4D11D37DE202}" Origin="Manual" Filter="7"/>
