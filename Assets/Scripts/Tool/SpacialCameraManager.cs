@@ -5,13 +5,6 @@ using Cinemachine;
 using UnityEngine;
 using UnityEngine.Rendering.PostProcessing;
 
-[Serializable]
-public class SpecialCamera
-{
-    public string roomName;
-    public CinemachineVirtualCamera VirtualCamera;
-}
-
 public class SpecialCameraManager : MonoBehaviour
 {
     public static SpecialCameraManager instance { get; private set; }
@@ -23,13 +16,31 @@ public class SpecialCameraManager : MonoBehaviour
         {
             instance = this;
         }
+        if (GameDataManager.GetSpecialCameraName() != null)
+        {
+            ChangeCamera(GameDataManager.GetSpecialCameraName());
+        }
     }
 
-    public List<SpecialCamera> specialCameras = new List<SpecialCamera>();
+    public List<SpecialCam> specialCameras = new List<SpecialCam>();
     public CinemachineVirtualCamera currentActiveCamera;
     public float BlurEffectDuration = 2f;
 
     public void ChangeCamera(string _roomName)
+    {
+        foreach (var specialCamera in specialCameras)
+        {
+            if (specialCamera.roomName == _roomName)
+            {
+                currentActiveCamera.Priority = 10;
+                specialCamera.VirtualCamera.Priority = 20;
+                currentActiveCamera = specialCamera.VirtualCamera;
+                break;
+            }
+        }
+    }
+
+    public void ChangeCameraWithBlurEffect(string _roomName)
     {
         foreach (var specialCamera in specialCameras)
         {
@@ -59,4 +70,11 @@ public class SpecialCameraManager : MonoBehaviour
             yield return null;
         }
     }
+}
+
+[Serializable]
+public class SpecialCam
+{
+    public string roomName;
+    public CinemachineVirtualCamera VirtualCamera;
 }

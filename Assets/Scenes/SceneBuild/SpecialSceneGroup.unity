@@ -796,7 +796,7 @@ GameObject:
   m_Component:
   - component: {fileID: 374996187}
   - component: {fileID: 374996193}
-  - component: {fileID: 374996192}
+  - component: {fileID: 374996194}
   - component: {fileID: 374996186}
   - component: {fileID: 374996189}
   - component: {fileID: 374996188}
@@ -869,7 +869,7 @@ Transform:
   m_GameObject: {fileID: 374996184}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2523, y: -1077, z: -10}
+  m_LocalPosition: {x: 1279, y: 540, z: -1470}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -992,31 +992,6 @@ MonoBehaviour:
   m_BeforeTransparentBundles: []
   m_BeforeStackBundles: []
   m_AfterStackBundles: []
---- !u!114 &374996192
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 374996184}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a5c9a56b5861ad547b6c097e839031ce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  specialCameras:
-  - roomName: "\u9910\u5385"
-    VirtualCamera: {fileID: 2087580467}
-  - roomName: "\u5BA2\u5385"
-    VirtualCamera: {fileID: 1770146839}
-  - roomName: "\u7384\u5173"
-    VirtualCamera: {fileID: 1239379778}
-  - roomName: "\u8D70\u5ECA"
-    VirtualCamera: {fileID: 1829089528}
-  - roomName: "\u9601\u697C"
-    VirtualCamera: {fileID: 1627482171}
-  currentActiveCamera: {fileID: 1770146839}
-  BlurEffectDuration: 2
 --- !u!114 &374996193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1051,6 +1026,31 @@ MonoBehaviour:
   m_CameraActivatedEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &374996194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 374996184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5c9a56b5861ad547b6c097e839031ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  specialCameras:
+  - roomName: "\u5BA2\u5385"
+    VirtualCamera: {fileID: 1770146839}
+  - roomName: "\u7384\u5173"
+    VirtualCamera: {fileID: 1239379778}
+  - roomName: "\u9601\u697C"
+    VirtualCamera: {fileID: 1627482171}
+  - roomName: "\u8D70\u5ECA"
+    VirtualCamera: {fileID: 1829089528}
+  - roomName: "\u9910\u5385"
+    VirtualCamera: {fileID: 2087580467}
+  currentActiveCamera: {fileID: 1770146839}
+  BlurEffectDuration: 2
 --- !u!224 &377635703 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7832650105689636095, guid: a3142444479ec014db6ff12012c7d04a, type: 3}
@@ -1702,6 +1702,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 303362986644435398, guid: 9bd6aabb4c585924096b8e98b174bdd1, type: 3}
+      propertyPath: isInteractable
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 303362986644435398, guid: 9bd6aabb4c585924096b8e98b174bdd1, type: 3}
       propertyPath: outLineOnHover
       value: 0
       objectReference: {fileID: 0}
@@ -2330,6 +2334,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6842871364213624098, guid: e73323de4cfebe14592bc54cb3d93db3, type: 3}
+      propertyPath: isInteractable
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6842871364213624098, guid: e73323de4cfebe14592bc54cb3d93db3, type: 3}
       propertyPath: outLineOnHover
       value: 0
       objectReference: {fileID: 0}
@@ -2776,7 +2784,7 @@ Transform:
   m_GameObject: {fileID: 1239379776}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -65, y: -2440, z: -10}
+  m_LocalPosition: {x: 0, y: 0, z: -1470}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2910,37 +2918,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac0b09e7857660247b1477e93731de29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &1349109502
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1349109503}
-  m_Layer: 0
-  m_Name: SpecialCameraGroup
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1349109503
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1349109502}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1507950114
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3286,7 +3263,7 @@ Transform:
   m_GameObject: {fileID: 1627482169}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1855, y: -2440, z: -10}
+  m_LocalPosition: {x: 0, y: 0, z: -1470}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3681,7 +3658,7 @@ Transform:
   m_GameObject: {fileID: 1770146837}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3802, y: -1617, z: -10}
+  m_LocalPosition: {x: 0, y: 0, z: -1470}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3753,7 +3730,7 @@ Transform:
   m_GameObject: {fileID: 1829089526}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1855, y: -1360, z: -10}
+  m_LocalPosition: {x: 0, y: 0, z: -1470}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4122,6 +4099,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4931365608789170814, guid: 0ec62ebeb5837c4408df8e92b5e700c4, type: 3}
+      propertyPath: isInteractable
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8861199033032372869, guid: 0ec62ebeb5837c4408df8e92b5e700c4, type: 3}
       propertyPath: m_Name
       value: Moao's Room
@@ -4423,7 +4404,7 @@ Transform:
   m_GameObject: {fileID: 2087580465}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1985, y: -1360, z: -10}
+  m_LocalPosition: {x: 0, y: 0, z: -1470}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4898,7 +4879,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 621632853565059768, guid: 27cf2869a7862124e8aae9b266c1b789, type: 3}
       propertyPath: isInteractable
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 621632853565059768, guid: 27cf2869a7862124e8aae9b266c1b789, type: 3}
       propertyPath: outLineOnHover
@@ -5325,6 +5306,10 @@ PrefabInstance:
       propertyPath: isDisplayText
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7095691828484556306, guid: a3142444479ec014db6ff12012c7d04a, type: 3}
+      propertyPath: isInteractable
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7832650105689636095, guid: a3142444479ec014db6ff12012c7d04a, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -5516,4 +5501,3 @@ SceneRoots:
   - {fileID: 1890904676}
   - {fileID: 882027185}
   - {fileID: 1668542184}
-  - {fileID: 1349109503}

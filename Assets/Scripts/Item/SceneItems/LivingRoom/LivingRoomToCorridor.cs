@@ -10,8 +10,7 @@ public class LivingRoomToCorridor : NormalSceneItem
     }
     private void ChangeToCorridor()
     {
-        //TODO:运动模糊转场
-        SceneController.instance.LoadSceneDirect("Corridor");
+        SpecialCameraManager.instance.ChangeCameraWithBlurEffect("走廊");
         WwiseManager.Play(WwiseEvents.DownStairs);
     }
 }

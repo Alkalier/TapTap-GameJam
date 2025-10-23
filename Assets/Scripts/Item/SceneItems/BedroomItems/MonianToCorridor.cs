@@ -10,7 +10,8 @@ public class MonianToCorridor : NormalSceneItem
     }
     private void ChangeToCorridor()
     {
-        SceneController.instance.LoadSceneDirect("Corridor");
+        GameDataManager.SetSpecialCameraName("走廊");
+        SceneController.instance.LoadSceneDirect("SpecialSceneGroup");
         WwiseManager.Play(WwiseEvents.OpenDoor);
     }
 }

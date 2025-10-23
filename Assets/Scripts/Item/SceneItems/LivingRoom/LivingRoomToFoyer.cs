@@ -10,8 +10,7 @@ public class LivingRoomToFoyer : NormalSceneItem
     }
     private void ChangeToFoyer()
     {
-        //TODO:运动模糊转场
-        SceneController.instance.LoadSceneDirect("Foyer");
+        SpecialCameraManager.instance.ChangeCameraWithBlurEffect("玄关");
         WwiseManager.Play(WwiseEvents.OpenDoor);
     }
 }

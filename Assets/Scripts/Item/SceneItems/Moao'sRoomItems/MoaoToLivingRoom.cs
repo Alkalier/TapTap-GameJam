@@ -10,7 +10,8 @@ public class MoaoToLivingRoom : NormalSceneItem
     }
     private void ChangeToLivingRoom()
     {
-        SceneController.instance.LoadSceneDirect("Living Room");
+        GameDataManager.SetSpecialCameraName("客厅");
+        SceneController.instance.LoadSceneDirect("SpecialSceneGroup");
         WwiseManager.Play(WwiseEvents.OpenDoor);
     }
 }

@@ -10,7 +10,8 @@ public class LiToCorrdor : NormalSceneItem
     }
     private void ChangeToCorrdor()
     {
-        SceneController.instance.LoadSceneDirect("Corridor");
+        GameDataManager.SetSpecialCameraName("走廊");
+        SceneController.instance.LoadSceneDirect("SpecialSceneGroup");
         WwiseManager.Play(WwiseEvents.OpenDoor);
     }
 }
