@@ -9,7 +9,7 @@ public class MainGate : HotspotSceneItem
         OnInteracts.Add(new UnityEngine.Events.UnityEvent());
         OnInteracts.Add(new UnityEngine.Events.UnityEvent());
         OnInteracts[0].AddListener(FirstStage);
-        OnInteracts[0].AddListener(SecondStage);
+        OnInteracts[1].AddListener(SecondStage);
     }
     private void FirstStage()
     {
