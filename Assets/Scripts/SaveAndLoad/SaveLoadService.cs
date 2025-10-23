@@ -339,7 +339,7 @@ public static class SaveLoadService
         // 示例实现：
         return new GameStateData
         {
-            currentGameStage = GameDataManager.GetCurrentGameStage(),
+            currentGameStage = GameStateManager.Instance.GetCurrentGameState(),
             roomIndex = 0 // TODO 获取相机索引
         };
     }
@@ -374,7 +374,7 @@ public static class SaveLoadService
     
     private static void ApplyGameStateData(GameStateData data)
     {
-        GameDataManager.SetCurrentGameStage(data.currentGameStage);
+        GameStateManager.Instance.SetCurrentGameState(data.currentGameStage);
     }
     
     private static void ApplyBackpackData(List<PackageItemData> data)

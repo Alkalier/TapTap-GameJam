@@ -36,7 +36,7 @@ public class MenuManager : MonoBehaviour
     public void StartGame()
     {
         flagService.ResetAll();
-        GameStateManager.Instance.SetCurrGameState(1);
+        GameStateManager.Instance.SetCurrentGameState(1);
         flagService.Reach("FLG_STAGE01_ENTERED");
 
         WwiseManager.Play(WwiseEvents.ButtonClick);
