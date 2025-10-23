@@ -293,6 +293,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Old Notebook
       objectReference: {fileID: 0}
+    - target: {fileID: 7422189555565091791, guid: 2aca1f6ab35ac3f4d86560c5422e1c35, type: 3}
+      propertyPath: isDisplayText
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

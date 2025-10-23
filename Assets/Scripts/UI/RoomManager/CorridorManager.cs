@@ -21,7 +21,7 @@ public class CorridorManager : MonoBehaviour
         //TODO:第一次进入走廊 小齐对话
 
         flagService.Reach("FLG_STAGE01_CORRIDOR_MEET_QI");
-
+        
     }
     private void AtticToCorridorEvent()
     {

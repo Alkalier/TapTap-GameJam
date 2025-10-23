@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d55161e78d5808a40892c766791fc6fc, type: 3}
   m_Name: Suit
   m_EditorClassIdentifier: 
-  itemId: ITEM_SUIT_ATTIC_BACLPACK
+  itemId: ITEM_SUIT_ATTIC
   itemName: "\u897F\u88C5"
   isHotspot: 0

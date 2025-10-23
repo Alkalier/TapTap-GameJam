@@ -185,9 +185,12 @@ MonoBehaviour:
   examineText:
   - "\u8FD9\u4E2A\u67DC\u5B50\u88AB\u9501\u4F4F\u4E86"
   - "\u67DC\u5B50\u91CC\u9762\u6709\u4E00\u5F20\u6237\u578B\u56FE"
-  ConsumeAps: 0000000001000000
+  - "\u67DC\u5B50\u4E2D\u7A7A\u65E0\u4E00\u7269"
+  ConsumeAps: 000000000100000001000000
   flagConditions:
   - flags:
     - {fileID: 11400000, guid: daa4ba1da1bd6704ea3206d7956e2113, type: 2}
+  - flags:
+    - {fileID: 11400000, guid: bf9fee520e83a1d4f855596f5f038857, type: 2}
   interactFlagConditions: []
   FloorPlan: {fileID: 0}

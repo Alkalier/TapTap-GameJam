@@ -5,23 +5,35 @@ using UnityEngine.Events;
 
 public class Paper3 : HotspotSceneItem
 {
-    protected override void InitializeInteracts()
+    void Awake()
     {
         OnInteracts.Add(new UnityEvent());
         OnInteracts[0].AddListener(FirstStage);
+    }
+    protected override void InitializeInteracts()
+    {
+
     }
     private void FirstStage()
     {
         if (!isPickable) return;
         PickUp();
         flagService.Reach("FLG_STAGE01_LI_PAPER3");
-        if (packageService.GetItem("ITEM_PAPER_2") != null && packageService.GetItem("ITEM_PAPER_1") != null) 
+        if (packageService.GetItem("ITEM_PAPER_2") != null && packageService.GetItem("ITEM_PAPER_1") != null)
         {
-            packageService.DeleteItem(itemId);   
+            packageService.DeleteItem(itemId);
             packageService.DeleteItem("ITEM_PAPER_1");
             packageService.DeleteItem("ITEM_PAPER_2");
             packageService.AddItem("ITEM_KEY_BANANA_BACKPACK");
             flagService.Reach("FLG_STAGE01_PAPERS_COMBINED");
         }
+    }
+    protected override void OnDisable()
+    {
+        
+    }
+    void OnDestroy()
+    {
+        OnInteracts.Clear();
     }
 }

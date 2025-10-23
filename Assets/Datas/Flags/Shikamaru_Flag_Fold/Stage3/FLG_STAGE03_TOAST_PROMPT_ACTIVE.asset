@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eff16a8399c2a0b4e9ef8247471d7074, type: 3}
   m_Name: FLG_STAGE03_TOAST_PROMPT_ACTIVE
   m_EditorClassIdentifier: 
-  FlagId: 
+  FlagId: FLG_STAGE03_TOAST_PROMPT_ACTIVE

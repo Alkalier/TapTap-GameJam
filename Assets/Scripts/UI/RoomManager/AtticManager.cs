@@ -35,7 +35,7 @@ public class AtticManager : MonoBehaviour
     {
         //TODO：补充Flag
         if (flagService.IsReached("FLG_STAGE01_ATTIC_EVENT_MOAO") || !flagService.IsReached("FLG_STAGE01_ATTIC_CLUTTERPILE_CLICK")
-            || flagService.IsReached("FLG_STAGE01_ATTIC_PASSWORDBOX_CLICK") || flagService.IsReached("FLG_STAGE01_ATTIC_WARDROBE_CLICK")) return;
+            || !flagService.IsReached("FLG_STAGE01_ATTIC_PASSWORDBOX_CLICK") || !flagService.IsReached("FLG_STAGE01_ATTIC_WARDROBE_CLICK")) return;
 
         //TODO:莫傲出现 对话 对话结束回到Corridor
         

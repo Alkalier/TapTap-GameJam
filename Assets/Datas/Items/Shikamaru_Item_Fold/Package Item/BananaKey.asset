@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d55161e78d5808a40892c766791fc6fc, type: 3}
   m_Name: BananaKey
   m_EditorClassIdentifier: 
-  itemId: ITEM_KEY_BANANA_BACKPACK
+  itemId: ITEM_KEY_BANANA
   itemName: "\u9999\u8549\u94A5\u5319"
   isHotspot: 1

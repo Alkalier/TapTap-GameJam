@@ -14,6 +14,7 @@ public abstract class NormalSceneItem : SceneItem
     {
         EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateState);
         InitializeInteract();
+        InitState();
     }
     protected override void Update()
     {
@@ -56,6 +57,15 @@ public abstract class NormalSceneItem : SceneItem
         }
         return true;
     }
+    protected virtual void InitState()
+    {
+        if (isInteractable) return;
+        foreach (var flag in flagConditions)
+        {
+            if (!flagService.IsReached(flag)) return;
+        }
+        isInteractable = true;
+    }
     protected virtual void OnDisable()
     {
         EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateState);
@@ -63,7 +73,9 @@ public abstract class NormalSceneItem : SceneItem
     }
 
     protected override void DisplayText()
-    {
+    {       
+        if (!(GameDataManager.GetCurrentAp() > consumeAp)) return;
+        
         GameContext.Instance.DiaLogManager.DisplayItemText(itemData.name, examineText);
     }
     

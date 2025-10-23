@@ -9,8 +9,10 @@ public class StudyWardrobe : HotspotSceneItem
     {
         OnInteracts.Add(new UnityEvent());
         OnInteracts.Add(new UnityEvent());
+        OnInteracts.Add(new UnityEvent());
         OnInteracts[0].AddListener(FirstState);
         OnInteracts[0].AddListener(SecondState);
+        OnInteracts[0].AddListener(ThirdState);
     }
     private void FirstState()
     {
@@ -21,7 +23,11 @@ public class StudyWardrobe : HotspotSceneItem
         //TODO:特写户型图
 
         //TODO:将户型图收入背包
-
-        //TODO:Reach对应flag
+        packageService.AddItem("FloorPlan");
+        flagService.Reach("FLG_STAGE01_STUDY_BLUEPRINT");
+    }
+    private void ThirdState()
+    {
+        
     }
 }

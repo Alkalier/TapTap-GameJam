@@ -17,6 +17,8 @@ public abstract class HotspotSceneItem : SceneItem
     {
         EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateState);
         EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateInteractState);
+        OnInteracts.Add(new UnityEvent());
+        OnInteracts.Add(new UnityEvent());
         InitializeInteracts();
         InitializeState();
         
@@ -47,7 +49,7 @@ public abstract class HotspotSceneItem : SceneItem
         {
             if (!flagService.IsReached(flag))
             {
-                Debug.Log($"有条件未达成，无法切换物品{itemData.itemName}状态");
+                //Debug.Log($"有条件未达成，无法切换物品{itemData.itemName}状态");
                 return false;
             }
         }
@@ -59,7 +61,7 @@ public abstract class HotspotSceneItem : SceneItem
         {
             if (!flagService.IsReached(flag))
             {
-                Debug.Log($"有条件未达成，无法切换物品{itemData.itemName}状态");
+                //Debug.Log($"有条件未达成，无法切换物品{itemData.itemName}状态");
                 return false;
             }
         }
@@ -77,7 +79,7 @@ public abstract class HotspotSceneItem : SceneItem
         }
         OnInteracts[currentState]?.Invoke();
     }
-     protected virtual void OnDisable()
+    protected virtual void OnDisable()
     {
         EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateState);
         EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateInteractState);
@@ -103,6 +105,7 @@ public abstract class HotspotSceneItem : SceneItem
     
     protected override void DisplayText()
     {
+        if (!(GameDataManager.GetCurrentAp() > ConsumeAps[currentState])) return;
         GameContext.Instance.DiaLogManager.DisplayItemText(itemData.name, examineText[currentState]);
     }
     protected abstract void InitializeInteracts();

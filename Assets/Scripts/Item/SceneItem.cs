@@ -131,6 +131,8 @@ public abstract class SceneItem : Item
         {
             Interact();
         }
+        else return;
+        
         if (isDisplayText)
         {
             DisplayText();
@@ -140,7 +142,7 @@ public abstract class SceneItem : Item
     public virtual void PickUp()
     {
         if (!isPickable) return;
-
+        Debug.Log($"PickUp物体{itemId}");
         OnPickup?.Invoke();
         packageService.AddItem(itemId);
         if (destoryOnPickup) Destroy(gameObject);

@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d55161e78d5808a40892c766791fc6fc, type: 3}
   m_Name: PartyPhoto
   m_EditorClassIdentifier: 
-  itemId: ITEM_PHOTO_PARTY_BACKPACK
+  itemId: ITEM_PHOTO_PARTY
   itemName: "\u805A\u9910\u5408\u7167"
   isHotspot: 1

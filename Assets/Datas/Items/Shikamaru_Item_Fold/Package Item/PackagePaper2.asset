@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d55161e78d5808a40892c766791fc6fc, type: 3}
   m_Name: PackagePaper2
   m_EditorClassIdentifier: 
-  itemId: ITEM_PAPER_2_BACKPACK
+  itemId: ITEM_PAPER_2
   itemName: "\u679D\u67612"
   isHotspot: 1
