@@ -12,7 +12,7 @@ public class AtticManager : MonoBehaviour
     }
     void Start()
     {
-        FirstTimeInAttic();
+        
     }
     void OnEnable()
     {
@@ -22,14 +22,6 @@ public class AtticManager : MonoBehaviour
     {
         EventCenter.RemoveListener(GameEvents.OnFlagChanged, MoaoInAttic);
         
-    }
-    private void FirstTimeInAttic()
-    {
-        if (flagService.IsReached("FLG_STAGE01_ATTIC_ENTERED")) return;
-        //TODO:第一次进入阁楼 启用提示（不知道是啥 之后可能会删）
-
-        flagService.Reach("FLG_STAGE01_ATTIC_ENTERED");
-
     }
     private void MoaoInAttic()
     {

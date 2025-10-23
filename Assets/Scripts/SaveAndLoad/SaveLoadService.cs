@@ -40,7 +40,10 @@ public static class SaveLoadService
         currentSaveData = GatherCurrentGameData();
         currentSaveData.saveId = saveId;
         currentSaveData.triggerReason = reason;
-
+        if (saveConfig == null)
+        {
+            Debug.Log("SaveConfig没初始化");
+        }
         currentSaveFilePath = saveConfig.GetManualSaveFileName(currentSaveData.saveId);
         SaveToFile(currentSaveData, currentSaveFilePath);
     }
