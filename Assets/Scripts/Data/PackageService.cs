@@ -6,10 +6,15 @@ using UnityEngine;
 
 public class PackageService
 {
-    private List<PackageItemDate> items = new List<PackageItemDate>();
+    private List<PackageItemData> items = new List<PackageItemData>();
     private int packageSize = 10;
 
     public void SetPackageSize(int _val) => packageSize = _val;
+
+    public List<PackageItemData> GetItemList()
+    {
+        return items;
+    }
 
     public int GetPackageSize()
     {
@@ -21,7 +26,7 @@ public class PackageService
         return items.Count;
     }
 
-    public bool AddItem(int _id, int _num = 1)
+    public bool AddItem(string _id, int _num = 1)
     {
         if (items.Count >= packageSize)
         {
@@ -36,7 +41,7 @@ public class PackageService
                 return true;
             }
         }
-        PackageItemDate newitem = new PackageItemDate();
+        PackageItemData newitem = new PackageItemData();
         newitem.id = _id;
         newitem.num = _num;
         newitem.isNew = true;
@@ -44,7 +49,7 @@ public class PackageService
         return true;
     }
 
-    public PackageItemDate GetItem(int _id)
+    public PackageItemData GetItem(string _id)
     {
         foreach (var item in items)
         {
@@ -58,12 +63,23 @@ public class PackageService
         return null;
     }
 
-    public bool DeleteItem(PackageItemDate _item)
+    public bool DeleteItem(PackageItemData _item)
     {
         return items.Remove(_item);
     }
 
-    public bool ReduceItem(int _id, int _num)
+    public bool DeleteItem(string _id)
+    {
+        PackageItemData targetItem = GetItem(_id);
+        if (targetItem == null) return false;
+        else
+        {
+            items.Remove(targetItem);
+            return true;
+        }
+    }
+
+    public bool ReduceItem(string _id, int _num)
     {
         foreach (var item in items)
         {
@@ -82,12 +98,12 @@ public class PackageService
         return false;
     }
 
-    public List<PackageItemDate> SavePackage()
+    public List<PackageItemData> SavePackage()
     {
         return items;
     }
 
-    public void LoadPackage(List<PackageItemDate> _items)
+    public void LoadPackage(List<PackageItemData> _items)
     {
         items.Clear();
         foreach (var item in _items)
@@ -98,9 +114,9 @@ public class PackageService
 }
 
 [Serializable]
-public class PackageItemDate
+public class PackageItemData
 {
-    public int id;
+    public string id;
     public int num;
     public bool isNew;
 

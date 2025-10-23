@@ -6,13 +6,14 @@ using UnityEngine.UI;
 using System.Linq;
 using System.Text.RegularExpressions;
 
+public enum DiaLogType
+{
+    Item,
+    NPC
+}
+
 public class DiaLogManager : MonoBehaviour
 {
-    /// <summary>
-    /// 对话内容文本文件，csv格式
-    /// </summary> 
-    public TextAsset dialogDataFile;
-
     /// <summary>
     /// 对话角色图像
     /// </summary>
@@ -41,12 +42,12 @@ public class DiaLogManager : MonoBehaviour
     /// <summary>
     /// 当前对话索引值
     /// </summary>
-    public int dialogIndex;
+    private int dialogIndex;
 
     /// <summary>
     /// 对话文本按行分割
     /// </summary>
-    public string[] dialogRows;
+    private string[] dialogRows;
 
     /// <summary>
     /// 继续按钮
@@ -74,6 +75,12 @@ public class DiaLogManager : MonoBehaviour
     private float corruptionRate = 0.5f; // 50%的字符会被替换
     private bool isTyping = false; // 是否正在显示文本
     private Coroutine typingCoroutine; // 打字效果的协程引用
+    public DiaLogType diaLogType;
+
+    void Awake()
+    {
+        DontDestroyOnLoad(this);
+    }
 
     //更新图片信息
     public void UpdateImage(string _name)
@@ -83,8 +90,10 @@ public class DiaLogManager : MonoBehaviour
 
     public void StartDialog(TextAsset _textAsset, int _id)
     {
+        diaLogType = DiaLogType.NPC;
         dialogIndex = _id;
         ReadText(_textAsset);
+        image.gameObject.SetActive(false);
         dialogUI.SetActive(true);
         ShowDiaLogRow();
     }
@@ -99,9 +108,20 @@ public class DiaLogManager : MonoBehaviour
     public void SetTextSpeed(string _val) => textSpeed = float.Parse(_val);
     public void SetCorruptionRate(string _val) => corruptionRate = float.Parse(_val);
 
+    #region 物品文本显示
+    public void DisplayItemText(string _name, string _text)
+    {
+        image.gameObject.SetActive(false);
+        corruptionRate = 0f;
+        diaLogType = DiaLogType.Item;
+        dialogUI.SetActive(true);
+        UpdateText(_name, _text);
+    }
+    #endregion
+
     #region 正常对话
     //更新文本信息
-    public void UpdateText(string _name, string _text)
+    private void UpdateText(string _name, string _text)
     {
         nameText.text = _name;
 
@@ -113,7 +133,7 @@ public class DiaLogManager : MonoBehaviour
         dialogText.text = RemoveEffectTags(_text);
         dialogText.maxVisibleCharacters = int.MaxValue; // 显示所有字符
         if (corruptionRate > 0) ApplyCorruptionWithTMP();
-        
+
         ParseEffectTags(_text);
         dialogText.maxVisibleCharacters = 0;
         // 开始新的打字效果
@@ -130,11 +150,11 @@ public class DiaLogManager : MonoBehaviour
             dialogText.maxVisibleCharacters = i;
             yield return new WaitForSeconds(textSpeed);
         }
-        
+
         isTyping = false;
     }
 
-    public void ShowDiaLogRow()
+    private void ShowDiaLogRow()
     {
         string[] cells = dialogRows[dialogIndex].Split(',');
         if (cells[0] == "#" && int.Parse(cells[1]) == dialogIndex)
@@ -169,8 +189,15 @@ public class DiaLogManager : MonoBehaviour
         }
         else
         {
-            // 否则显示下一行对话
-            ShowDiaLogRow();
+            switch (diaLogType)
+            {
+                case DiaLogType.Item:
+                    dialogUI.SetActive(false);
+                    break;
+                case DiaLogType.NPC:
+                    ShowDiaLogRow();
+                    break;
+            }
         }
     }
 
@@ -257,28 +284,28 @@ public class DiaLogManager : MonoBehaviour
         }
     }
     #endregion
-    
+
     #region 乱码效果
     public void ApplyCorruptionWithTMP()
     {
         // 获取当前文本
         string currentText = dialogText.text;
-        
+
         // 强制TMP解析文本
         dialogText.ForceMeshUpdate();
-        
+
         TMP_TextInfo textInfo = dialogText.textInfo;
-        
+
         if (textInfo.characterCount == 0) return;
-        
+
         // 使用StringBuilder提高性能
         System.Text.StringBuilder stringBuilder = new System.Text.StringBuilder(currentText);
         System.Random random = new System.Random();
-        
+
         for (int i = 0; i < textInfo.characterCount; i++)
         {
             TMP_CharacterInfo charInfo = textInfo.characterInfo[i];
-            
+
             // 只处理可见字符（非空格、非标签字符）
             if (charInfo.isVisible && !char.IsWhiteSpace(charInfo.character))
             {
@@ -289,7 +316,7 @@ public class DiaLogManager : MonoBehaviour
                 }
             }
         }
-        
+
         // 应用修改后的文本
         dialogText.text = stringBuilder.ToString();
     }

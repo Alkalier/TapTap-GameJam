@@ -17,7 +17,6 @@ public class FlagService
         _flagMap.Clear();
         foreach (var flag in allFlags)
         {
-            Debug.Log(flag.FlagId);
             if (string.IsNullOrEmpty(flag.FlagId))
             {
                 Debug.LogError("Flag缺少FlagId，请检查资源配置！");
@@ -95,7 +94,7 @@ public class FlagService
             }
         }
     }
-    private void ResetAll()
+    public void ResetAll()
     {
         foreach (var flag in _flags)
         {

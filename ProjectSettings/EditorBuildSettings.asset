@@ -4,5 +4,38 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Menu.unity
+    guid: 54b79d4bc2d3e774094c16cd55a857f5
+  - enabled: 1
+    path: Assets/Scenes/SceneBuild/SpecialSceneGroup.unity
+    guid: c3e3c6d71be1b204faa126ba94c13ed5
+  - enabled: 1
+    path: Assets/Scenes/SceneBuild/Attic.unity
+    guid: 5a59e0a052b39cb45a55cdfcbb090491
+  - enabled: 1
+    path: Assets/Scenes/SceneBuild/Corridor.unity
+    guid: e9454c8206ea09a469db9a64084848f4
+  - enabled: 1
+    path: Assets/Scenes/SceneBuild/Foyer.unity
+    guid: 7e638ce1446756a489463e27c9206251
+  - enabled: 1
+    path: Assets/Scenes/SceneBuild/Li's Room.unity
+    guid: 85eceab9bc84b814db7eea77776598e0
+  - enabled: 1
+    path: Assets/Scenes/SceneBuild/Moao's Room.unity
+    guid: fa7b441fb41e3d84a988b990f1f7f5d2
+  - enabled: 1
+    path: Assets/Scenes/SceneBuild/Monian's Room.unity
+    guid: 2c7e46e07a8d42443ba3611544c3d31a
+  - enabled: 1
+    path: Assets/Scenes/SceneBuild/Qi's Room.unity
+    guid: 23120ab937a22b04d813ad6fd9cedf58
+  - enabled: 1
+    path: Assets/Scenes/SceneBuild/Restaurant.unity
+    guid: 6c5c71f6732e0b84c9b3aacad227f4d4
+  - enabled: 1
+    path: Assets/Scenes/SceneBuild/Study.unity
+    guid: 6386f6ea490012a48a404daf9d88964a
   m_configObjects: {}

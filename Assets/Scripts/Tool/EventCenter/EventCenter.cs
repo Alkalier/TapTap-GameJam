@@ -27,7 +27,6 @@ public class EventCenter
     public static void AddListener(GameEvents eventType, CallBack callBack)
     {
         BeforeListenerAdd(eventType, callBack);
-        Debug.Log($"Adding Event: {eventType} With Callback: {callBack}");
         m_EventDictionary[eventType] = (CallBack)m_EventDictionary[eventType] + callBack;
     }
     public static void AddListener<T1>(GameEvents eventType, CallBack<T1> callBack)

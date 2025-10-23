@@ -1,7 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Data.Common;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public abstract class SceneItem : Item
 {
@@ -9,6 +13,9 @@ public abstract class SceneItem : Item
     public bool isInteractable = true;
     public bool isPickable = true;
     public bool destoryOnPickup = true;
+    public bool outLineOnHover = true;
+    public bool isDisplayText = true;
+    private Material standardMaterial;
 
     [Header("缩放设置")]
     public float scaleMultiplier = 1.05f;
@@ -22,9 +29,21 @@ public abstract class SceneItem : Item
 
     protected FlagService flagService;
     protected CursorService cursorService;
+    protected PackageService packageService;
     private Vector3 originalScale; // 初始缩放（保存物体原始大小）
     private bool isHovering = false; // 当前是否正在悬停
     Vector3 targetScale = new Vector3(1.0f, 1.0f, 1.0f);
+
+    protected virtual void OutLine()
+    {
+        standardMaterial = GetComponent<Image>().material;
+        GetComponent<Image>().material = GameContext.Instance.outlineMaterial;
+    }
+
+    protected virtual void RecoverMaterial()
+    {
+        GetComponent<Image>().material = standardMaterial;
+    }
 
     protected virtual void OnHover()
     {
@@ -38,6 +57,10 @@ public abstract class SceneItem : Item
             lastCursorType = cursorService.GetCursorType();
             cursorService.SetCursor(cursorType);
         }
+        if (outLineOnHover)
+        {
+            OutLine();
+        }
     }
     protected virtual void OnExit()
     {
@@ -50,13 +73,17 @@ public abstract class SceneItem : Item
         {
             cursorService.SetCursor(lastCursorType);
         }
-
+        if (outLineOnHover)
+        {
+            RecoverMaterial();
+        }
     }
 
     protected virtual void Start()
     {
         flagService = GameContext.Instance.FlagService;
         cursorService = GameContext.Instance.CursorService;
+        packageService = GameContext.Instance.PackageService;
         itemId = itemData.itemId;
         Init();
         originalScale = transform.localScale;
@@ -84,34 +111,40 @@ public abstract class SceneItem : Item
         }
     }
     // 鼠标进入物体时
-    protected virtual void OnMouseEnter()
+    public override void OnPointerEnter(PointerEventData eventData)
     {
         if (!isInteractable) return;
         OnHover();
     }
 
     // 鼠标离开物体时
-    protected virtual void OnMouseExit()
+    public override void OnPointerExit(PointerEventData eventData)
     {
         if (!isInteractable) return;
         OnExit();
     }
 
     // 鼠标点击时触发交互
-    protected virtual void OnMouseDown()
+    public override void OnPointerDown(PointerEventData eventData)
     {
         if (isInteractable)
         {
             Interact();
+        }
+        else return;
+        
+        if (isDisplayText)
+        {
+            DisplayText();
         }
     }
 
     public virtual void PickUp()
     {
         if (!isPickable) return;
-
+        Debug.Log($"PickUp物体{itemId}");
         OnPickup?.Invoke();
-
+        packageService.AddItem(itemId);
         if (destoryOnPickup) Destroy(gameObject);
         else gameObject.SetActive(false);
     }
@@ -123,6 +156,8 @@ public abstract class SceneItem : Item
     protected abstract bool IsFlagReached();
     public override bool Use()
     {
-        return false; 
+        return false;
     }
+
+    protected abstract void DisplayText();
 }

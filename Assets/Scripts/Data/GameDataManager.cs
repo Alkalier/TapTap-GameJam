@@ -6,11 +6,22 @@ using UnityEngine;
 
 public static class GameDataManager
 {
-    private static int _currentAP = 10;
-    private static int _maxAP = 10;
+    private static int _currentAP = 12;
+    private static int _maxAP = 12;
     private static bool _canApBreakMax = false;
     private static string _currentItemID;
+    private static int _currentGameStage = 0;
+    private static string _specialCameraName;
 
+    public static string GetSpecialCameraName()
+    {
+        return _specialCameraName;
+    }
+
+    public static int GetCurrentGameStage()
+    {
+        return _currentGameStage;
+    }
 
     public static int GetCurrentAp()
     {
@@ -27,11 +38,13 @@ public static class GameDataManager
         return _canApBreakMax;
     }
 
+
     public static bool DecreaseCurrentAp(int ap)
     {
         if (ap > _currentAP) return false;
         _currentAP -= ap;
         EventCenter.Broadcast(GameEvents.OnActionPointChanged);
+        
         return true;
     }
 
@@ -70,6 +83,12 @@ public static class GameDataManager
     }
 
     public static void SetApBreakMax(bool canApBreakMax) => _canApBreakMax = canApBreakMax;
+    public static void SetSpecialCameraName(string specialCameraName) => _specialCameraName = specialCameraName;
+
+    public static void SetCurrentGameStage(int val)
+    {
+        _currentGameStage = val;
+    }
     public static void SetCurrentAp(int val)
     {
         _currentAP = val;

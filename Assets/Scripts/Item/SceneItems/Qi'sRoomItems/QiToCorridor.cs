@@ -1,0 +1,17 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class QiToCorridor : NormalSceneItem
+{
+    protected override void InitializeInteract()
+    {
+        OnInteract.AddListener(ChangeToCorridor);
+    }
+    private void ChangeToCorridor()
+    {
+        GameDataManager.SetSpecialCameraName("走廊");
+        SceneController.instance.LoadSceneDirect("SpecialSceneGroup");
+        WwiseManager.Play(WwiseEvents.OpenDoor);
+    }
+}

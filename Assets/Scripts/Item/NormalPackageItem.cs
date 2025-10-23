@@ -10,6 +10,7 @@ public abstract class NormalPackageItem : PackageItem
     [Header("使用设置")]
     [TextArea] public string useSuccessText;
     [TextArea] public string useFailedText;
+    public bool consumeOnUse;
     protected UnityEvent OnUse = new UnityEvent();
     public List<Flag> flagConditions;
     public int consumeAp;
@@ -78,6 +79,13 @@ public abstract class NormalPackageItem : PackageItem
     {
         EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateUseState);
     }
-    protected abstract void InitializeUse();
+
+    protected override void DisplayItemText()
+    {
+        PackageUI.Instance.packageItemText.text = examineText;
+        PackageUI.Instance.packageItemText.transform.position = transform.position + new Vector3(0, 25, 0);
+        PackageUI.Instance.packageItemText.gameObject.SetActive(true);
+    }
     
+    protected abstract void InitializeUse();
 }

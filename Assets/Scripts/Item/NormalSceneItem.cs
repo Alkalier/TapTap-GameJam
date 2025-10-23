@@ -9,11 +9,12 @@ public abstract class NormalSceneItem : SceneItem
     [TextArea] public string examineText;
     protected UnityEvent OnInteract = new UnityEvent();
     public List<Flag> flagConditions;
-    public int consumeAp;
+    public int consumeAp = 1;
     protected override void Init()
     {
         EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateState);
         InitializeInteract();
+        InitState();
     }
     protected override void Update()
     {
@@ -56,9 +57,26 @@ public abstract class NormalSceneItem : SceneItem
         }
         return true;
     }
+    protected virtual void InitState()
+    {
+        if (isInteractable) return;
+        foreach (var flag in flagConditions)
+        {
+            if (!flagService.IsReached(flag)) return;
+        }
+        isInteractable = true;
+    }
     protected virtual void OnDisable()
     {
         EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateState);
+        OnInteract.RemoveAllListeners();
+    }
+
+    protected override void DisplayText()
+    {       
+        if (!(GameDataManager.GetCurrentAp() > consumeAp)) return;
+        
+        GameContext.Instance.DiaLogManager.DisplayItemText(itemData.name, examineText);
     }
     
     protected abstract void InitializeInteract();

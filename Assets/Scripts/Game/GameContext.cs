@@ -1,7 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+
 public class GameContext : MonoBehaviour
 {
     public static GameContext Instance { get; private set; }
@@ -16,11 +19,15 @@ public class GameContext : MonoBehaviour
     [Header("物品配置")]
     [SerializeField] private List<GameObject> allSceneItems;
     [SerializeField] private List<GameObject> allPackageItems;
+    [SerializeField] public Material outlineMaterial;
+    [Header("Wwise配置")]
+    [SerializeField] private WwiseEventConfig eventConfig;
+    [Header("UI配置")]
+    [SerializeField] private PackageUI packageUI;
+    [SerializeField] public DiaLogManager DiaLogManager;
     public FlagService FlagService { get; private set; }
     public CursorService CursorService{ get; private set; }
     public ItemService ItemService { get; private set; }
-    [SerializeField] public DiaLogManager DiaLogManager;
-    public SaveLoadService SaveLoadService { get; private set; }
     public PackageService PackageService { get; private set; }
 
     private void Awake()
@@ -36,8 +43,8 @@ public class GameContext : MonoBehaviour
         InitFlagService();
         InitCursorService();
         InitItemService();
-        InitSaveLoadService();
         InitPackageService();
+        InitWwiseEvents();
     }
     // 初始化FlagService
     private void InitFlagService()
@@ -57,14 +64,22 @@ public class GameContext : MonoBehaviour
         ItemService.Initialize(allSceneItems, allPackageItems);
     }
 
-    private void InitSaveLoadService()
-    {
-        SaveLoadService = new SaveLoadService();
-        SaveLoadService.Initialize(saveConfig);
-    }
-    
     private void InitPackageService()
     {
         PackageService = new PackageService();
+    }
+    private void InitWwiseEvents()
+    {
+        WwiseManager.Init();
+        WwiseEvents.Init(eventConfig);
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.B))
+        {
+            packageUI.gameObject.SetActive(true);
+            packageUI.UpdateUI();
+        }
     }
 }

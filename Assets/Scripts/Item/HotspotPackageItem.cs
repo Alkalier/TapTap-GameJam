@@ -74,7 +74,7 @@ public abstract class HotspotPackageItem : PackageItem
 
         OnUses[currentState]?.Invoke();
 
-        if (consumeOnUse)
+        if (useStates[currentState].consumeOnUse)
         {
             //TODO:在背包中消耗该物品
 
@@ -112,6 +112,10 @@ public abstract class HotspotPackageItem : PackageItem
     {
         EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateState);
         EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateUseState);
+        foreach(var events in OnUses)
+        {
+            events.RemoveAllListeners();
+        }
     }
 
     [Serializable]
@@ -122,9 +126,15 @@ public abstract class HotspotPackageItem : PackageItem
         [TextArea] public string failureText;
         public List<Flag> useFlagCondition;
         public bool consumeOnUse;
-        public int consumeAp;
+        public int consumeAp = 1;
+    }
+
+    protected override void DisplayItemText()
+    {
+        PackageUI.Instance.packageItemText.text = useStates[currentState].examineText;
+        PackageUI.Instance.packageItemText.transform.position = transform.position + new Vector3(0, 25, 0);
+        PackageUI.Instance.packageItemText.gameObject.SetActive(true);
     }
     
-
     protected abstract void InitializeUses();
 }

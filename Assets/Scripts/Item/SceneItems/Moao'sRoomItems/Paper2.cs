@@ -1,0 +1,42 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Events;
+
+public class Paper2 : HotspotSceneItem
+{
+    void Awake()
+    {
+        OnInteracts.Add(new UnityEvent());
+        OnInteracts[0].AddListener(FirstStage);
+    }
+    protected override void InitializeInteracts()
+    {
+        
+    }
+    public void InitOnInteracts()
+    {
+    }
+    private void FirstStage()
+    {
+        if (!isPickable) return;
+        PickUp();
+        flagService.Reach("FLG_STAGE01_AO_PAPER2");
+        if (packageService.GetItem("ITEM_PAPER_1") != null && packageService.GetItem("ITEM_PAPER_3") != null)
+        {
+            packageService.DeleteItem(itemId);
+            packageService.DeleteItem("ITEM_PAPER_1");
+            packageService.DeleteItem("ITEM_PAPER_3");
+            packageService.AddItem("ITEM_KEY_BANANA_BACKPACK");
+            flagService.Reach("FLG_STAGE01_PAPERS_COMBINED");
+        }
+    }
+    protected override void OnDisable()
+    {
+        
+    }
+    void OnDestroy()
+    {
+        OnInteracts.Clear();
+    }
+}

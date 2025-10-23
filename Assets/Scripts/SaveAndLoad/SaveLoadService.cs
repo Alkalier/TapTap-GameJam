@@ -3,24 +3,22 @@ using System.IO;
 using System.Collections.Generic;
 using System;
 
-public class SaveLoadService
+public static class SaveLoadService
 {
-    private SaveConfig saveConfig;
+    private static SaveConfig saveConfig; //存档配置文件
     
-    private SaveData currentSaveData;
-    private string currentSaveFilePath;
+    private static SaveData currentSaveData; //当前存档数据
+    private static string currentSaveFilePath; //当前存档路径
     
-    public static SaveLoadService Instance { get; private set; }
+    public static event Action<SaveData> OnSaveLoaded;
+    public static event Action<SaveData> OnGameSaved;
+    public static event Action<string> OnSaveError;
     
-    public event Action<SaveData> OnSaveLoaded;
-    public event Action<SaveData> OnGameSaved;
-    public event Action<string> OnSaveError;
-    
-    public SaveData CurrentSaveData => currentSaveData;
-    public string CurrentSaveFilePath => currentSaveFilePath;
-    public bool HasCurrentSave => currentSaveData.saveId != null;
+    public static SaveData CurrentSaveData => currentSaveData;
+    public static string CurrentSaveFilePath => currentSaveFilePath;
+    public static bool HasCurrentSave => currentSaveData.saveId != null;
 
-    public void Initialize(SaveConfig _saveConfig)
+    public static void Initialize(SaveConfig _saveConfig)
     {
         saveConfig = _saveConfig;
         Directory.CreateDirectory(saveConfig.SaveRootPath);
@@ -28,15 +26,24 @@ public class SaveLoadService
 
     #region 保存功能
 
+    public static void StageSave(int _saveId, string reason)
+    {
+        string saveId = _saveId.ToString();
+        ManualSave(saveId, reason);
+    }
+
     /// <summary>
     /// 手动保存
     /// </summary>
-    public void ManualSave(string saveId, string reason = "手动保存")
+    public static void ManualSave(string saveId, string reason = "手动保存")
     {
         currentSaveData = GatherCurrentGameData();
         currentSaveData.saveId = saveId;
         currentSaveData.triggerReason = reason;
-
+        if (saveConfig == null)
+        {
+            Debug.Log("SaveConfig没初始化");
+        }
         currentSaveFilePath = saveConfig.GetManualSaveFileName(currentSaveData.saveId);
         SaveToFile(currentSaveData, currentSaveFilePath);
     }
@@ -44,7 +51,7 @@ public class SaveLoadService
     /// <summary>
     /// 自动保存
     /// </summary>
-    public void AutoSave(string reason = "自动保存")
+    public static void AutoSave(string reason = "自动保存")
     {
         currentSaveData = GatherCurrentGameData();
         currentSaveData.saveId = $"Auto_{DateTime.Now:HHmmss}";
@@ -58,7 +65,7 @@ public class SaveLoadService
     /// <summary>
     /// 保存到指定文件
     /// </summary>
-    public void SaveToFile(SaveData saveData, string fileName)
+    public static void SaveToFile(SaveData saveData, string fileName)
     {
         try
         {
@@ -84,7 +91,7 @@ public class SaveLoadService
     /// <summary>
     /// 加载最新的存档
     /// </summary>
-    public bool LoadLatestSave()
+    public static bool LoadLatestSave()
     {
         var saveFiles = GetAllSaveFiles();
         if (saveFiles.Count == 0)
@@ -99,12 +106,19 @@ public class SaveLoadService
         
         return LoadFromFile(latestSavePath);
     }
-    
+
     /// <summary>
     /// 加载指定ID的手动存档
     /// </summary>
-    public bool LoadManualSave(string saveId)
+    public static bool LoadManualSave(string saveId)
     {
+        string filePath = Path.Combine(saveConfig.SaveRootPath, saveConfig.GetManualSaveFileName(saveId));
+        return LoadFromFile(filePath);
+    }
+    
+    public static bool LoadStageSave(int _saveId)
+    {
+        string saveId = _saveId.ToString();
         string filePath = Path.Combine(saveConfig.SaveRootPath, saveConfig.GetManualSaveFileName(saveId));
         return LoadFromFile(filePath);
     }
@@ -112,7 +126,7 @@ public class SaveLoadService
     /// <summary>
     /// 加载自动存档槽位
     /// </summary>
-    public bool LoadAutoSave(int slot)
+    public static bool LoadAutoSave(int slot)
     {
         string filePath = Path.Combine(saveConfig.SaveRootPath, saveConfig.GetAutoSaveFileName(slot));
         return LoadFromFile(filePath);
@@ -121,7 +135,7 @@ public class SaveLoadService
     /// <summary>
     /// 从文件加载存档
     /// </summary>
-    public bool LoadFromFile(string filePath)
+    public static bool LoadFromFile(string filePath)
     {
         try
         {
@@ -150,14 +164,14 @@ public class SaveLoadService
             return false;
         }
     }
-    
+
     /// <summary>
     /// 获取所有存档文件
     /// </summary>
-    public List<string> GetAllSaveFiles()
+    public static List<string> GetAllSaveFiles()
     {
         List<string> saveFiles = new List<string>();
-        
+
         try
         {
             if (Directory.Exists(saveConfig.SaveRootPath))
@@ -170,14 +184,20 @@ public class SaveLoadService
         {
             Debug.LogError($"获取存档文件列表失败: {e.Message}");
         }
-        
+
         return saveFiles;
+    }
+    
+    public static SaveData GetAutoSaveInfo(int _saveId)
+    {
+        string filePath = Path.Combine(saveConfig.SaveRootPath, saveConfig.GetAutoSaveFileName(_saveId));
+        return GetSaveInfo(filePath);
     }
     
     /// <summary>
     /// 获取存档信息（不加载完整数据）
     /// </summary>
-    public SaveData GetSaveInfo(string filePath)
+    public static SaveData GetSaveInfo(string filePath)
     {
         try
         {
@@ -192,15 +212,15 @@ public class SaveLoadService
             return new SaveData();
         }
     }
-    
+
     #endregion
-    
+
     #region 删除功能
-    
+
     /// <summary>
     /// 删除指定存档
     /// </summary>
-    public bool DeleteSave(string filePath)
+    public static bool DeleteSave(string filePath)
     {
         try
         {
@@ -220,9 +240,18 @@ public class SaveLoadService
     }
     
     /// <summary>
+    /// 删除指定自动存档
+    /// </summary>
+    public static void DeleteAutoSave(int _saveId)
+    {
+        string filePath = Path.Combine(saveConfig.SaveRootPath, saveConfig.GetAutoSaveFileName(_saveId));
+        DeleteSave(filePath);
+    }
+
+    /// <summary>
     /// 删除所有自动存档
     /// </summary>
-    public void DeleteAllAutoSaves()
+    public static void DeleteAllAutoSaves()
     {
         for (int i = 0; i < saveConfig.MaxAutoSaveCount; i++)
         {
@@ -235,10 +264,15 @@ public class SaveLoadService
     
     #region 工具方法
     
+    public static int GetMaxAutoSaveCount()
+    {
+        return saveConfig.MaxAutoSaveCount;
+    }
+
     /// <summary>
     /// 获取下一个自动存档槽位
     /// </summary>
-    private int GetNextAutoSaveSlot()
+    private static int GetNextAutoSaveSlot()
     {
         int oldestSlot = 0;
         DateTime oldestTime = DateTime.MaxValue;
@@ -265,7 +299,7 @@ public class SaveLoadService
     /// <summary>
     /// 从游戏各个系统收集当前数据
     /// </summary>
-    private SaveData GatherCurrentGameData()
+    private static SaveData GatherCurrentGameData()
     {
         return new SaveData
         {
@@ -273,7 +307,6 @@ public class SaveLoadService
             gameStateData = GatherGameStateData(),
             packageData = GatherBackpackData(),
             flagData = GatherFlagData(),
-            sceneData = GatherSceneData(),
             apData = GatherAPData()
         };
     }
@@ -281,7 +314,7 @@ public class SaveLoadService
     /// <summary>
     /// 应用存档数据到游戏
     /// </summary>
-    private void ApplySaveDataToGame(SaveData saveData)
+    private static void ApplySaveDataToGame(SaveData saveData)
     {
         // 这里实现将存档数据应用到游戏中的逻辑
         Debug.Log($"应用存档数据: {saveData.saveId}");
@@ -295,9 +328,6 @@ public class SaveLoadService
         // 示例：恢复旗帜状态
         ApplyFlagData(saveData.flagData);
         
-        // 示例：恢复场景
-        ApplySceneData(saveData.sceneData);
-        
         // 示例：恢复行动点
         ApplyAPData(saveData.apData);
     }
@@ -306,50 +336,32 @@ public class SaveLoadService
     
     #region 数据收集方法
     
-    private GameStateData GatherGameStateData()
+    private static GameStateData GatherGameStateData()
     {
         // 从游戏状态管理器获取数据
         // 示例实现：
         return new GameStateData
         {
-            currentDay = 1,
-            isBugActive = false,
-            gameStartTime = DateTime.Now.AddHours(-2),
-            totalPlayTime = 7200f, // 2小时
-            currentObjective = "探索森林"
+            currentGameStage = GameStateManager.Instance.GetCurrentGameState(),
+            roomIndex = 0 // TODO 获取相机索引
         };
     }
     
-    private List<PackageItemDate> GatherBackpackData()
+    private static List<PackageItemData> GatherBackpackData()
     {
         // 从背包系统获取数据
         var backpack = GameContext.Instance.PackageService.SavePackage();
         return backpack;
     }
     
-    private List<string> GatherFlagData()
+    private static List<string> GatherFlagData()
     {
         // 从旗帜系统获取数据
         var flagData = GameContext.Instance.FlagService.SaveFlags();
         return flagData;
     }
     
-    private SceneData GatherSceneData()
-    {
-        // 从场景管理器获取数据
-        var sceneData = new SceneData
-        {
-            currentSceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,
-            interactableObjects = new List<InteractableObjectState>()
-        };
-        
-        sceneData.SetObjectState("chest_001", "locked", false);
-        sceneData.SetObjectState("door_001", "closed", true);
-        
-        return sceneData;
-    }
-    
-    private APData GatherAPData()
+    private static APData GatherAPData()
     {
         return new APData
         {
@@ -363,36 +375,25 @@ public class SaveLoadService
     
     #region 数据应用方法
     
-    private void ApplyGameStateData(GameStateData data)
+    private static void ApplyGameStateData(GameStateData data)
     {
-        // 应用到游戏状态管理器
-        Debug.Log($"恢复游戏状态: 第{data.currentDay}天，目标: {data.currentObjective}");
+        GameStateManager.Instance.SetCurrentGameState(data.currentGameStage);
     }
     
-    private void ApplyBackpackData(List<PackageItemDate> data)
+    private static void ApplyBackpackData(List<PackageItemData> data)
     {
         // 应用到背包系统
         GameContext.Instance.PackageService.LoadPackage(data);
         Debug.Log($"恢复背包: {data.Count}个物品");
     }
     
-    private void ApplyFlagData(List<string> data)
+    private static void ApplyFlagData(List<string> data)
     {
         // 应用到旗帜系统
         GameContext.Instance.FlagService.LoadFlags(data);
     }
     
-    private void ApplySceneData(SceneData data)
-    {
-        // 应用到场景管理器
-        if (!string.IsNullOrEmpty(data.currentSceneName))
-        {
-            Debug.Log($"需要加载场景: {data.currentSceneName}");
-            // UnityEngine.SceneManagement.SceneManager.LoadScene(data.currentSceneName);
-        }
-    }
-    
-    private void ApplyAPData(APData data)
+    private static void ApplyAPData(APData data)
     {
         // 应用到行动点系统
         GameDataManager.SetApBreakMax(data.canApBreakMax);

@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8b4296e106598942af5f4e928f2bffa, type: 3}
+  m_Name: WwiseEventConfig
+  m_EditorClassIdentifier: 
+  Book:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 21dcfb47bf15fb74eab03ec65c779888, type: 2}
+  BroadCast01:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: f7a67d5d9f7d7a64b9789abe0a4a4317, type: 2}
+  BroadCast02:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 6b7011ee61f62c2419c9a8221608cdbd, type: 2}
+  ButtonClick:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: a8a309cace0565b44bff4c3847388bb9, type: 2}
+  ButtonOn:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 4c1e5b091c23ba2428d10d60face6e06, type: 2}
+  Clue:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: e313ae0ca3a465f4db711070baad9f91, type: 2}
+  CrySound:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 8d3a202a4914af24b8c3c449a877d144, type: 2}
+  DoorLocked:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: f44dacf2aa2d86e42945971e2ce756c2, type: 2}
+  DownStairs:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 9e27e4c03d8266a448c37f473dddbd94, type: 2}
+  Glass:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 7af615e70bc79be4b8651c99c94391df, type: 2}
+  OpenDoor:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 4387c0295c86fce4f9977a95cbbd3801, type: 2}
+  People:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 157ebb20018239843b3c4bc948684e94, type: 2}
+  Radio:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: aeacb6f936a12df4f90b51104330d301, type: 2}
+  Score_down:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 5a65459bc0ec0294a881a121180a7ff2, type: 2}
+  SignWoman:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 28e1ebea233ec524fac930dac0d8b492, type: 2}
+  Task:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 5ec63fda60850c44684bfc6ad85289a5, type: 2}
