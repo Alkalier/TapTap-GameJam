@@ -133,8 +133,11 @@ public class GameStateManager : MonoBehaviour
     private void UpdateStateSave1()
     {
         if (flagService.IsReached("FLG_STAGE01_AP_CLEAR")) return;
+
         SaveLoadService.StageSave(1, "一阶段存档");
+
         flagService.Reach("FLG_STAGE01_AP_CLEAR");
+        
         SaveLoadService.LoadStageSave(1);
     }
 
