@@ -15,10 +15,10 @@ public static class DOTweenUIUtility
     /// <param name="startPosTrans">动画起始位置（最终会回到这里的反向动画）</param>
     /// <param name="endPosTrans">动画目标位置（正向动画的终点）</param>
     /// <param name="duration">动画总时长（默认2秒）</param>
-    public static void UI_MoveAndFadeIn(GameObject targetUI, 
-                                        RectTransform startPosTrans, 
-                                        RectTransform endPosTrans, 
-                                        float duration = 2f)
+    public static void UI_MoveAndFadeIn(GameObject targetUI,
+                                        RectTransform startPosTrans,
+                                        RectTransform endPosTrans,
+                                        float duration = 0.5f)
     {
         // 基础空引用校验
         if (!CheckNullReference(targetUI, startPosTrans, endPosTrans)) return;
@@ -55,10 +55,10 @@ public static class DOTweenUIUtility
     /// <param name="currentEndPosTrans">当前UI所在的目标位置（正向动画的endPosTrans）</param>
     /// <param name="duration">动画总时长（默认2秒，建议与正向一致）</param>
     /// <param name="hideAfterAnim">动画结束后是否自动隐藏UI（默认true，避免残留）</param>
-    public static void UI_MoveBackAndFadeOut(GameObject targetUI, 
-                                             RectTransform startPosTrans, 
-                                             RectTransform currentEndPosTrans, 
-                                             float duration = 2f, 
+    public static void UI_MoveBackAndFadeOut(GameObject targetUI,
+                                             RectTransform startPosTrans,
+                                             RectTransform currentEndPosTrans,
+                                             float duration = 2f,
                                              bool hideAfterAnim = true)
     {
         // 基础空引用校验
@@ -82,7 +82,7 @@ public static class DOTweenUIUtility
                 .Join(DOTween.To(() => targetCG.alpha, val => targetCG.alpha = val, 0f, duration)
                                 .SetEase(Ease.Linear))
         // 动画完成：根据需求隐藏UI
-                .OnComplete(() => 
+                .OnComplete(() =>
                 {
                     if (hideAfterAnim)
                     {
@@ -130,5 +130,92 @@ public static class DOTweenUIUtility
     }
     #endregion
 
-    
+    #region 新增方法：仅UI透明度从0平滑过渡到1（淡入）
+    /// <summary>
+    /// 仅控制UI物体的透明度：从完全透明（0）平滑过渡到完全不透明（1）
+    /// </summary>
+    /// <param name="targetUI">需要调整透明度的UI物体</param>
+    /// <param name="duration">过渡总时长（秒）</param>
+    /// <returns>返回Tween对象，方便后续控制（如中途打断、暂停等）</returns>
+    public static Tween UI_FadeIn(GameObject targetUI, float duration)
+    {
+        // 1. 空引用校验
+        if (targetUI == null)
+        {
+            Debug.LogError("DOTweenUIUtility Error：目标UI物体（targetUI）不能为null！");
+            return null;
+        }
+
+        // 2. 获取或添加CanvasGroup（统一控制透明度，支持子物体）
+        CanvasGroup targetCG = GetOrAddCanvasGroup(targetUI);
+
+        // 3. 设置初始状态：完全透明
+        targetCG.alpha = 0f;
+        // 确保UI是激活状态（否则透明度过渡看不见）
+        if (!targetUI.activeSelf)
+        {
+            targetUI.SetActive(true);
+        }
+
+        // 4. 执行透明度过渡动画：从0到1
+        Tween fadeTween = DOTween.To(
+            () => targetCG.alpha, // 读取当前alpha
+            (value) => targetCG.alpha = value, // 更新alpha
+            1f, // 目标透明度（完全不透明）
+            duration // 过渡时长
+        ).SetEase(Ease.Linear); // 匀速过渡，可根据需求修改（如Ease.OutQuad）
+
+        return fadeTween; // 返回Tween，方便外部控制（如打断）
+    }
+    #endregion
+    #region 原有方法（保持不变）
+    // 包含：UI_MoveAndFadeIn、UI_MoveBackAndFadeOut、UI_FadeIn、CheckNullReference、GetOrAddCanvasGroup
+    #endregion
+
+    #region 新增反向方法：仅UI透明度从1平滑过渡到0（淡出）
+    /// <summary>
+    /// 仅控制UI物体的透明度：从完全不透明（1）平滑过渡到完全透明（0）
+    /// </summary>
+    /// <param name="targetUI">需要调整透明度的UI物体</param>
+    /// <param name="duration">过渡总时长（秒）</param>
+    /// <param name="hideAfterFade">动画结束后是否自动隐藏UI（默认true，避免透明残留）</param>
+    /// <returns>返回Tween对象，方便后续控制（如中途打断、暂停等）</returns>
+    public static Tween UI_FadeOut(GameObject targetUI, float duration, bool hideAfterFade = true)
+    {
+        // 1. 空引用校验
+        if (targetUI == null)
+        {
+            Debug.LogError("DOTweenUIUtility Error：目标UI物体（targetUI）不能为null！");
+            return null;
+        }
+
+        // 2. 获取或添加CanvasGroup（统一控制透明度）
+        CanvasGroup targetCG = GetOrAddCanvasGroup(targetUI);
+
+        // 3. 设置初始状态：完全不透明（确保动画开始前可见）
+        targetCG.alpha = 1f;
+        // 确保UI是激活状态（否则动画无意义）
+        if (!targetUI.activeSelf)
+        {
+            targetUI.SetActive(true);
+        }
+
+        // 4. 执行透明度过渡动画：从1到0
+        Tween fadeTween = DOTween.To(
+            () => targetCG.alpha, // 读取当前alpha
+            (value) => targetCG.alpha = value, // 更新alpha
+            0f, // 目标透明度（完全透明）
+            duration // 过渡时长
+        ).SetEase(Ease.Linear); // 匀速过渡，与淡入保持一致
+
+        // 5. 动画完成后处理：根据需求隐藏UI
+        if (hideAfterFade)
+        {
+            fadeTween.OnComplete(() => targetUI.SetActive(false));
+        }
+
+        return fadeTween; // 返回Tween，方便外部控制
+    }
+    #endregion
+
 }

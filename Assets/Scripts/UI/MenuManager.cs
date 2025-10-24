@@ -9,8 +9,6 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private Button StartButton;
     [SerializeField] private Button LoadButton;
     [SerializeField] private Button EndButton;
-    [SerializeField] private RectTransform start;
-    [SerializeField] private RectTransform end;
     private FlagService flagService;
     public void Awake()
     {

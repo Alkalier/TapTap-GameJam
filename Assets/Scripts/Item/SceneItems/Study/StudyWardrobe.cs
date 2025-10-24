@@ -16,12 +16,11 @@ public class StudyWardrobe : HotspotSceneItem
     }
     private void FirstState()
     {
-
+        //TODO:若未进入一阶段补充阶段 无法转到物品二阶段
     }
     private void SecondState()
     {
         //TODO:特写户型图
-
         packageService.AddItem("ITEM_FLOOR_PLAN");
         flagService.Reach("FLG_STAGE01_STUDY_BLUEPRINT");
     }

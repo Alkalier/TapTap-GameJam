@@ -13,11 +13,11 @@ public class QiOldNoteBook : HotspotSceneItem
         if (GameStateManager.Instance.GetCurrentGameState() == 1 ||
             GameStateManager.Instance.GetCurrentGameState() == 4)
         {
-            if (SceneManager.GetActiveScene().name != "Qi's Room") gameObject.SetActive(false);
+            if (SceneManager.GetActiveScene().name != "Qi's Room") Hide();
         }
         else
         {
-            if(SceneManager.GetActiveScene().name != "Li's Room") gameObject.SetActive(false);
+            if(SceneManager.GetActiveScene().name != "Li's Room") Hide();
         }
     }
     protected override void InitializeInteracts()

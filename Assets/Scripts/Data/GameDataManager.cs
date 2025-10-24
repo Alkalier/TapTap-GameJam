@@ -13,6 +13,26 @@ public static class GameDataManager
     private static int _currentGameStage = 0;
     private static string _specialCameraName;
     private static int _currentConsumeAp;
+
+    //TODO:存储_isVaseInPackage，_vaseState
+    private static bool _isVaseInPackage = false;
+    private static int _vaseState = 1;
+    public static int GetVaseState()
+    {
+        return _vaseState;
+    }
+    public static bool IsVaseInPackage()
+    {
+        return _isVaseInPackage;
+    }
+    public static void SetVaseInPackage(bool isVaseInPackage)
+    {
+        if(!isVaseInPackage)
+        {
+            _vaseState = _vaseState + 1 > 5 ? 1 : _vaseState + 1;
+        }
+        _isVaseInPackage = isVaseInPackage;
+    }
     public static int GetCurrentConsumeAp()
     {
         int ConsumeAp = _currentConsumeAp;

@@ -7,6 +7,8 @@ public class PasswordBox : HotspotSceneItem
     [SerializeField] private GameObject passwordBoxBefore;
     [SerializeField] private GameObject passwordBoxAfter;
     [SerializeField] private PasswordUI passwordUI;
+    [SerializeField] private RectTransform startPos;
+    [SerializeField] private RectTransform endPos;
     protected override void InitializeInteracts()
     {
         OnInteracts.Add(new UnityEngine.Events.UnityEvent());
@@ -17,8 +19,8 @@ public class PasswordBox : HotspotSceneItem
     private void ShowPasswordBoxBefore()
     {
         flagService.Reach("FLG_STAGE01_ATTIC_PASSWORDBOX_CLICK");
-        //TODO:未破解的密码盒特写出现
-        passwordUI.gameObject.SetActive(true);
+        //TODO:未破解的密码盒特写出现   
+        DOTweenUIUtility.UI_MoveAndFadeIn(passwordUI.gameObject, startPos, endPos);
     }
     private void ShowPasswordBoxAfter()
     {

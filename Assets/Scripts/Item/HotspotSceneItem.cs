@@ -103,6 +103,12 @@ public abstract class HotspotSceneItem : SceneItem
             currentState++;
             AfterStateChange?.Invoke();
         }
+        if (isInteractable) return;
+        foreach (var flag in interactFlagConditions)
+        {
+            if (!flagService.IsReached(flag)) return;
+        }
+        isInteractable = true;
     }
     
     protected override void DisplayText()

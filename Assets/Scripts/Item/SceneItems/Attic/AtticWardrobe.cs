@@ -10,11 +10,11 @@ public class AtticWardrobe : HotspotSceneItem
         if (GameStateManager.Instance.GetCurrentGameState() == 1 ||
             GameStateManager.Instance.GetCurrentGameState() == 4)
         {
-            if (SceneManager.GetActiveScene().name != "SpecialSceneGroup") gameObject.SetActive(false);
+            if (SceneManager.GetActiveScene().name != "SpecialSceneGroup") Hide();
         }
         else
         {
-            if(SceneManager.GetActiveScene().name != "Monian's Room") gameObject.SetActive(false);
+            if(SceneManager.GetActiveScene().name != "Monian's Room") Hide();
         }
     }
     protected override void InitializeInteracts()
