@@ -19,6 +19,7 @@ public class AtticWardrobe : HotspotSceneItem
         flagService.Reach("FLG_STAGE01_ATTIC_SUIT_OBTAINED");
         flagService.Reach("FLG_STAGE01_ATTIC_WARDROBE_CLICK");
         //TODO:衣服到背包中
+
     }
     private void SecondStage()
     {
@@ -26,7 +27,30 @@ public class AtticWardrobe : HotspotSceneItem
     }
     private void ThirdStage()
     {
+
+    }
+
+    protected override void DisplayText()
+    {
+        if (!(GameDataManager.GetCurrentAp() >= ConsumeAps[currentState])) return;
+        GameContext.Instance.DiaLogManager.DisplayItemText(itemData.name, examineText[currentState], MoaoInAttic);
+    }
+    
+    private void MoaoInAttic()
+    {
+        //TODO：补充Flag
+        if (flagService.IsReached("FLG_STAGE01_ATTIC_EVENT_MOAO") || !flagService.IsReached("FLG_STAGE01_ATTIC_CLUTTERPILE_CLICK")
+            || !flagService.IsReached("FLG_STAGE01_ATTIC_PASSWORDBOX_CLICK") || !flagService.IsReached("FLG_STAGE01_ATTIC_WARDROBE_CLICK")) return;
         
+        GameContext.Instance.DiaLogManager.StartDialog(19, MoveToCorridor);
+
+        flagService.Reach("FLG_STAGE01_ATTIC_EVENT_MOAO");
+    }
+    
+    private void MoveToCorridor()
+    {
+        GameDataManager.SetSpecialCameraName("走廊");
+        SceneController.instance.LoadSceneDirect("SpecialSceneGroup");
     }
     
 }

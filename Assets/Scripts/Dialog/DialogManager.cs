@@ -79,7 +79,7 @@ public class DiaLogManager : MonoBehaviour
     private bool isTyping = false; // 是否正在显示文本
     private Coroutine typingCoroutine; // 打字效果的协程引用
     public DiaLogType diaLogType;
-    private Action onDialogEndCallback;
+    public Action onDialogEndCallback;
 
     void Awake()
     {
@@ -96,6 +96,7 @@ public class DiaLogManager : MonoBehaviour
 
     public void StartDialog(int _id, Action onDialogEnd = null)
     {
+        onDialogEndCallback = null;
         diaLogType = DiaLogType.NPC;
         dialogIndex = _id;
         // ReadText(_textAsset);
@@ -116,11 +117,13 @@ public class DiaLogManager : MonoBehaviour
     public void SetCorruptionRate(string _val) => corruptionRate = float.Parse(_val);
 
     #region 物品文本显示
-    public void DisplayItemText(string _name, string _text)
+    public void DisplayItemText(string _name, string _text, Action onDialogEnd = null)
     {
+        onDialogEndCallback = null;
         image.gameObject.SetActive(false);
         corruptionRate = 0f;
         diaLogType = DiaLogType.Item;
+        onDialogEndCallback = onDialogEnd;
         dialogUI.SetActive(true);
         UpdateText(_name, _text);
     }
@@ -202,6 +205,7 @@ public class DiaLogManager : MonoBehaviour
             {
                 case DiaLogType.Item:
                     dialogUI.SetActive(false);
+                    onDialogEndCallback?.Invoke();
                     EventCenter.Broadcast(GameEvents.OnDialogueFinished, GameDataManager.GetCurrentConsumeAp());
                     break;
                 case DiaLogType.NPC:

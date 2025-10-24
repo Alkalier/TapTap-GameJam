@@ -12,9 +12,6 @@ public class AtticToCorridor : NormalSceneItem
     private void ChangeToCorridor()
     {
         SpecialCameraManager.instance.ChangeCameraWithBlurEffect("走廊");
-        //TODO:删除下行
-        GameDataManager.SetSpecialCameraName("走廊");
-        SceneController.instance.LoadSceneDirect("SpecialSceneGroup");
         WwiseManager.Play(WwiseEvents.DownStairs);
     }
 }
