@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ee5cb479ce3f5745b1b6ebfc9311214, type: 3}
   m_Name: AF0734CD-1A14-47F8-A8E8-FDF2BC7DF21F
   m_EditorClassIdentifier: 
-  objectName: signwoman
-  id: 404702068
+  objectName: sign_woman
+  id: 1853861093
   guid: AF0734CD-1A14-47F8-A8E8-FDF2BC7DF21F
   IsInUserDefinedSoundBank: 1

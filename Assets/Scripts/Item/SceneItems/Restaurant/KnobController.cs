@@ -3,12 +3,12 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
 
-public class KnobController : MonoBehaviour, IDragHandler, IBeginDragHandler
+public class KnobController : MonoBehaviour, IDragHandler, IBeginDragHandler, IPointerDownHandler
 {
     [Header("旋钮设置")]
     public RectTransform knobTransform;
     public Image knobImage;
-    public float rotationSensitivity = 2f;
+    public float rotationSensitivity = 4f;
     public float minRotation = -150f;
     public float maxRotation = 150f;
     
@@ -18,15 +18,14 @@ public class KnobController : MonoBehaviour, IDragHandler, IBeginDragHandler
     public int currentValue = 50;
     
     [Header("显示设置")]
-    public Text valueDisplay; // 可选：显示当前数值
-    
-    // 事件
+    public Text valueDisplay;
+
     public UnityEvent<int> onValueChanged;
     
     private float currentRotation = 0f;
-    private float previousRotation = 0f;
-    private bool isInitialized = false;
-    
+    private Vector2 previousDirection;
+    private bool isDragging = false;
+
     void Start()
     {
         Initialize();
@@ -34,48 +33,82 @@ public class KnobController : MonoBehaviour, IDragHandler, IBeginDragHandler
     
     void Initialize()
     {
-        if (isInitialized) return;
-        
-        // 初始化旋钮位置
         UpdateRotationFromValue();
         UpdateValueDisplay();
-        isInitialized = true;
     }
-    
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        OnBeginDrag(eventData);
+    }
+
     public void OnBeginDrag(PointerEventData eventData)
     {
-        Vector2 direction = eventData.position - (Vector2)transform.position;
-        previousRotation = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        isDragging = true;
+        previousDirection = (eventData.position - (Vector2)transform.position).normalized;
     }
-    
+
     public void OnDrag(PointerEventData eventData)
     {
-        Vector2 direction = eventData.position - (Vector2)transform.position;
-        float newRotation = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        if (!isDragging) return;
+
+        Vector2 currentDirection = (eventData.position - (Vector2)transform.position).normalized;
         
-        float rotationDelta = newRotation - previousRotation;
+        // 方法1：使用叉积计算旋转方向（更稳定）
+        float rotationDelta = CalculateRotationDelta(previousDirection, currentDirection);
         
-        // 处理旋转超过180度的情况
-        if (rotationDelta > 180f) rotationDelta -= 360f;
-        if (rotationDelta < -180f) rotationDelta += 360f;
-        
-        // 更新旋钮旋转
+        // 应用旋转
         RotateKnob(rotationDelta);
         
-        previousRotation = newRotation;
+        previousDirection = currentDirection;
     }
-    
+
+    // 方法1：使用叉积计算旋转角度（推荐）
+    private float CalculateRotationDelta(Vector2 from, Vector2 to)
+    {
+        // 计算两个方向向量的叉积来确定旋转方向
+        float cross = from.x * to.y - from.y * to.x;
+        
+        // 计算角度差（带方向）
+        float angle = Vector2.SignedAngle(from, to);
+        
+        // 使用叉积的符号来确定旋转方向，避免角度跳跃问题
+        float rotationDelta = angle;
+        
+        // 处理角度跳跃（当从-180°跳到180°时）
+        if (Mathf.Abs(angle) > 180f)
+        {
+            rotationDelta = angle - Mathf.Sign(angle) * 360f;
+        }
+        
+        return rotationDelta * rotationSensitivity;
+    }
+
+    // 方法2：简化的角度计算（备选方案）
+    private float CalculateRotationDeltaSimple(Vector2 from, Vector2 to)
+    {
+        float fromAngle = Mathf.Atan2(from.y, from.x) * Mathf.Rad2Deg;
+        float toAngle = Mathf.Atan2(to.y, to.x) * Mathf.Rad2Deg;
+        
+        float delta = toAngle - fromAngle;
+        
+        // 处理角度跨越180度边界的情况
+        if (delta > 180f) delta -= 360f;
+        if (delta < -180f) delta += 360f;
+        
+        return delta * rotationSensitivity;
+    }
+
     void RotateKnob(float rotationDelta)
     {
-        currentRotation += rotationDelta * rotationSensitivity;
+        currentRotation += rotationDelta;
         currentRotation = Mathf.Clamp(currentRotation, minRotation, maxRotation);
         
         knobTransform.rotation = Quaternion.Euler(0, 0, currentRotation);
         
-        // 更新数值
         UpdateValueFromRotation();
     }
-    
+
     void UpdateValueFromRotation()
     {
         float rotationRatio = (currentRotation - minRotation) / (maxRotation - minRotation);
@@ -88,7 +121,7 @@ public class KnobController : MonoBehaviour, IDragHandler, IBeginDragHandler
             UpdateValueDisplay();
         }
     }
-    
+
     void UpdateRotationFromValue()
     {
         float valueRatio = (float)(currentValue - minValue) / (maxValue - minValue);
@@ -96,7 +129,7 @@ public class KnobController : MonoBehaviour, IDragHandler, IBeginDragHandler
         
         knobTransform.rotation = Quaternion.Euler(0, 0, currentRotation);
     }
-    
+
     void UpdateValueDisplay()
     {
         if (valueDisplay != null)
@@ -104,7 +137,7 @@ public class KnobController : MonoBehaviour, IDragHandler, IBeginDragHandler
             valueDisplay.text = currentValue.ToString();
         }
     }
-    
+
     // 公共方法：设置数值范围
     public void SetRange(int newMinValue, int newMaxValue)
     {
@@ -114,7 +147,7 @@ public class KnobController : MonoBehaviour, IDragHandler, IBeginDragHandler
         UpdateRotationFromValue();
         UpdateValueDisplay();
     }
-    
+
     // 公共方法：设置当前数值
     public void SetValue(int value)
     {
@@ -123,10 +156,16 @@ public class KnobController : MonoBehaviour, IDragHandler, IBeginDragHandler
         UpdateValueDisplay();
         onValueChanged?.Invoke(currentValue);
     }
-    
+
     // 公共方法：获取当前数值
     public int GetValue()
     {
         return currentValue;
+    }
+
+    // 重置拖拽状态
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        isDragging = false;
     }
 }

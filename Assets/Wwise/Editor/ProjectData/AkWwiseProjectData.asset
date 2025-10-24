@@ -331,7 +331,7 @@ MonoBehaviour:
     ParentPath: SoundBanks\Default Work Unit
     guid: 5c7ada4a153cc74385151189f9ec5955
     GuidInternal: 
-    m_lastTime: -8584404606714834135
+    m_lastTime: -8584402892158525491
     List:
     - name: GJ2025
       guid: ffa9084a25a4864c9cbc733125a7da99
@@ -359,7 +359,7 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: a9d6907fecff514fb1ab4d11d37de202
     GuidInternal: 
-    m_lastTime: -8584404606715234130
+    m_lastTime: -8584402892164529570
     List:
     - name: book
       guid: 51cba0402953974ab9a5053cffce82b9
@@ -514,6 +514,40 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 6.403458
       minDuration: 6.403458
+    - name: footsteps_long
+      guid: 7ae422752e677447b91d2d1c905fc2f5
+      id: 3264210027
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: footsteps_long
+        ObjectType: 3
+        guid: 7ae422752e677447b91d2d1c905fc2f5
+      Path: Events\Default Work Unit\footsteps_long
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: footsteps_short
+      guid: d038055d560a80419bb65161bdad43d4
+      id: 2755386661
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: footsteps_short
+        ObjectType: 3
+        guid: d038055d560a80419bb65161bdad43d4
+      Path: Events\Default Work Unit\footsteps_short
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
     - name: glass
       guid: 3e62191860347743aa250d1c9098f310
       id: 2449969375
@@ -531,6 +565,40 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 0.64754164
       minDuration: 0.64754164
+    - name: music_daily
+      guid: 5c6cfda6bc310e43884bfd2d887c4d52
+      id: 819319636
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: music_daily
+        ObjectType: 3
+        guid: 5c6cfda6bc310e43884bfd2d887c4d52
+      Path: Events\Default Work Unit\music_daily
+      maxAttenuation: 0
+      maxDuration: 50.19654
+      minDuration: 50.19654
+    - name: music_warm
+      guid: 7bca74e29dca244c81013408c9dd8a4b
+      id: 4038525294
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: music_warm
+        ObjectType: 3
+        guid: 7bca74e29dca244c81013408c9dd8a4b
+      Path: Events\Default Work Unit\music_warm
+      maxAttenuation: 0
+      maxDuration: 54.649082
+      minDuration: 54.649082
     - name: opendoor
       guid: 53028cc83f32d24da988ac619e0714e7
       id: 2122995345
@@ -563,8 +631,25 @@ MonoBehaviour:
         guid: da625ba5148b1d4b862797b2e1839b73
       Path: Events\Default Work Unit\people
       maxAttenuation: 0
-      maxDuration: 20.083376
-      minDuration: 20.083376
+      maxDuration: 21.347437
+      minDuration: 21.347437
+    - name: puffing
+      guid: f6364e922ed2484298fbce8075a196ef
+      id: 3530510668
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: puffing
+        ObjectType: 3
+        guid: f6364e922ed2484298fbce8075a196ef
+      Path: Events\Default Work Unit\puffing
+      maxAttenuation: 0
+      maxDuration: 5.602958
+      minDuration: 5.602958
     - name: radio
       guid: e15ed159aa585c43afd8ee5200679903
       id: 2548238350
@@ -599,9 +684,9 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 0.51695836
       minDuration: 0.51695836
-    - name: signwoman
-      guid: cd3407af141af847a8e8fdf2bc7df21f
-      id: 404702068
+    - name: sigh_man
+      guid: 6cff8f064cff5b4abe83853c1ff280cc
+      id: 549245189
       PathAndIcons:
       - ElementName: Events
         ObjectType: 5
@@ -609,10 +694,27 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
-      - ElementName: signwoman
+      - ElementName: sigh_man
+        ObjectType: 3
+        guid: 6cff8f064cff5b4abe83853c1ff280cc
+      Path: Events\Default Work Unit\sigh_man
+      maxAttenuation: 0
+      maxDuration: 1.74775
+      minDuration: 1.74775
+    - name: sign_woman
+      guid: cd3407af141af847a8e8fdf2bc7df21f
+      id: 1853861093
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sign_woman
         ObjectType: 3
         guid: cd3407af141af847a8e8fdf2bc7df21f
-      Path: Events\Default Work Unit\signwoman
+      Path: Events\Default Work Unit\sign_woman
       maxAttenuation: 0
       maxDuration: 1.5001667
       minDuration: 1.5001667
@@ -633,6 +735,23 @@ MonoBehaviour:
       maxAttenuation: 0
       maxDuration: 0.35291666
       minDuration: 0.35291666
+    - name: turnover
+      guid: e55c4636b48fc344bf4cf34d4970af69
+      id: 2274456170
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: turnover
+        ObjectType: 3
+        guid: e55c4636b48fc344bf4cf34d4970af69
+      Path: Events\Default Work Unit\turnover
+      maxAttenuation: 0
+      maxDuration: 4.4930835
+      minDuration: 4.4930835
   RtpcWwu:
   - PhysicalPath: Game Parameters\Default Work Unit.wwu
     PathAndIcons:

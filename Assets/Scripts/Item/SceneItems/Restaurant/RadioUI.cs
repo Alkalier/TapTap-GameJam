@@ -3,15 +3,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
-using TMPro;
 using System;
+using TMPro;
 
 [System.Serializable]
 public class RadioStation
 {
     public string stationName;
-    public float frequency; // 目标频率
-    public float tolerance = 0.4f; // 频率容差
+    public int targetIntegerPart;    // 目标整数部分
+    public int targetDecimalPart;    // 目标小数部分
 }
 
 // 新增：用于标识当前计时的目标频率（替代ref参数）
@@ -21,25 +21,29 @@ public enum TargetType
     Second  // 对应21.25 + FLG_STAGE02_RADIO_BROADCAST_SECOND
 }
 
-public class RadioUI : MonoBehaviour, IDragHandler, IBeginDragHandler
+public class RadioUI : MonoBehaviour
 {
-    [Header("UI Elements")]
-    public RectTransform knobTransform; // 旋钮的RectTransform
-    public TextMeshProUGUI frequencyDisplay; // 频率显示文本
-    
-    [Header("Tuning Settings")]
-    public float minFrequency = 0f; // 最小频率
-    public float maxFrequency = 108.0f; // 最大频率
-    public float currentFrequency = 90.0f; // 当前频率
-    public float rotationSensitivity = 3f; // 旋转灵敏度
+    [Header("旋钮控制")]
+    public KnobController integerKnob;    // 整数部分旋钮
+    public KnobController decimalKnob;    // 小数部分旋钮
+
+    [Header("频率显示")]
+    public TextMeshProUGUI frequencyDisplay;
+
+    [Header("频率范围")]
+    public int minInteger = 0;
+    public int maxInteger = 100;
+    public int minDecimal = 0;
+    public int maxDecimal = 99;
     public float targetFreqTolerance = 0.01f; // 目标频率容差（允许微小误差）
-    
-    [Header("Radio Stations")]
+
+    [Header("电台设置")]
     public List<RadioStation> stations = new List<RadioStation>();
-    
-    
-    private float currentRotation = 0f;
-    private float previousRotation = 0f;
+
+    // 当前频率
+    private int currentInteger = 50;
+    private int currentDecimal = 50;
+
     private FlagService flagService;
 
     // 计时状态管理（避免重复启动协程）
@@ -52,80 +56,79 @@ public class RadioUI : MonoBehaviour, IDragHandler, IBeginDragHandler
     private readonly (float targetFreq, string flagName) targetFirst = (98.7f, "FLG_STAGE02_RADIO_BROADCAST_FIRST");
     private readonly (float targetFreq, string flagName) targetSecond = (21.2f, "FLG_STAGE02_RADIO_BROADCAST_SECOND");
     private bool isRightFrequence = true;
-    
+
     void Start()
     {
         WwiseManager.StopAll();
-        UpdateFrequencyDisplay();
         flagService = GameContext.Instance.FlagService;
+        // 设置旋钮回调
+        if (integerKnob != null)
+        {
+            integerKnob.onValueChanged.AddListener(OnIntegerKnobChanged);
+            integerKnob.SetRange(minInteger, maxInteger);
+        }
+
+        if (decimalKnob != null)
+        {
+            decimalKnob.onValueChanged.AddListener(OnDecimalKnobChanged);
+            decimalKnob.SetRange(minDecimal, maxDecimal);
+        }
+
+        UpdateFrequencyDisplay();
     }
-    
+
     void Update()
     {
         CheckStationProximity();
         CheckTargetFrequencies();
     }
-    
-    public void OnBeginDrag(PointerEventData eventData)
+
+    // 整数旋钮变化回调
+    void OnIntegerKnobChanged(int value)
     {
-        Vector2 direction = eventData.position - (Vector2)knobTransform.position;
-        previousRotation = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-    }
-    
-    public void OnDrag(PointerEventData eventData)
-    {
-        Vector2 direction = eventData.position - (Vector2)knobTransform.position;
-        float newRotation = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        
-        float rotationDelta = newRotation - previousRotation;
-        if (rotationDelta > 180f) rotationDelta -= 360f;
-        if (rotationDelta < -180f) rotationDelta += 360f;
-        
-        RotateKnob(rotationDelta);
-        UpdateFrequency(rotationDelta);
-        previousRotation = newRotation;
-    }
-    
-    void RotateKnob(float rotationDelta)
-    {
-        currentRotation += rotationDelta * rotationSensitivity;
-        knobTransform.rotation = Quaternion.Euler(0, 0, currentRotation);
-    }
-    
-    void UpdateFrequency(float rotationDelta)
-    {
-        float frequencyChange = rotationDelta * 0.5f;
-        currentFrequency = Mathf.Clamp(currentFrequency + frequencyChange, minFrequency, maxFrequency);
-        
+        currentInteger = value;
         UpdateFrequencyDisplay();
     }
-    
+
+    // 小数旋钮变化回调
+    void OnDecimalKnobChanged(int value)
+    {
+        currentDecimal = value;
+        UpdateFrequencyDisplay();
+    }
+
+    // 获取当前完整频率
+    public float GetCurrentFrequency()
+    {
+        return currentInteger + (currentDecimal / 100f);
+    }
+
     void UpdateFrequencyDisplay()
     {
         if (frequencyDisplay != null)
         {
-            frequencyDisplay.text = currentFrequency.ToString("F1") + " FM";
+            frequencyDisplay.text = $"{currentInteger:D2}.{currentDecimal:D2} FM";
         }
     }
 
     void CheckStationProximity()
     {
-        if(isRightFrequence && !(Mathf.Abs(currentFrequency - targetFirst.targetFreq) <= targetFreqTolerance)
-            && !(Math.Abs(currentFrequency - targetSecond.targetFreq) <= targetFreqTolerance))
+        if (isRightFrequence && !(Mathf.Abs(GetCurrentFrequency() - targetFirst.targetFreq) <= targetFreqTolerance)
+            && !(Math.Abs(GetCurrentFrequency() - targetSecond.targetFreq) <= targetFreqTolerance))
         {
             isRightFrequence = false;
             WwiseManager.StopAll();
             WwiseManager.Play(WwiseEvents.Radio);
         }
     }
-    
+
     /// <summary>
     /// 检测当前频率是否达到目标值，管理计时协程（核心修正：无ref参数）
     /// </summary>
     private void CheckTargetFrequencies()
     {
         // 1. 检测第一个目标：98.74 + FLG_STAGE02_RADIO_BROADCAST_FIRST
-        bool isFirstInRange = Mathf.Abs(currentFrequency - targetFirst.targetFreq) <= targetFreqTolerance;
+        bool isFirstInRange = Mathf.Abs(GetCurrentFrequency() - targetFirst.targetFreq) <= targetFreqTolerance;
         if (isFirstInRange)
         {
             if (!isTimingForFirst)
@@ -151,7 +154,7 @@ public class RadioUI : MonoBehaviour, IDragHandler, IBeginDragHandler
         }
 
         // 2. 检测第二个目标：21.25 + FLG_STAGE02_RADIO_BROADCAST_SECOND
-        bool isSecondInRange = Mathf.Abs(currentFrequency - targetSecond.targetFreq) <= targetFreqTolerance;
+        bool isSecondInRange = Mathf.Abs(GetCurrentFrequency() - targetSecond.targetFreq) <= targetFreqTolerance;
         if (isSecondInRange && flagService.IsReached("FLG_STAGE02_ENTERED"))
         {
             if (!isTimingForSecond)
@@ -185,7 +188,7 @@ public class RadioUI : MonoBehaviour, IDragHandler, IBeginDragHandler
         yield return new WaitForSeconds(2f);
 
         // 2秒后校验频率是否仍在范围内
-        bool isStillInRange = Mathf.Abs(currentFrequency - targetFreq) <= targetFreqTolerance;
+        bool isStillInRange = Mathf.Abs(GetCurrentFrequency() - targetFreq) <= targetFreqTolerance;
         if (isStillInRange && flagService != null && !flagService.IsReached(flagName))
         {
             flagService.Reach(flagName);
@@ -205,22 +208,18 @@ public class RadioUI : MonoBehaviour, IDragHandler, IBeginDragHandler
                 break;
         }
     }
-    
-    public void CloseRadioUI()
+
+    // 设置特定频率
+    public void SetFrequency(int integerPart, int decimalPart)
     {
-        gameObject.SetActive(false);
-    }
-    
-    // 公共测试方法
-    public void SetFrequency(float frequency)
-    {
-        currentFrequency = Mathf.Clamp(frequency, minFrequency, maxFrequency);
+        currentInteger = Mathf.Clamp(integerPart, minInteger, maxInteger);
+        currentDecimal = Mathf.Clamp(decimalPart, minDecimal, maxDecimal);
+
+        if (integerKnob != null)
+            integerKnob.SetValue(currentInteger);
+        if (decimalKnob != null)
+            decimalKnob.SetValue(currentDecimal);
+
         UpdateFrequencyDisplay();
-        CheckTargetFrequencies();
-    }
-    
-    public float GetCurrentFrequency()
-    {
-        return currentFrequency;
     }
 }
