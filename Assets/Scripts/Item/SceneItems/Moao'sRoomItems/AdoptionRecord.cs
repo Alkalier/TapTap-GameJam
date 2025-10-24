@@ -24,7 +24,7 @@ public class AdoptionRecord : HotspotSceneItem
     }
     private void SecondStage()
     {
-
+        flagService.Reach("FLG_STAGE02_STUDY_PHOTO_REVIEW");
     }
     private void ThirdStage()
     {

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -26,5 +27,7 @@ public class MemorialPhoto : HotspotSceneItem
     private void SecondState()
     {
         //TODO:显示特写图片(第二版)
+        if (flagService.IsReached("FLG_STAGE02_STUDY_PHOTO_REVIEW")) return;
+        flagService.Reach("FLG_STAGE02_STUDY_PHOTO_REVIEW");
     }
 }

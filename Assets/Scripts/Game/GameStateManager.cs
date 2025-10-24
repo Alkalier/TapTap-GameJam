@@ -86,6 +86,7 @@ public class GameStateManager : MonoBehaviour
                     {
                         _currentGameState++;
                         //TODO:切换第二阶段
+                        GameDataManager.SetMaxAp(10);
                         SaveLoadService.StageSave(_currentGameState, "二阶段存档");
                     }
                 }

@@ -2026,13 +2026,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   knobTransform: {fileID: 1821491629}
   frequencyDisplay: {fileID: 488396009}
-  minFrequency: 63.5
+  minFrequency: 0
   maxFrequency: 108
   currentFrequency: 90
   rotationSensitivity: 10
+  targetFreqTolerance: 0.1
   stations:
   - stationName: 1
-    frequency: 98.74
+    frequency: 98.7
+    tolerance: 0.5
+  - stationName: 2
+    frequency: 21.2
     tolerance: 0.5
 --- !u!114 &438674728
 MonoBehaviour:
