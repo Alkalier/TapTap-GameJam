@@ -44,7 +44,6 @@ public class PackageService
         PackageItemData newitem = new PackageItemData();
         newitem.id = _id;
         newitem.num = _num;
-        newitem.isNew = true;
         items.Add(newitem);
         return true;
     }

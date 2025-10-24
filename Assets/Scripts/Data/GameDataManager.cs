@@ -15,7 +15,9 @@ public static class GameDataManager
     private static int _currentConsumeAp;
     public static int GetCurrentConsumeAp()
     {
-        return _currentConsumeAp;
+        int ConsumeAp = _currentConsumeAp;
+        _currentConsumeAp = 0;
+        return ConsumeAp;
     }
     public static void SetCurrentConsumeAp(int currentConsumeAp)
     {

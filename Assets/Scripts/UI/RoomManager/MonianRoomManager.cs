@@ -4,7 +4,8 @@ using UnityEngine;
 
 public class MonianRoomManager : MonoBehaviour
 {
-    private FlagService flagService;    
+    private FlagService flagService;
+    public List<Dialog> dialogs;
     private void Awake()
     {
         flagService = GameContext.Instance.FlagService;
@@ -17,8 +18,7 @@ public class MonianRoomManager : MonoBehaviour
     private void FirstTimeInRoom()
     {
         if (flagService.IsReached("FLG_STAGE01_BEDROOM_WAKE")) return;
-        //TODO:开场演出
-
+        GameContext.Instance.DiaLogManager.DisplayItemText(dialogs[0].name, dialogs[0].text);
         flagService.Reach("FLG_STAGE01_BEDROOM_WAKE");
 
     }
