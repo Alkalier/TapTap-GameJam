@@ -94,13 +94,15 @@ public class GameStateManager : MonoBehaviour
                 break;
             case 2:
             //TODO:补全切换阶段条件
-                if (false)
+                if (flagService.IsReached("FLG_STAGE02_RADIO_BROADCAST_SECOND")
+                    && flagService.IsReached("FLG_STAGE02_STUDY_PHOTO_REVIEW")
+                    && flagService.IsReached("FLG_STAGE02_AO_RECORD_RETRIEVED"))
                 {
                     flagService.Reach("FLG_STAGE02_REQUIRED_SET_COMPLETE");
                     if(GameDataManager.GetCurrentAp() == 0)
                     {
                         _currentGameState++;
-                        //TODO:黑场对话 黑场对话后请将"FLG_STAGE02_COMPLETED"Reach 然后做第三阶 段存档
+                        //TODO:黑场对话 黑场对话后请将"FLG_STAGE02_COMPLETED"Reach 然后做第三阶段存档
                         
                     }
                 }

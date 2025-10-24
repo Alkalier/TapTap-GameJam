@@ -1,12 +1,25 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class AdoptionRecord : HotspotSceneItem
 {
     [SerializeField] private GameObject FirstObj;
     [SerializeField] private GameObject SecondObj;
     [SerializeField] private GameObject ThirdObj;
+    public void Awake()
+    {
+        if (GameStateManager.Instance.GetCurrentGameState() == 1 ||
+            GameStateManager.Instance.GetCurrentGameState() == 4)
+        {
+            if (SceneManager.GetActiveScene().name != "Moao's Room") gameObject.SetActive(false);
+        }
+        else
+        {
+            if(SceneManager.GetActiveScene().name != "Monian's Room") gameObject.SetActive(false);
+        }
+    }
     protected override void InitializeInteracts()
     {
         //TODO

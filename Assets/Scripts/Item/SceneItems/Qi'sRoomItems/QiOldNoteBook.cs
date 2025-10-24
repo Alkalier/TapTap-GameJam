@@ -2,11 +2,24 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 public class QiOldNoteBook : HotspotSceneItem
 {
     public GameObject NotebookFeature01;
     public GameObject NotebookFeature02;
+    public void Awake()
+    {
+        if (GameStateManager.Instance.GetCurrentGameState() == 1 ||
+            GameStateManager.Instance.GetCurrentGameState() == 4)
+        {
+            if (SceneManager.GetActiveScene().name != "Qi's Room") gameObject.SetActive(false);
+        }
+        else
+        {
+            if(SceneManager.GetActiveScene().name != "Li's Room") gameObject.SetActive(false);
+        }
+    }
     protected override void InitializeInteracts()
     {
         OnInteracts.Add(new UnityEvent());
