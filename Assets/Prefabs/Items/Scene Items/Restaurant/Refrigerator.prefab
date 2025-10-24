@@ -184,7 +184,7 @@ MonoBehaviour:
       m_Calls: []
   examineText:
   - "\u91CC\u9762\u8D2E\u85CF\u7740\u4E00\u4E9B\u98DF\u7269\uFF0C\u611F\u89C9\u5F88\u51B0\u51B7\u3002"
-  - "\u91CC\u9762\u5F88\u51B7"
+  - "\u51B7"
   ConsumeAps: 0100000001000000
   flagConditions:
   - flags:

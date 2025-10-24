@@ -27,7 +27,7 @@ public class Paper2 : HotspotSceneItem
             packageService.DeleteItem(itemId);
             packageService.DeleteItem("ITEM_PAPER_1");
             packageService.DeleteItem("ITEM_PAPER_3");
-            packageService.AddItem("ITEM_KEY_BANANA_BACKPACK");
+            packageService.AddItem("ITEM_KEY_BANANA");
             flagService.Reach("FLG_STAGE01_PAPERS_COMBINED");
         }
     }

@@ -104,9 +104,11 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   examineText:
-  - "\u770B\u4E0A\u53BB\uFF0C\u4F73\u4F73\u548C\u83AB\u5FF5\u6536\u517B\u4E86\u83AB\u50B2"
-  - "\u4F73\u4F73\u6536\u517B\u4E86...\u4E0D\u592A\u8BA4\u8BC6.."
-  - "\u4E09\u4E2A\u4EBA\u7684\u5173\u7CFB\u8BC1\u660E"
+  - "\u4E00\u4EFD\u6536\u517B\u8BC1\u660E \u88AB\u6536\u517B\u8005\uFF1A\u83AB\u50B2
+    \u6536\u517B\u4EBA\uFF1A\u4F73\u4F73\u3001\u83AB\u5FF5"
+  - "\u4E00\u4EFD\u6536\u517B\u8BC1\u660E \u88AB\u6536\u517B\u8005\uFF1A\u25A1\u25A1
+    \u6536\u517B\u4EBA\uFF1A\u4F73\u4F73\u3001\u25A1\u25A1"
+  - "\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u6536\u517B\u2026\u8BC1\u660E\uFF1F\u83AB\u50B2\uFF1F\u662F\u8C01\uFF1F\u4F73\u4F73\uFF1F\u6211\u8BA4\u8BC6\u5417\uFF1F\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1\u25A1"
   ConsumeAps: 010000000100000001000000
   flagConditions:
   - flags:
@@ -114,6 +116,9 @@ MonoBehaviour:
   - flags:
     - {fileID: 11400000, guid: 4b3438b15f0d7a6479dd4ba86138b6e2, type: 2}
   interactFlagConditions: []
+  FirstObj: {fileID: 0}
+  SecondObj: {fileID: 0}
+  ThirdObj: {fileID: 0}
 --- !u!1 &8315864037161072445
 GameObject:
   m_ObjectHideFlags: 0

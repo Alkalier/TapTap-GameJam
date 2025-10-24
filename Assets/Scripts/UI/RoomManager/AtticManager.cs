@@ -30,8 +30,14 @@ public class AtticManager : MonoBehaviour
             || !flagService.IsReached("FLG_STAGE01_ATTIC_PASSWORDBOX_CLICK") || !flagService.IsReached("FLG_STAGE01_ATTIC_WARDROBE_CLICK")) return;
 
         //TODO:莫傲出现 对话 对话结束回到Corridor
-        
+        GameContext.Instance.DiaLogManager.StartDialog(1, MoveToCorridor);
+
         flagService.Reach("FLG_STAGE01_ATTIC_EVENT_MOAO");
+    }
+    
+    private void MoveToCorridor()
+    {
+        SpecialCameraManager.instance.ChangeCameraWithBlurEffect("走廊");
     }
 
 }

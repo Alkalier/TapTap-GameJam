@@ -3,6 +3,7 @@ public enum GameEvents
 {
     OnFlagChanged,
     OnActionPointChanged,
+    OnDialogueFinished,
 }
 
 public delegate void CallBack();

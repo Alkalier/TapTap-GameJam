@@ -188,7 +188,6 @@ MonoBehaviour:
   ConsumeAps: 0000000001000000
   flagConditions:
   - flags:
-    - {fileID: 11400000, guid: 8b35407fe48890b41851a8a11bba5567, type: 2}
     - {fileID: 11400000, guid: 05c773bb6eac7a64f986c320c6ac88f3, type: 2}
   interactFlagConditions: []
   paper: {fileID: 0}

@@ -69,7 +69,8 @@ public abstract class HotspotSceneItem : SceneItem
     }
     public override void Interact()
     {
-        if (!GameDataManager.DecreaseCurrentAp(ConsumeAps[currentState]))
+        GameDataManager.SetCurrentConsumeAp(ConsumeAps[currentState]);
+        if (GameDataManager.GetCurrentAp() < ConsumeAps[currentState])
         {
             Debug.Log("AP不足，行动失败！");
             //TODO:UI显示AP不足文本
@@ -77,6 +78,7 @@ public abstract class HotspotSceneItem : SceneItem
 
             return;
         }
+        
         OnInteracts[currentState]?.Invoke();
     }
     protected virtual void OnDisable()
@@ -105,7 +107,7 @@ public abstract class HotspotSceneItem : SceneItem
     
     protected override void DisplayText()
     {
-        if (!(GameDataManager.GetCurrentAp() > ConsumeAps[currentState])) return;
+        if (!(GameDataManager.GetCurrentAp() >= ConsumeAps[currentState])) return;
         GameContext.Instance.DiaLogManager.DisplayItemText(itemData.name, examineText[currentState]);
     }
     protected abstract void InitializeInteracts();
