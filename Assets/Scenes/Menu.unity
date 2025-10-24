@@ -3020,6 +3020,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ec5216d4b40aee4388d0cfd543474be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dialogFile: {fileID: 4900000, guid: 8a9aac1388f2d134eb14e06d4958b1fb, type: 3}
   image: {fileID: 191566811}
   nameText: {fileID: 1153525096}
   dialogText: {fileID: 213412802}
