@@ -14,8 +14,7 @@ public class Vase : HotspotSceneItem
     private void FirstState()
     {
         //TODO:拾取到背包中
-
-        Destroy(this);
+        PickUp();
     }
 
 }

@@ -2302,6 +2302,8 @@ MonoBehaviour:
   StartButton: {fileID: 1347859687}
   LoadButton: {fileID: 2076156831}
   EndButton: {fileID: 2016627610}
+  start: {fileID: 2016627609}
+  end: {fileID: 1347859686}
 --- !u!4 &1127375553
 Transform:
   m_ObjectHideFlags: 0
@@ -2463,6 +2465,7 @@ GameObject:
   - component: {fileID: 1347859689}
   - component: {fileID: 1347859688}
   - component: {fileID: 1347859687}
+  - component: {fileID: 1347859690}
   m_Layer: 5
   m_Name: Start
   m_TagString: Untagged
@@ -2572,6 +2575,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1347859685}
   m_CullTransparentMesh: 1
+--- !u!225 &1347859690
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1347859685}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1452946482
 GameObject:
   m_ObjectHideFlags: 0

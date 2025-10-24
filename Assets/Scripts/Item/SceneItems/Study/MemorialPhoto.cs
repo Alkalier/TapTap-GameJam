@@ -1,12 +1,26 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 public class MemorialPhoto : HotspotSceneItem
 {
     [SerializeField] private GameObject FirstPhoto;
     [SerializeField] private GameObject SecondPhoto;
+    public void Awake()
+    {
+        if (GameStateManager.Instance.GetCurrentGameState() == 1 ||
+            GameStateManager.Instance.GetCurrentGameState() == 4)
+        {
+            if (SceneManager.GetActiveScene().name != "Study") gameObject.SetActive(false);
+        }
+        else
+        {
+            if(SceneManager.GetActiveScene().name != "Qi's Room") gameObject.SetActive(false);
+        }
+    }
     protected override void InitializeInteracts()
     {
         //TODO
@@ -26,5 +40,7 @@ public class MemorialPhoto : HotspotSceneItem
     private void SecondState()
     {
         //TODO:显示特写图片(第二版)
+        if (flagService.IsReached("FLG_STAGE02_STUDY_PHOTO_REVIEW")) return;
+        flagService.Reach("FLG_STAGE02_STUDY_PHOTO_REVIEW");
     }
 }
