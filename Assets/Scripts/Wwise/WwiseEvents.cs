@@ -41,6 +41,7 @@ public static class WwiseEvents
         CrySound = config.CrySound;
         DoorLocked = config.DoorLocked;
         DownStairs = config.DownStairs;
+        OpenDoor = config.OpenDoor;
         People = config.People;
         Radio = config.Radio;
         Score_down = config.Score_down;
@@ -57,6 +58,7 @@ public static class WwiseEvents
         allEvent.Add(CrySound);
         allEvent.Add(DoorLocked);
         allEvent.Add(DownStairs);
+        allEvent.Add(OpenDoor);
         allEvent.Add(People);
         allEvent.Add(Radio);
         allEvent.Add(Score_down);

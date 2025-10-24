@@ -9,13 +9,14 @@ public struct SaveData
     public string saveId;
     public DateTime saveTime;
     public string triggerReason;
-    
+    public SaveType saveType;
+
     [Header("游戏数据")]
     public List<string> flagData;
     public APData apData;
     public List<PackageItemData> packageData;
     public GameStateData gameStateData;
-    
+
     /// <summary>
     /// 创建新的存档数据
     /// </summary>
@@ -32,6 +33,12 @@ public struct SaveData
             gameStateData = new GameStateData()
         };
     }
+}
+
+public enum SaveType
+{
+    ManualSave,
+    AutoSave
 }
 
 // 行动点数据

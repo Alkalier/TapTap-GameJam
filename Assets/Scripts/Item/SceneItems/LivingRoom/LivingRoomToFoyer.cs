@@ -11,6 +11,5 @@ public class LivingRoomToFoyer : NormalSceneItem
     private void ChangeToFoyer()
     {
         SpecialCameraManager.instance.ChangeCameraWithBlurEffect("玄关");
-        WwiseManager.Play(WwiseEvents.OpenDoor);
     }
 }

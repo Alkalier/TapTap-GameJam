@@ -62,7 +62,14 @@ public class GameStateManager : MonoBehaviour
 
         //TODO:重新读取该阶段档 回到阶段最开始
         SaveLoadService.LoadStageSave(_currentGameState);
-        
+        WwiseManager.StopAll();
+        GameDataManager.SetCurrentAp(GameDataManager.GetMaxAp());
+        Debug.Log($"当前阶段{_currentGameState}");
+        if (_currentGameState == 1 || _currentGameState == 2 || _currentGameState == 4)
+        {
+            SceneController.instance.LoadSceneDirect("Monian's Room");
+        }
+
     }
     private void StateChange()
     {
@@ -79,11 +86,10 @@ public class GameStateManager : MonoBehaviour
                     {
                         _currentGameState++;
                         //TODO:切换第二阶段
-
                         SaveLoadService.StageSave(_currentGameState, "二阶段存档");
                     }
                 }
-                else ReloadState();
+                ReloadState();
                 break;
             case 2:
             //TODO:补全切换阶段条件
@@ -93,11 +99,11 @@ public class GameStateManager : MonoBehaviour
                     if(GameDataManager.GetCurrentAp() == 0)
                     {
                         _currentGameState++;
-                        //TODO:黑场对话 黑场对话后请将"FLG_STAGE02_COMPLETED"Reach 然后做第三阶段存档
+                        //TODO:黑场对话 黑场对话后请将"FLG_STAGE02_COMPLETED"Reach 然后做第三阶 段存档
                         
                     }
                 }
-                else ReloadState();
+                ReloadState();
                 break;
             case 3:
                 if(flagService.IsReached("FLG_STAGE03_PHOTO_ACQUIRED"))
@@ -107,11 +113,11 @@ public class GameStateManager : MonoBehaviour
                     {
                         _currentGameState++;
                         //TODO:切换第四阶段逻辑 回到房间中 部分UI崩坏等
-
+                        
                         SaveLoadService.StageSave(_currentGameState, "四阶段存档");
                     }
                 }
-                else ReloadState();
+                ReloadState();
                 break;
             case 4:
                 if (flagService.IsReached("FLG_STAGE04_ENDING_SPECIAL") || flagService.IsReached("FLG_STAGE04_LOOP_TO_STAGE01"))
@@ -124,7 +130,7 @@ public class GameStateManager : MonoBehaviour
                     }
                     //TODO:普通结局操作
                 }
-                else ReloadState();
+                ReloadState();
                 break;
         }
 

@@ -12,6 +12,17 @@ public static class GameDataManager
     private static string _currentItemID;
     private static int _currentGameStage = 0;
     private static string _specialCameraName;
+    private static int _currentConsumeAp;
+    public static int GetCurrentConsumeAp()
+    {
+        int ConsumeAp = _currentConsumeAp;
+        _currentConsumeAp = 0;
+        return ConsumeAp;
+    }
+    public static void SetCurrentConsumeAp(int currentConsumeAp)
+    {
+        _currentConsumeAp = currentConsumeAp;
+    }
 
     public static string GetSpecialCameraName()
     {
@@ -41,8 +52,9 @@ public static class GameDataManager
 
     public static bool DecreaseCurrentAp(int ap)
     {
-        if (ap > _currentAP) return false;
-        _currentAP -= ap;
+        if (ap > _currentAP && GameStateManager.Instance.GetCurrentGameState() != 2) return false;
+        if (GameStateManager.Instance.GetCurrentGameState() == 2) _currentAP += ap;
+        else _currentAP -= ap;
         EventCenter.Broadcast(GameEvents.OnActionPointChanged);
         
         return true;

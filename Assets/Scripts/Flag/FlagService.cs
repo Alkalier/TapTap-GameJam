@@ -96,6 +96,7 @@ public class FlagService
     }
     public void ResetAll()
     {
+        Debug.Log("重置所有旗帜");
         foreach (var flag in _flags)
         {
             _flagMap[flag.Value] = false;

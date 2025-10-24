@@ -6,11 +6,16 @@ public class MoaosKey : NormalSceneItem
 {
     protected override void InitializeInteract()
     {
+        if(flagService.IsReached("FLG_STAGE01_AO_KEY_PICKED"))
+        {
+            Destroy(gameObject);
+            return;
+        }
         OnInteract.AddListener(PickUpKey);
     }
     private void PickUpKey()
     {
         flagService.Reach("FLG_STAGE01_AO_KEY_PICKED");
-        Destroy(gameObject);
+        PickUp();
     }
 }

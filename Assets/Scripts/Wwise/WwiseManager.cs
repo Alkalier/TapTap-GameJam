@@ -54,6 +54,7 @@ public static class WwiseManager
     /// </summary>
     public static void Play(Event audioEvent)
     {
+        Debug.Log($"播放音乐{audioEvent}");
         Play(audioEvent, _defaultAudioEmitter);
     }
 
