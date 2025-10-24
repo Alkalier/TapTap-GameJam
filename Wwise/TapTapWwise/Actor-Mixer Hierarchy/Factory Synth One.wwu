@@ -10510,6 +10510,9 @@ Content provided by Vincent Gagnon
 							</ActiveSourceList>
 						</Sound>
 						<Sound Name="radio" ID="{A4E194A5-B195-4208-83F3-834151B74E8C}" ShortID="563284145">
+							<PropertyList>
+								<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{41FBDBBC-0CB3-4E4F-8AAD-AE23F6A62BB8}"/>
@@ -10521,6 +10524,11 @@ Content provided by Vincent Gagnon
 							<ChildrenList>
 								<AudioFileSource Name="radio" ID="{ED5761BA-BB29-423F-BF52-F4248A7FB916}">
 									<PropertyList>
+										<Property Name="FadeInDuration" Type="Real64" Value="0.43361760034716"/>
+										<Property Name="FadeOutDuration" Type="Real64" Value="0.325213200260372"/>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="1.92417810154052"/>
+										<Property Name="TrimEnd" Type="Real64" Value="10.9934161327475"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
 												<Value>-16.6</Value>
@@ -11125,6 +11133,212 @@ Content provided by Vincent Gagnon
 							</ObjectLists>
 							<ActiveSourceList>
 								<ActiveSource Name="turn over" ID="{76457E03-1AD5-4B44-978F-E2EB0ADD3A6A}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="footsteps_long" ID="{D4DF408B-21D8-49C0-B96A-0771C150E217}" ShortID="603176257">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{41FBDBBC-0CB3-4E4F-8AAD-AE23F6A62BB8}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{DE43FD8C-AF11-477D-B5E6-92B4CE1095E1}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="footsteps_long" ID="{D1E2B8D6-2861-4E0A-9721-D35B18AA4D65}">
+									<PropertyList>
+										<Property Name="VolumeOffset" Type="Real64">
+											<ValueList>
+												<Value>-2</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>footsteps_long.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="85854546"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{D360E2F7-2EEC-4807-B77E-DDFAB3018DE3}" ShortID="7419121">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_all" ID="{47F0492B-9AC5-4814-B91E-3483908A4BCA}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{48BFBC12-9B25-4927-B7F4-F10E2F321A55}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{5677AA4C-B7E5-4ABF-BEA7-5048A0076B3D}" ShortID="925942827">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_sfx" ID="{8170C14C-22E9-4AC6-9427-A9C41930A5F1}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{1C587DCA-8D0C-4CA0-806A-566A7BBCF94D}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+							<ActiveSourceList>
+								<ActiveSource Name="footsteps_long" ID="{D1E2B8D6-2861-4E0A-9721-D35B18AA4D65}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="footsteps_short" ID="{C202C3E2-DD4D-4FF3-83DD-44A9E7EC5919}" ShortID="1023338067">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{41FBDBBC-0CB3-4E4F-8AAD-AE23F6A62BB8}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{DE43FD8C-AF11-477D-B5E6-92B4CE1095E1}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="footsteps_short" ID="{C41DD01E-7E11-42ED-9C33-77E33D27FAB1}">
+									<PropertyList>
+										<Property Name="VolumeOffset" Type="Real64">
+											<ValueList>
+												<Value>-24</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>footsteps_short.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="1073070095"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{BB3FBC03-5B95-43F0-8E93-6DD85EA63B5A}" ShortID="342326793">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_all" ID="{47F0492B-9AC5-4814-B91E-3483908A4BCA}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{FE91D273-8705-4491-BEC5-ADABDFA27D4C}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{23DABDC6-B56E-4F3F-A820-BEA610A7EC0F}" ShortID="746694248">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_sfx" ID="{8170C14C-22E9-4AC6-9427-A9C41930A5F1}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{1A1AD9B4-7B0A-4122-BF5F-603A9DA04599}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+							<ActiveSourceList>
+								<ActiveSource Name="footsteps_short" ID="{C41DD01E-7E11-42ED-9C33-77E33D27FAB1}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 					</ChildrenList>
@@ -17245,6 +17459,9 @@ Content provided by Vincent Gagnon
 				<Folder Name="music" ID="{222A71DD-1046-466B-9946-4FDB8F0B71B0}" ShortID="752542073">
 					<ChildrenList>
 						<Sound Name="dailymusic" ID="{91C4895E-4D32-4C51-8A65-B07421BA5E1C}" ShortID="729839732">
+							<PropertyList>
+								<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{41FBDBBC-0CB3-4E4F-8AAD-AE23F6A62BB8}"/>
@@ -17256,6 +17473,9 @@ Content provided by Vincent Gagnon
 							<ChildrenList>
 								<AudioFileSource Name="daily music" ID="{BCAFD4C2-B39E-4FEB-85A1-10AC760FCE5A}">
 									<PropertyList>
+										<Property Name="FadeInDuration" Type="Real64" Value="6.9997086547735"/>
+										<Property Name="FadeOutDuration" Type="Real64" Value="1.15063703914085"/>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
 												<Value>-24</Value>
@@ -17348,6 +17568,9 @@ Content provided by Vincent Gagnon
 							</ActiveSourceList>
 						</Sound>
 						<Sound Name="warm" ID="{70F23D52-CB81-49F6-8845-013D2115E1D0}" ShortID="1056695643">
+							<PropertyList>
+								<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{41FBDBBC-0CB3-4E4F-8AAD-AE23F6A62BB8}"/>
@@ -17359,6 +17582,8 @@ Content provided by Vincent Gagnon
 							<ChildrenList>
 								<AudioFileSource Name="warm emotion music" ID="{56B68177-BF45-43E3-9F95-B16D23B0D4B2}">
 									<PropertyList>
+										<Property Name="FadeInDuration" Type="Real64" Value="1.20050523205951"/>
+										<Property Name="LoopBegin" Type="Real64" Value="0.626350555857137"/>
 										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>

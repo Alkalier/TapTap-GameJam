@@ -234,6 +234,28 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="footsteps_short" ID="{5D0538D0-0A56-4180-9BB6-5161BDAD43D4}">
+					<ChildrenList>
+						<Action Name="" ID="{DE486617-C04F-40D7-AF04-604E9FA09133}" ShortID="837764865">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="footsteps_short" ID="{C202C3E2-DD4D-4FF3-83DD-44A9E7EC5919}" WorkUnitID="{D9329DB3-E4D7-45AA-BD40-6EB28C6C4D39}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="footsteps_long" ID="{7522E47A-672E-4774-B91D-2D1C905FC2F5}">
+					<ChildrenList>
+						<Action Name="" ID="{A03E0CB0-14F0-446C-BFAD-E613FFCC980A}" ShortID="132060655">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="footsteps_long" ID="{D4DF408B-21D8-49C0-B96A-0771C150E217}" WorkUnitID="{D9329DB3-E4D7-45AA-BD40-6EB28C6C4D39}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>
