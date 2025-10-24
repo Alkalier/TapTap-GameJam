@@ -28,7 +28,8 @@ public abstract class NormalSceneItem : SceneItem
     }
     public override void Interact()
     {
-        if (!GameDataManager.DecreaseCurrentAp(consumeAp))
+        GameDataManager.SetCurrentConsumeAp(consumeAp);
+        if (GameDataManager.GetCurrentAp() < consumeAp)
         {
             Debug.Log("AP不足，行动失败！");
             //TODO:UI显示AP不足文本
@@ -36,6 +37,7 @@ public abstract class NormalSceneItem : SceneItem
 
             return;
         }
+        
         OnInteract?.Invoke();
 
         

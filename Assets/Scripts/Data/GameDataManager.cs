@@ -12,6 +12,15 @@ public static class GameDataManager
     private static string _currentItemID;
     private static int _currentGameStage = 0;
     private static string _specialCameraName;
+    private static int _currentConsumeAp;
+    public static int GetCurrentConsumeAp()
+    {
+        return _currentConsumeAp;
+    }
+    public static void SetCurrentConsumeAp(int currentConsumeAp)
+    {
+        _currentConsumeAp = currentConsumeAp;
+    }
 
     public static string GetSpecialCameraName()
     {
