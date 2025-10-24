@@ -182,6 +182,6 @@ MonoBehaviour:
   OnPickup:
     m_PersistentCalls:
       m_Calls: []
-  examineText: "\u8EAB\u8FB9\u7684\u4EBA\u66FE\u7ECF\u56E0\u4E3A\u8FD9\u6837\u7684\u75C5\u53BB\u4E16\u4E86\uFF0C\u4F46\u4E0D\u8BB0\u5F97\u662F\u8C01\u4E86\u3002"
+  examineText: "\u8FD9\u4E2A\u75C5\u5C31\u662F\u5BB3\u4EBA\u4E0D\u6D45\uFF01\uFF01"
   flagConditions: []
   consumeAp: 1
