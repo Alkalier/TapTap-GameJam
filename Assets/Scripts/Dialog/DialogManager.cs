@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine.UI;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System;
 
 public enum DiaLogType
 {
@@ -80,6 +81,7 @@ public class DiaLogManager : MonoBehaviour
     void Awake()
     {
         DontDestroyOnLoad(this);
+        EventCenter.AddListener<int>(GameEvents.OnDialogueFinished, OnDialogueFinished);
     }
 
     //更新图片信息
@@ -174,6 +176,7 @@ public class DiaLogManager : MonoBehaviour
         else if (cells[0] == "END" && int.Parse(cells[1]) == dialogIndex)
         {
             dialogUI.SetActive(false);
+            // EventCenter.Broadcast(GameEvents.OnDialogueFinished, GameDataManager.GetCurrentConsumeAp());
             //TODO:待完成最后跳转参数的输出
             Debug.Log("剧情结束");//这里结束
         }
@@ -193,6 +196,7 @@ public class DiaLogManager : MonoBehaviour
             {
                 case DiaLogType.Item:
                     dialogUI.SetActive(false);
+                    EventCenter.Broadcast(GameEvents.OnDialogueFinished, GameDataManager.GetCurrentConsumeAp());
                     break;
                 case DiaLogType.NPC:
                     ShowDiaLogRow();
@@ -210,6 +214,12 @@ public class DiaLogManager : MonoBehaviour
         dialogText.maxVisibleCharacters = dialogText.textInfo.characterCount;
         isTyping = false;
     }
+
+    public void OnDialogueFinished(int currentConsumeAp)
+    {
+        GameDataManager.DecreaseCurrentAp(currentConsumeAp);
+    }
+
     #endregion
 
     #region 分支选项
@@ -321,4 +331,11 @@ public class DiaLogManager : MonoBehaviour
         dialogText.text = stringBuilder.ToString();
     }
     #endregion
+}
+
+[Serializable]
+public class Dialog
+{
+    public string name;
+    public string text;
 }

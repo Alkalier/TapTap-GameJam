@@ -44,7 +44,7 @@ public abstract class NormalSceneItem : SceneItem
         if(isPickable)
         {
             //TODO:进入背包
-
+            GameContext.Instance.PackageService.AddItem(itemData.itemId);
 
             
         }
