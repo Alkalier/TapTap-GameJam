@@ -69,6 +69,7 @@ public class SpecialCameraManager : MonoBehaviour
             depthOfField.focusDistance.value = startBlurValue / blurValue;
             yield return null;
         }
+        depthOfField.focusDistance.value = startBlurValue;
     }
 }
 

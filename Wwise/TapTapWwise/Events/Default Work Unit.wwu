@@ -91,7 +91,7 @@
 						</Action>
 					</ChildrenList>
 				</Event>
-				<Event Name="signwoman" ID="{AF0734CD-1A14-47F8-A8E8-FDF2BC7DF21F}">
+				<Event Name="sign_woman" ID="{AF0734CD-1A14-47F8-A8E8-FDF2BC7DF21F}">
 					<ChildrenList>
 						<Action Name="" ID="{D145746F-D004-4C24-A460-4CA8A87F985E}" ShortID="839136910">
 							<ReferenceList>
@@ -159,10 +159,10 @@
 				</Event>
 				<Event Name="people" ID="{A55B62DA-8B14-4B1D-8627-97B2E1839B73}">
 					<ChildrenList>
-						<Action Name="" ID="{35D5799F-AD56-4CDF-BACD-81FA13CD4C3E}" ShortID="132209279">
+						<Action Name="" ID="{79EFCD48-1F93-4616-9AB9-8DEA79473005}" ShortID="493079345">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="people" ID="{2AA81119-F567-42F3-B24B-A380899F3720}" WorkUnitID="{D9329DB3-E4D7-45AA-BD40-6EB28C6C4D39}"/>
+									<ObjectRef Name="people" ID="{F6D4853D-0EC2-425F-A1D3-7150E0049402}" WorkUnitID="{D9329DB3-E4D7-45AA-BD40-6EB28C6C4D39}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
@@ -174,6 +174,83 @@
 							<ReferenceList>
 								<Reference Name="Target">
 									<ObjectRef Name="glass" ID="{D856BF8B-93B9-425A-BFC8-A69910BF17A8}" WorkUnitID="{D9329DB3-E4D7-45AA-BD40-6EB28C6C4D39}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="puffing" ID="{924E36F6-D22E-4248-98FB-CE8075A196EF}">
+					<ChildrenList>
+						<Action Name="" ID="{F1B8B19C-00F1-4215-A4D4-743DD9886C93}" ShortID="722946908">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="puffing" ID="{C3CE4653-ABCE-4A89-82C4-2710235FA9B2}" WorkUnitID="{D9329DB3-E4D7-45AA-BD40-6EB28C6C4D39}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="sigh_man" ID="{068FFF6C-FF4C-4A5B-BE83-853C1FF280CC}">
+					<ChildrenList>
+						<Action Name="" ID="{044CBDD9-74CA-47D1-AA4D-DBF7D0AB2210}" ShortID="660943853">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="sigh_man" ID="{979A2436-EF85-41C9-8F89-71326EAA6530}" WorkUnitID="{D9329DB3-E4D7-45AA-BD40-6EB28C6C4D39}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="turnover" ID="{36465CE5-8FB4-44C3-BF4C-F34D4970AF69}">
+					<ChildrenList>
+						<Action Name="" ID="{0B586B18-1411-4F85-A844-2CFA365835C5}" ShortID="1062826151">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="turnover" ID="{A6492940-CE2F-4F5B-9E03-22DA4A858E6B}" WorkUnitID="{D9329DB3-E4D7-45AA-BD40-6EB28C6C4D39}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="music_daily" ID="{A6FD6C5C-31BC-430E-884B-FD2D887C4D52}">
+					<ChildrenList>
+						<Action Name="" ID="{B98D1EB3-6FB5-482D-B5B7-71485545F2BB}" ShortID="312817611">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="dailymusic" ID="{91C4895E-4D32-4C51-8A65-B07421BA5E1C}" WorkUnitID="{D9329DB3-E4D7-45AA-BD40-6EB28C6C4D39}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="music_warm" ID="{E274CA7B-CA9D-4C24-8101-3408C9DD8A4B}">
+					<ChildrenList>
+						<Action Name="" ID="{1CF66316-898C-4C67-8E00-273D0DBD2DBF}" ShortID="244156320">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="warm" ID="{70F23D52-CB81-49F6-8845-013D2115E1D0}" WorkUnitID="{D9329DB3-E4D7-45AA-BD40-6EB28C6C4D39}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="footsteps_short" ID="{5D0538D0-0A56-4180-9BB6-5161BDAD43D4}">
+					<ChildrenList>
+						<Action Name="" ID="{DE486617-C04F-40D7-AF04-604E9FA09133}" ShortID="837764865">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="footsteps_short" ID="{C202C3E2-DD4D-4FF3-83DD-44A9E7EC5919}" WorkUnitID="{D9329DB3-E4D7-45AA-BD40-6EB28C6C4D39}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="footsteps_long" ID="{7522E47A-672E-4774-B91D-2D1C905FC2F5}">
+					<ChildrenList>
+						<Action Name="" ID="{A03E0CB0-14F0-446C-BFAD-E613FFCC980A}" ShortID="132060655">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="footsteps_long" ID="{D4DF408B-21D8-49C0-B96A-0771C150E217}" WorkUnitID="{D9329DB3-E4D7-45AA-BD40-6EB28C6C4D39}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
