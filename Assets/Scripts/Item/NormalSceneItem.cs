@@ -74,7 +74,7 @@ public abstract class NormalSceneItem : SceneItem
 
     protected override void DisplayText()
     {       
-        if (!(GameDataManager.GetCurrentAp() > consumeAp)) return;
+        if (!(GameDataManager.GetCurrentAp() >= consumeAp)) return;
         
         GameContext.Instance.DiaLogManager.DisplayItemText(itemData.name, examineText);
     }

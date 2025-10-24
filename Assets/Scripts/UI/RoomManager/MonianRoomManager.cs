@@ -4,15 +4,15 @@ using UnityEngine;
 
 public class MonianRoomManager : MonoBehaviour
 {
-    FlagService flagService;    
-    void Awake()
+    private FlagService flagService;    
+    private void Awake()
     {
         flagService = GameContext.Instance.FlagService;
-        
     }
-    void Start()
+    private void Start()
     {
         FirstTimeInRoom();
+        if (flagService.IsReached("FLG_STAGE01_COMPLETED")) flagService.Reach("FLG_STAGE02_ENTERED");
     }
     private void FirstTimeInRoom()
     {

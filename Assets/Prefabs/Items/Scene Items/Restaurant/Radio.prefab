@@ -91,8 +91,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemData: {fileID: 11400000, guid: a915f3b85b73abc419a62b37f570c85b, type: 2}
   isInteractable: 1
-  isPickable: 1
-  destoryOnPickup: 1
+  isPickable: 0
+  destoryOnPickup: 0
   outLineOnHover: 1
   isDisplayText: 1
   scaleMultiplier: 1.05
@@ -108,7 +108,7 @@ MonoBehaviour:
   ConsumeAps: 00000000
   flagConditions: []
   interactFlagConditions: []
-  radio: {fileID: 0}
+  radioUI: {fileID: 0}
 --- !u!1 &7225842057812904044
 GameObject:
   m_ObjectHideFlags: 0
