@@ -12,15 +12,6 @@ EditorBuildSettings:
     path: Assets/Scenes/SceneBuild/SpecialSceneGroup.unity
     guid: c3e3c6d71be1b204faa126ba94c13ed5
   - enabled: 1
-    path: Assets/Scenes/SceneBuild/Attic.unity
-    guid: 5a59e0a052b39cb45a55cdfcbb090491
-  - enabled: 1
-    path: Assets/Scenes/SceneBuild/Corridor.unity
-    guid: e9454c8206ea09a469db9a64084848f4
-  - enabled: 1
-    path: Assets/Scenes/SceneBuild/Foyer.unity
-    guid: 7e638ce1446756a489463e27c9206251
-  - enabled: 1
     path: Assets/Scenes/SceneBuild/Li's Room.unity
     guid: 85eceab9bc84b814db7eea77776598e0
   - enabled: 1
@@ -33,9 +24,9 @@ EditorBuildSettings:
     path: Assets/Scenes/SceneBuild/Qi's Room.unity
     guid: 23120ab937a22b04d813ad6fd9cedf58
   - enabled: 1
-    path: Assets/Scenes/SceneBuild/Restaurant.unity
-    guid: 6c5c71f6732e0b84c9b3aacad227f4d4
-  - enabled: 1
     path: Assets/Scenes/SceneBuild/Study.unity
     guid: 6386f6ea490012a48a404daf9d88964a
+  - enabled: 1
+    path: Assets/Scenes/SceneBuild/SpecialTalkingScene.unity
+    guid: 8c679edda9f0b0c42bfaa6ce4d837635
   m_configObjects: {}

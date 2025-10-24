@@ -6,6 +6,8 @@ using UnityEngine.SceneManagement;
 public class RestaurantRadio : HotspotSceneItem
 {
     [SerializeField] private RadioUI radioUI;
+    [SerializeField] private RectTransform startPos;
+    [SerializeField] private RectTransform endPos;
     public void Awake()
     {
         if (GameStateManager.Instance.GetCurrentGameState() == 1 ||
@@ -28,7 +30,7 @@ public class RestaurantRadio : HotspotSceneItem
     private void FirstStage()
     {
         //TODO:显示特写物品
-        radioUI.gameObject.SetActive(true);
+        DOTweenUIUtility.UI_MoveAndFadeIn(radioUI.gameObject, startPos, endPos);
     }
     private void SecondStage()
     {

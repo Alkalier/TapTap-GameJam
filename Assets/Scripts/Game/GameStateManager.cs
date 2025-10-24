@@ -99,14 +99,9 @@ public class GameStateManager : MonoBehaviour
                     && flagService.IsReached("FLG_STAGE02_AO_RECORD_RETRIEVED"))
                 {
                     flagService.Reach("FLG_STAGE02_REQUIRED_SET_COMPLETE");
-                    if(GameDataManager.GetCurrentAp() == 0)
-                    {
-                        _currentGameState++;
-                        //TODO:黑场对话 黑场对话后请将"FLG_STAGE02_COMPLETED"Reach 然后做第三阶段存档
-                        
-                    }
+                    SceneController.instance.LoadSceneDirect("SpecialTalkingScene");
                 }
-                ReloadState();
+                else ReloadState();
                 break;
             case 3:
                 if(flagService.IsReached("FLG_STAGE03_PHOTO_ACQUIRED"))

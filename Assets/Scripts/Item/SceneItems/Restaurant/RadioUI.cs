@@ -35,11 +35,11 @@ public class RadioUI : MonoBehaviour
     public int maxInteger = 100;
     public int minDecimal = 0;
     public int maxDecimal = 99;
-    public float targetFreqTolerance = 0.01f; // 目标频率容差（允许微小误差）
+    public float targetFreqTolerance = 0.00f; // 目标频率容差（允许微小误差）
 
     [Header("电台设置")]
     public List<RadioStation> stations = new List<RadioStation>();
-
+    public Button quitButton;
     // 当前频率
     private int currentInteger = 50;
     private int currentDecimal = 50;
@@ -53,8 +53,8 @@ public class RadioUI : MonoBehaviour
     private Coroutine timingCoroutineFirst;
     private Coroutine timingCoroutineSecond;
     // 目标频率与Flag映射
-    private readonly (float targetFreq, string flagName) targetFirst = (98.7f, "FLG_STAGE02_RADIO_BROADCAST_FIRST");
-    private readonly (float targetFreq, string flagName) targetSecond = (21.2f, "FLG_STAGE02_RADIO_BROADCAST_SECOND");
+    private readonly (float targetFreq, string flagName) targetFirst = (98.74f, "FLG_STAGE02_RADIO_BROADCAST_FIRST");
+    private readonly (float targetFreq, string flagName) targetSecond = (21.25f, "FLG_STAGE02_RADIO_BROADCAST_SECOND");
     private bool isRightFrequence = true;
 
     void Start()
@@ -75,14 +75,17 @@ public class RadioUI : MonoBehaviour
         }
 
         UpdateFrequencyDisplay();
+        quitButton.onClick.AddListener(OnQuitButtonClicked);
     }
-
     void Update()
     {
         CheckStationProximity();
         CheckTargetFrequencies();
     }
-
+    void OnQuitButtonClicked()
+    {
+        gameObject.SetActive(false);
+    }
     // 整数旋钮变化回调
     void OnIntegerKnobChanged(int value)
     {

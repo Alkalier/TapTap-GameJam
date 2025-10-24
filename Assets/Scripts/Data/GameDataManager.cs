@@ -90,13 +90,11 @@ public static class GameDataManager
     public static void IncreaseMaxAp(int ap)
     {
         _maxAP += ap;
-        EventCenter.Broadcast(GameEvents.OnActionPointChanged);
     }
 
     public static void DecreaseMaxAp(int ap)
     {
         _maxAP = Mathf.Max(0, _maxAP - ap);
-        EventCenter.Broadcast(GameEvents.OnActionPointChanged);
     }
 
     public static void SetCurrentItemID(string useItemID)
@@ -129,6 +127,5 @@ public static class GameDataManager
     public static void SetMaxAp(int val)
     {
         _maxAP = val;
-        EventCenter.Broadcast(GameEvents.OnActionPointChanged);
     }
 }

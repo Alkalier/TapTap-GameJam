@@ -317,6 +317,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8a188e8604998234e9f4a0fb42279c86, type: 2}
   - {fileID: 11400000, guid: 361c60fe5e6a6464390f1bdb441a7523, type: 2}
   - {fileID: 11400000, guid: d26475398cb0db74ebc2493b12c826e0, type: 2}
+  - {fileID: 11400000, guid: c3d3d2df078a9cc4181351ae1e223f2d, type: 2}
   allCursorsos:
   - {fileID: 11400000, guid: cd053221cab271b4aa70b68e6fed2e23, type: 2}
   - {fileID: 11400000, guid: 4f22a05cbe8a11b43a991e7309ee2928, type: 2}
@@ -2302,8 +2303,6 @@ MonoBehaviour:
   StartButton: {fileID: 1347859687}
   LoadButton: {fileID: 2076156831}
   EndButton: {fileID: 2016627610}
-  start: {fileID: 2016627609}
-  end: {fileID: 1347859686}
 --- !u!4 &1127375553
 Transform:
   m_ObjectHideFlags: 0
