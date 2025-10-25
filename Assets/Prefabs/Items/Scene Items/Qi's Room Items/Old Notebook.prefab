@@ -183,8 +183,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   examineText:
-  - 
-  ConsumeAps: 01000000
+  - "\u83AB\u79BB\u7684\u6545\u4E8B"
+  - "\u25A1\u25A1\u7684\u25A1\u25A1"
+  ConsumeAps: 0100000001000000
   flagConditions:
   - flags:
     - {fileID: 11400000, guid: 05c773bb6eac7a64f986c320c6ac88f3, type: 2}

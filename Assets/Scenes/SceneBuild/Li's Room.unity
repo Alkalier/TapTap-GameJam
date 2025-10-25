@@ -214,6 +214,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Old Notebook
       objectReference: {fileID: 0}
+    - target: {fileID: 7422189555565091791, guid: 2aca1f6ab35ac3f4d86560c5422e1c35, type: 3}
+      propertyPath: examineText.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7422189555565091791, guid: 2aca1f6ab35ac3f4d86560c5422e1c35, type: 3}
+      propertyPath: examineText.Array.data[0]
+      value: "\u83AB\u79BB\u7684\u6545\u4E8B"
+      objectReference: {fileID: 0}
+    - target: {fileID: 7422189555565091791, guid: 2aca1f6ab35ac3f4d86560c5422e1c35, type: 3}
+      propertyPath: examineText.Array.data[1]
+      value: "\u25A1\u25A1\u7684\u25A1\u25A1"
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
