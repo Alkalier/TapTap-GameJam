@@ -50,6 +50,7 @@ public class TaskManager : MonoBehaviour
     private void AddTask()
     {
         int currentStage = GameDataManager.GetCurrentGameStage();
+        if (taskList[currentStage] == null || taskList[currentStage].flag == null) return;
         taskUIPool[taskUIPoolIndex].AddTask(taskList[currentStage]);
         taskUIPool[taskUIPoolIndex].gameObject.SetActive(true);
         taskUIPoolIndex++;

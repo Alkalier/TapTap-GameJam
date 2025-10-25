@@ -1540,10 +1540,18 @@ MonoBehaviour:
   - taskDescription: "\u627E\u5230\u51FA\u95E8\u7684\u65B9\u6CD5"
     isCompleted: 0
     flag: {fileID: 11400000, guid: e4750b906c4c85849902a01c39106217, type: 2}
-    nextTaskIndex: 2
+    nextTaskIndex: 4
   - taskDescription: "\u5C06\u82B1\u74F6\u5E26\u5230\u4E0B\u4E00\u4E2A\u623F\u95F4"
     isCompleted: 0
     flag: {fileID: 11400000, guid: 77147ae292b24af498c805801f7777f1, type: 2}
+    nextTaskIndex: -1
+  - taskDescription: 
+    isCompleted: 0
+    flag: {fileID: 0}
+    nextTaskIndex: -1
+  - taskDescription: 
+    isCompleted: 0
+    flag: {fileID: 0}
     nextTaskIndex: -1
   - taskDescription: "\u6253\u5F00\u5927\u95E8\u7684\u65B9\u6CD5\u53EF\u80FD\u85CF\u5728\u5176\u4ED6\u623F\u95F4\u91CC"
     isCompleted: 0
