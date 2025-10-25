@@ -58,7 +58,6 @@ public class PasswordUI : MonoBehaviour
             }
             );
     }
-
     public void OnBackgroundClick()
     {
         gameObject.SetActive(false);

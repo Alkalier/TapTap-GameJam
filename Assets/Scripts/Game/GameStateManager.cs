@@ -112,10 +112,9 @@ public class GameStateManager : MonoBehaviour
                         _currentGameState++;
                         //TODO:切换第四阶段逻辑 回到房间中 部分UI崩坏等
                         
-                        SaveLoadService.StageSave(_currentGameState, "四阶段存档");
                     }
                 }
-                ReloadState();
+                else ReloadState();
                 break;
             case 4:
                 if (flagService.IsReached("FLG_STAGE04_ENDING_SPECIAL") || flagService.IsReached("FLG_STAGE04_LOOP_TO_STAGE01"))

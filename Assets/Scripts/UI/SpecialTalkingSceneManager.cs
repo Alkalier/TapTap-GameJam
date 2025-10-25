@@ -46,7 +46,7 @@ public class SpecialTalkingScene : MonoBehaviour
         if(clickTimes == 12)
         {
             flagService.Reach("FLG_STAGE02_COMPLETED");
-            Debug.Log("到这里二阶段完成，后面暂无可以重开程序了");
+            SceneController.instance.LoadSceneDirect("Stage3");
         }
     }
 

@@ -1,0 +1,92 @@
+using System.Collections;
+using System.Collections.Generic;
+using DG.Tweening;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+public class Stage3Manager : MonoBehaviour
+{
+    [SerializeField] private Image cheersButtonUI;
+    [SerializeField] private Button cheersButton;
+    [SerializeField] private Image progressBar; // 引用进度条Image组件
+    [SerializeField] private Image progressBarBg;
+    [SerializeField] private float progressDuration = 3f; // 进度条持续时间（秒）
+    [SerializeField] private float waitingDuration = 1.5f;
+    [SerializeField] private float desireDuration = 2f;
+    [SerializeField] private Image photoUI;
+    [SerializeField] private Button photoButton;
+    [SerializeField] private float photoUIAppearDuration = 1f;
+    [SerializeField] private float photoFadeInDuration = 0.2f;
+    [SerializeField] private Image photoWhiteImage;
+    private FlagService flagService;
+    private void Start()
+    {
+        cheersButtonUI.gameObject.SetActive(false);
+        photoWhiteImage.gameObject.SetActive(false);
+        photoUI.gameObject.SetActive(false);
+        flagService = GameContext.Instance.FlagService;
+        if (progressBar != null)
+        {
+            progressBar.fillAmount = 1f;
+        }
+        // TODO: 触发5-1 “好久不见”对话 该对话增加结束回调 EnterCheers 然后记得把Start里的EnterCheers删了
+        EnterCheers();
+        photoButton?.onClick.AddListener(OnPhotoButtonDown);
+    }
+
+    private void EnterCheers()
+    {
+        cheersButtonUI.gameObject.SetActive(true);
+        progressBar.fillAmount = 1f;
+        StartCoroutine(UpdateProgressBar());
+    }
+
+    public void EnterPhoto()
+    {
+        if (flagService.IsReached("FLG_STAGE03_ALL_DIALOGUES_DONE"))
+        {
+            DOTweenUIUtility.UI_FadeIn(photoUI.gameObject,photoUIAppearDuration);
+        }
+    }
+
+    public void OnPhotoButtonDown()
+    {
+        DOTweenUIUtility.UI_FadeIn(photoWhiteImage.gameObject, photoFadeInDuration);
+        Debug.Log("第三阶段完成 后面等下DLC");
+        StartCoroutine(StageComplete());
+    }   
+    private IEnumerator StageComplete()
+    {
+        float elapsedTime = 0f;
+        while (elapsedTime < photoFadeInDuration)
+        {
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        flagService.Reach("FLG_STAGE03_COMPLETED");
+        //这里不需要异步场景加载
+        SceneController.instance.LoadSceneDirect("Monian's Room");
+    }
+    private IEnumerator UpdateProgressBar()
+    {
+        float elapsedTime = 0f;
+
+        while (elapsedTime < progressDuration)
+        {
+            elapsedTime += Time.deltaTime;
+            // 计算剩余进度（1 -> 0）
+            float remainingProgress = 1 - (elapsedTime / progressDuration);
+            progressBar.fillAmount = remainingProgress;
+            yield return null; // 等待下一帧
+        }
+        elapsedTime = 0;
+        while (elapsedTime < waitingDuration)
+        {
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+        // 进度条走完，隐藏按钮
+        DOTweenUIUtility.UI_FadeOut(cheersButtonUI.gameObject, desireDuration);
+    }
+}
