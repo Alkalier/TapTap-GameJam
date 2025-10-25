@@ -18,8 +18,10 @@ public class MonianRoomManager : MonoBehaviour
     private void FirstTimeInRoom()
     {
         if (flagService.IsReached("FLG_STAGE01_ENTERED") && !flagService.IsReached("FLG_STAGE02_ENTERED"))
-        GameContext.Instance.DiaLogManager.DisplayItemText(dialogs[0].name, dialogs[0].text);
+            GameContext.Instance.DiaLogManager.DisplayItemText(dialogs[0].name,
+                 dialogs[0].text, TaskManager.Instance.SetTaskSystemActive, true);
 
+        TaskManager.Instance.UpdateTaskTextWithClear();
     }
 
 }

@@ -80,7 +80,7 @@ public class TextEffectManager : MonoBehaviour
     public void ClearAllEffects()
     {
         activeEffects.Clear();
-        ResetVertices();
+        // ResetVertices();
     }
     
     // 根据标签解析并创建特效
