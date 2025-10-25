@@ -63,7 +63,7 @@ public class AtticWardrobe : HotspotSceneItem
     private void MoveToCorridor()
     {
         GameDataManager.SetSpecialCameraName("走廊");
-        SceneController.instance.LoadSceneDirect("SpecialSceneGroup");
+        SceneController.instance.LoadSceneWithLoading("SpecialSceneGroup");
     }
     
 }

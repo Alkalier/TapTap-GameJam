@@ -26,7 +26,7 @@ public class ShakeEffect : TextEffect
         float randomX = GetPseudoRandom(seed, time * speed);
         float randomY = GetPseudoRandom(seed + 1, time * speed);
         
-        return new Vector3(randomX, randomY, 0) * intensity * 0.1f;
+        return new Vector3(randomX, randomY, 0) * intensity * 0.4f;
     }
     
     private float GetPseudoRandom(uint seed, float time)

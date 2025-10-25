@@ -67,7 +67,7 @@ public class GameStateManager : MonoBehaviour
         Debug.Log($"当前阶段{_currentGameState}");
         if (_currentGameState == 1 || _currentGameState == 2 || _currentGameState == 4)
         {
-            SceneController.instance.LoadSceneDirect("Monian's Room");
+            SceneController.instance.LoadSceneWithLoading("Monian's Room");
         }
 
     }
@@ -99,7 +99,7 @@ public class GameStateManager : MonoBehaviour
                     && flagService.IsReached("FLG_STAGE02_AO_RECORD_RETRIEVED"))
                 {
                     flagService.Reach("FLG_STAGE02_REQUIRED_SET_COMPLETE");
-                    SceneController.instance.LoadSceneDirect("SpecialTalkingScene");
+                    SceneController.instance.LoadSceneWithLoading("SpecialTalkingScene");
                 }
                 else ReloadState();
                 break;

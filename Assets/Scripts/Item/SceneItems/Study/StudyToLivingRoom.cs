@@ -11,7 +11,7 @@ public class StudyToLivingRoom : NormalSceneItem
     private void ChangeToLivingRoom()
     {
         GameDataManager.SetSpecialCameraName("客厅");
-        SceneController.instance.LoadSceneDirect("SpecialSceneGroup");
+        SceneController.instance.LoadSceneWithLoading("SpecialSceneGroup");
         WwiseManager.Play(WwiseEvents.OpenDoor);
     }
 }
