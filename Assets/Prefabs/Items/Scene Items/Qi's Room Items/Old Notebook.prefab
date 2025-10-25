@@ -189,7 +189,6 @@ MonoBehaviour:
   flagConditions:
   - flags:
     - {fileID: 11400000, guid: 05c773bb6eac7a64f986c320c6ac88f3, type: 2}
-  interactFlagConditions:
-  - {fileID: 0}
+  interactFlagConditions: []
   NotebookFeature01: {fileID: 0}
   NotebookFeature02: {fileID: 0}
