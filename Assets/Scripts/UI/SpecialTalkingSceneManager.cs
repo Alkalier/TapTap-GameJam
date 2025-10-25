@@ -27,6 +27,12 @@ public class SpecialTalkingScene : MonoBehaviour
         }
         else blackPanel.SetActive(true);
     }
+
+    void Start()
+    {
+        GameContext.Instance.DiaLogManager.StartDialog(73, SetPanel, true);
+    }
+
     public void Update()
     {
         Test();

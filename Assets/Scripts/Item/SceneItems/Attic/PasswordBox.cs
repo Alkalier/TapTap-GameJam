@@ -38,8 +38,9 @@ public class PasswordBox : HotspotSceneItem
         //TODO：补充Flag
         if (flagService.IsReached("FLG_STAGE01_ATTIC_EVENT_MOAO") || !flagService.IsReached("FLG_STAGE01_ATTIC_CLUTTERPILE_CLICK")
             || !flagService.IsReached("FLG_STAGE01_ATTIC_PASSWORDBOX_CLICK") || !flagService.IsReached("FLG_STAGE01_ATTIC_WARDROBE_CLICK")) return;
+        
+        GameContext.Instance.DiaLogManager.StartDialog(19, MoveToCorridor, true);
 
-        GameContext.Instance.DiaLogManager.StartDialog(19, MoveToCorridor);
         DOTweenUIUtility.UI_FadeOut(passwordUI.gameObject, 1);
         flagService.Reach("FLG_STAGE01_ATTIC_EVENT_MOAO");
     }
@@ -47,6 +48,6 @@ public class PasswordBox : HotspotSceneItem
     private void MoveToCorridor()
     {
         GameDataManager.SetSpecialCameraName("走廊");
-        SceneController.instance.LoadSceneDirect("SpecialSceneGroup");
+        SceneController.instance.LoadSceneWithLoading("SpecialSceneGroup");
     }
 }

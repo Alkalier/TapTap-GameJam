@@ -10,6 +10,8 @@ public class SceneController : MonoBehaviour
     private string currentSceneName;
     private string targetSceneName;
     private AsyncOperation loadingOperation;
+    public GameObject background;
+    public float fadeInDuration = 0.8f;
     void Awake()
     {
         // 单例模式
@@ -30,8 +32,10 @@ public class SceneController : MonoBehaviour
     // 切换到目标场景（通过中转场景）
     public void LoadSceneWithLoading(string _sceneName)
     {
-        if (currentSceneName == _sceneName) return;
         targetSceneName = _sceneName;
+
+        DOTweenUIUtility.UI_FadeIn(background, fadeInDuration);
+
         // 启动加载协程
         StartCoroutine(LoadSceneRoutine());
     }
@@ -49,6 +53,7 @@ public class SceneController : MonoBehaviour
 
     private IEnumerator LoadSceneRoutine()
     {
+        yield return new WaitForSeconds(fadeInDuration);
         if (currentSceneName != "LoadingScene")
         {
             AsyncOperation loadLoadingScene = SceneManager.LoadSceneAsync("LoadingScene");
@@ -77,14 +82,14 @@ public class SceneController : MonoBehaviour
             {
                 // 这里可以添加额外条件，比如等待用户输入或定时器
                 // 示例：等待2秒再切换场景
-                yield return new WaitForSeconds(1f);
+                yield return new WaitForSeconds(0.2f);
 
                 loadingOperation.allowSceneActivation = true;
             }
 
             yield return null;
         }
-
+        DOTweenUIUtility.UI_FadeOut(background, fadeInDuration);
         currentSceneName = targetSceneName;
 
         // 清理资源

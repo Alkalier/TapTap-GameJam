@@ -43,7 +43,7 @@ public class MenuManager : MonoBehaviour
         WwiseManager.Play(WwiseEvents.ButtonClick);
         SaveLoadService.StageSave(GameStateManager.Instance.GetCurrentGameState(), "一阶段存档");
         
-        SceneController.instance.LoadSceneDirect("Monian's Room");
+        SceneController.instance.LoadSceneWithLoading("Monian's Room");
     }
     public void EndGame()
     {

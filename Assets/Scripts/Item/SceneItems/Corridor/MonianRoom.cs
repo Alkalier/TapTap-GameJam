@@ -10,7 +10,7 @@ public class MonianRoom : NormalSceneItem
     }
     private void ChangeToMonian()
     {
-        SceneController.instance.LoadSceneDirect("Monian's Room");
+        SceneController.instance.LoadSceneWithLoading("Monian's Room");
         WwiseManager.Play(WwiseEvents.OpenDoor);
     }
 }

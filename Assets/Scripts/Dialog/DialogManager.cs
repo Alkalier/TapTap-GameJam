@@ -80,6 +80,7 @@ public class DiaLogManager : MonoBehaviour
     private Coroutine typingCoroutine; // 打字效果的协程引用
     public DiaLogType diaLogType;
     public Action onDialogEndCallback;
+    public float fadeInDuration = 1f;
 
     void Awake()
     {
@@ -94,7 +95,7 @@ public class DiaLogManager : MonoBehaviour
         image.sprite = imageDic[_name];
     }
 
-    public void StartDialog(int _id, Action onDialogEnd = null)
+    public void StartDialog(int _id, Action onDialogEnd = null, bool isFadeIn = false)
     {
         onDialogEndCallback = null;
         diaLogType = DiaLogType.NPC;
@@ -102,7 +103,14 @@ public class DiaLogManager : MonoBehaviour
         // ReadText(_textAsset);
         onDialogEndCallback = onDialogEnd;
         image.gameObject.SetActive(true);
-        dialogUI.SetActive(true);
+        if (isFadeIn)
+        {
+            DOTweenUIUtility.UI_FadeIn(dialogUI, 0.5f);
+        }
+        else
+        {
+            dialogUI.SetActive(true);
+        }
         ShowDiaLogRow();
     }
 
@@ -117,14 +125,23 @@ public class DiaLogManager : MonoBehaviour
     public void SetCorruptionRate(string _val) => corruptionRate = float.Parse(_val);
 
     #region 物品文本显示
-    public void DisplayItemText(string _name, string _text, Action onDialogEnd = null)
+    public void DisplayItemText(string _name, string _text, Action onDialogEnd = null, bool isFadeIn = false,
+                                float _corruptionRate = 0f, float _textSpeed = 0.05f)
     {
         onDialogEndCallback = null;
         image.gameObject.SetActive(false);
-        corruptionRate = 0f;
+        corruptionRate = _corruptionRate;
+        textSpeed = _textSpeed;
         diaLogType = DiaLogType.Item;
         onDialogEndCallback = onDialogEnd;
-        dialogUI.SetActive(true);
+        if (isFadeIn)
+        {
+            DOTweenUIUtility.UI_FadeIn(dialogUI, fadeInDuration);
+        }
+        else
+        {
+            dialogUI.SetActive(true);
+        }
         UpdateText(_name, _text);
     }
     #endregion

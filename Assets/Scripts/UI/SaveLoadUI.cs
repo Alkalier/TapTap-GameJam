@@ -46,7 +46,7 @@ public class SaveLoadUI : MonoBehaviour
                 m_saveButton.load.onClick.AddListener(delegate
                 {
                     SaveLoadService.LoadAutoSave(currentIndex);
-                    SceneController.instance.LoadSceneDirect("All Scene");
+                    SceneController.instance.LoadSceneWithLoading("All Scene");
                     gameObject.SetActive(false);
                 });
                 m_saveButton.deleteSave.onClick.AddListener(delegate

@@ -24,7 +24,7 @@ public class ClutterPile : NormalSceneItem
         if (flagService.IsReached("FLG_STAGE01_ATTIC_EVENT_MOAO") || !flagService.IsReached("FLG_STAGE01_ATTIC_CLUTTERPILE_CLICK")
             || !flagService.IsReached("FLG_STAGE01_ATTIC_PASSWORDBOX_CLICK") || !flagService.IsReached("FLG_STAGE01_ATTIC_WARDROBE_CLICK")) return;
         
-        GameContext.Instance.DiaLogManager.StartDialog(19, MoveToCorridor);
+        GameContext.Instance.DiaLogManager.StartDialog(19, MoveToCorridor, true);
 
         flagService.Reach("FLG_STAGE01_ATTIC_EVENT_MOAO");
     }
@@ -32,6 +32,6 @@ public class ClutterPile : NormalSceneItem
     private void MoveToCorridor()
     {
         GameDataManager.SetSpecialCameraName("走廊");
-        SceneController.instance.LoadSceneDirect("SpecialSceneGroup");
+        SceneController.instance.LoadSceneWithLoading("SpecialSceneGroup");
     }
 }

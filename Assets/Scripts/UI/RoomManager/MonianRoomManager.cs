@@ -31,6 +31,8 @@ public class MonianRoomManager : MonoBehaviour
             Debug.Log("进入第四阶段");
             SaveLoadService.StageSave(4, "四阶段存档");
         }
+            GameContext.Instance.DiaLogManager.DisplayItemText(dialogs[0].name,
+                 dialogs[0].text, TaskManager.Instance.SetTaskSystemActive, true);
     }
 
 }

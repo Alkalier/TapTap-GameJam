@@ -10,7 +10,7 @@ public class QiRoom : NormalSceneItem
     }
     private void ChangeToQi()
     {
-        SceneController.instance.LoadSceneDirect("Qi's Room");
+        SceneController.instance.LoadSceneWithLoading("Qi's Room");
         WwiseManager.Play(WwiseEvents.OpenDoor);
     }
 }

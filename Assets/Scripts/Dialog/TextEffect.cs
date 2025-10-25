@@ -19,10 +19,21 @@ public class ShakeEffect : TextEffect
 {
     public override Vector3 GetVertexOffset(int charIndex, int vertexIndex, Vector3 originalPosition, float time)
     {
-        float seed = charIndex * 100 + vertexIndex;
-        float x = Mathf.PerlinNoise(seed, time * speed) * 2 - 1;
-        float y = Mathf.PerlinNoise(seed + 100, time * speed) * 2 - 1;
-        return new Vector3(x, y, 0) * intensity * 0.5f;
+        // 使用字符索引和顶点索引创建唯一种子
+        uint seed = (uint)(charIndex * 4 + vertexIndex);
+        
+        // 简单的伪随机函数
+        float randomX = GetPseudoRandom(seed, time * speed);
+        float randomY = GetPseudoRandom(seed + 1, time * speed);
+        
+        return new Vector3(randomX, randomY, 0) * intensity * 0.4f;
+    }
+    
+    private float GetPseudoRandom(uint seed, float time)
+    {
+        // 简单的哈希函数生成伪随机数
+        float x = Mathf.Sin(seed * 123.456f + time * 10f) * 10000f;
+        return x - Mathf.Floor(x);
     }
 }
 
