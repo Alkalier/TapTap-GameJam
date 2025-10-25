@@ -26,6 +26,8 @@ public class Stage3Manager : MonoBehaviour
         photoWhiteImage.gameObject.SetActive(false);
         photoUI.gameObject.SetActive(false);
         flagService = GameContext.Instance.FlagService;
+        if (!flagService.IsReached("FLG_STAGE03_ENTERED"))
+            flagService.Reach("FLG_STAGE03_ENTERED");
         if (progressBar != null)
         {
             progressBar.fillAmount = 1f;

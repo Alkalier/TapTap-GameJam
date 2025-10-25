@@ -80,6 +80,7 @@ public class DiaLogManager : MonoBehaviour
     private Coroutine typingCoroutine; // 打字效果的协程引用
     public DiaLogType diaLogType;
     public Action onDialogEndCallback;
+    public Action onNextCallBack;
     public float fadeInDuration = 1f;
 
     void Awake()
@@ -113,7 +114,25 @@ public class DiaLogManager : MonoBehaviour
         }
         ShowDiaLogRow();
     }
-
+    public void StartDialog(int _id, Action OnNext = null, Action onDialogEnd = null, bool isFadeIn = false)
+    {
+        onDialogEndCallback = null;
+        diaLogType = DiaLogType.NPC;
+        dialogIndex = _id;
+        // ReadText(_textAsset);
+        onDialogEndCallback = onDialogEnd;
+        onNextCallBack = OnNext;
+        image.gameObject.SetActive(true);
+        if (isFadeIn)
+        {
+            DOTweenUIUtility.UI_FadeIn(dialogUI, 0.5f);
+        }
+        else
+        {
+            dialogUI.SetActive(true);
+        }
+        ShowDiaLogRow();
+    }
     public void ReadText(TextAsset _textAsset)
     {
         dialogRows = _textAsset.text.Split('\n').Skip(1).ToArray();//以换行来分割
@@ -191,11 +210,13 @@ public class DiaLogManager : MonoBehaviour
             UpdateText(cells[2], cells[3]);
             // UpdateImage(cells[2]);
             dialogIndex = int.Parse(cells[4]);
+            onNextCallBack?.Invoke();
             next.gameObject.SetActive(true);
         }
         else if (cells[0] == "&" && int.Parse(cells[1]) == dialogIndex)
         {
             next.gameObject.SetActive(false);//隐藏原来的按钮
+            onNextCallBack?.Invoke();
             GenerateOption(dialogIndex);
         }
         else if (cells[0] == "END" && int.Parse(cells[1]) == dialogIndex)
