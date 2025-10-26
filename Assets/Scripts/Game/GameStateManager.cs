@@ -62,11 +62,6 @@ public class GameStateManager : MonoBehaviour
         WwiseManager.StopAll();
         GameDataManager.SetCurrentAp(GameDataManager.GetMaxAp());
         Debug.Log($"当前阶段{_currentGameState}");
-        if (_currentGameState == 1 || _currentGameState == 2 || _currentGameState == 4)
-        {
-            SceneController.instance.LoadSceneWithLoading("Monian's Room");
-        }
-
     }
     private void StateChange()
     {
