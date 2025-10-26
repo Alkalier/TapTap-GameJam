@@ -33,7 +33,7 @@ public class SpecialTalkingScene : MonoBehaviour
         GameContext.Instance.DiaLogManager.StartDialog(73, SetPanel, LoadStage_3, true);
     }
 
-    //TODO:在这个场景内 每次点击对话框的NEXT时，都进行一次调用
+    //在这个场景内 每次点击对话框的NEXT时，都进行一次调用
     public void SetPanel()
     {
         if (SceneManager.GetActiveScene().name != "SpecialTalkingScene") return;

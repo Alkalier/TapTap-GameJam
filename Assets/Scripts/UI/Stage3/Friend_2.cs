@@ -22,8 +22,7 @@ public class Friend_2 : HotspotSceneItem
     private void FirstState()
     {
         image.sprite = TalkingImage;
-        //TODO:对话 id112-119 对话结束事件：ReachFlag 记得给下面的删了
-        ReachFlag();
+        GameContext.Instance.DiaLogManager.StartDialog(112, ReachFlag, false);
 
     }
     private void ReachFlag()
