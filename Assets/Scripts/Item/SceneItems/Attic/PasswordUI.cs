@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.PlayerLoop;
 using UnityEngine.UI;
@@ -13,11 +14,17 @@ public class PasswordUI : MonoBehaviour
     public Transform packageItemGroup;
     public int passwordLength = 4;
     public string truePassword;
+    private FlagService flagService;
     private StringBuilder currentPassword = new StringBuilder();
-
+    [SerializeField] private GameObject musicbox;
+    [SerializeField] private float MusicboxAppearDuration = 1f;
+    [SerializeField] private float SceneChangeDuration = 3f;
+    [SerializeField] private Image whiteImage;
+    [SerializeField] private float whiteImageAppearDuration = 2f;
     void Awake()
     {
         Init();
+        flagService = GameContext.Instance.FlagService;
     }
 
     private void Init()
@@ -47,7 +54,13 @@ public class PasswordUI : MonoBehaviour
                 if (text.text == truePassword)
                 {
                     Debug.Log("密码正确！");
-                    // 执行解锁成功逻辑
+                    if(flagService.IsReached("FLG_STAGE04_ENTEDED"))
+                    {
+                        DOTweenUIUtility.UI_FadeIn(musicbox, MusicboxAppearDuration);
+                        DOTweenUIUtility.UI_FadeOut(this.gameObject, MusicboxAppearDuration, false);
+                        StartCoroutine(PasswordEnter());
+                    }
+                    
                 }
                 else
                 {
@@ -61,5 +74,35 @@ public class PasswordUI : MonoBehaviour
     public void OnBackgroundClick()
     {
         gameObject.SetActive(false);
+    }
+    private IEnumerator PasswordEnter()
+    {
+        float elt = 0f;
+        while (elt < MusicboxAppearDuration)
+        {
+            elt += Time.deltaTime;
+            yield return null;
+        }
+        WwiseManager.StopAll();
+        //TODO:播放八音盒版本音乐
+        // WwiseManager.Play("");
+        //TODO:如果有 展示八音盒描述文本 并把下一行删掉 ChangeSceneCallBack作为描述文本结束后的回调 如果没有 啥都不用干
+
+        ChangeSceneCallBack();
+    }
+    private void ChangeSceneCallBack()
+    {
+        StartCoroutine(ChangeScene());
+    }
+    private IEnumerator ChangeScene()
+    {
+        float elt = 0f;
+        while (elt < whiteImageAppearDuration)
+        {
+            elt += Time.deltaTime;
+            yield return null;
+        }
+        SceneController.instance.LoadSceneDirect("Birthday");
+        
     }
 }

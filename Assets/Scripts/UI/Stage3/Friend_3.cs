@@ -40,6 +40,7 @@ public class Friend_3 : HotspotSceneItem
             manager.EnterPhoto();
         }
         isInteractable = false;
+        image.sprite = NormalImage;
     }
 
 }

@@ -21,6 +21,20 @@ public class MenuManager : MonoBehaviour
         EndButton.onClick?.AddListener(EndGame);
         WwiseManager.SetVolume(WwiseSoundSwitch.TotalVolume, 100);
         WwiseManager.SetVolume(WwiseSoundSwitch.SFXVolume, 100);
+        WwiseManager.SetVolume(WwiseSoundSwitch.MusicVolume, 100);
+        if (PlayerPrefs.GetInt("FLG_GAME_FINISHED") == 0)
+        {
+            WwiseManager.StopAll();
+            //TODO:播放菜单音乐
+        }
+        else if(PlayerPrefs.GetInt("FLG_GAME_FINISHED") == 1)
+        {
+            if(!flagService.IsReached("FLG_STAGE04_COMPLETED"))
+            {
+                WwiseManager.StopAll();
+                //TODO:播放八音盒音乐
+            }
+        }
     }
     public void OnDisable()
     {
