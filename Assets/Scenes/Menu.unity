@@ -1540,12 +1540,20 @@ MonoBehaviour:
   - taskDescription: "\u627E\u5230\u51FA\u95E8\u7684\u65B9\u6CD5"
     isCompleted: 0
     flag: {fileID: 11400000, guid: e4750b906c4c85849902a01c39106217, type: 2}
-    nextTaskIndex: 2
+    nextTaskIndex: 4
   - taskDescription: "\u5C06\u82B1\u74F6\u5E26\u5230\u4E0B\u4E00\u4E2A\u623F\u95F4"
     isCompleted: 0
     flag: {fileID: 11400000, guid: 77147ae292b24af498c805801f7777f1, type: 2}
     nextTaskIndex: -1
-  - taskDescription: "\u5BFB\u627E\u5230\u85CF\u5728\u5BB6\u4EBA\u7269\u54C1\u91CC\u7684\u79D8\u5BC6\uFF08\u591A\u25A1\u4E92\u52A8\u25A1\u68C0\u67E5\uFF09"
+  - taskDescription: 
+    isCompleted: 0
+    flag: {fileID: 0}
+    nextTaskIndex: -1
+  - taskDescription: 
+    isCompleted: 0
+    flag: {fileID: 0}
+    nextTaskIndex: -1
+  - taskDescription: "\u6253\u5F00\u5927\u95E8\u7684\u65B9\u6CD5\u53EF\u80FD\u85CF\u5728\u5176\u4ED6\u623F\u95F4\u91CC"
     isCompleted: 0
     flag: {fileID: 11400000, guid: 6ce0c57885953914fa7d0857541914da, type: 2}
     nextTaskIndex: -1

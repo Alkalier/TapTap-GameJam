@@ -30,6 +30,9 @@ EditorBuildSettings:
     path: Assets/Scenes/SceneBuild/SpecialTalkingScene.unity
     guid: 8c679edda9f0b0c42bfaa6ce4d837635
   - enabled: 1
+    path: Assets/Scenes/SceneBuild/Stage3.unity
+    guid: 9f110c614bd6e2a41977b86457db96ad
+  - enabled: 1
     path: Assets/Scenes/LoadingScene.unity
     guid: c0e7a4e414b65aa4db5f8fcebb41ba2d
   m_configObjects: {}

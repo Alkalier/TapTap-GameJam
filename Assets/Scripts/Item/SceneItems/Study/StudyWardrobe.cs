@@ -22,7 +22,15 @@ public class StudyWardrobe : HotspotSceneItem
     {
         //TODO:特写户型图
         packageService.AddItem("ITEM_FLOOR_PLAN");
-        flagService.Reach("FLG_STAGE01_STUDY_BLUEPRINT");
+    }
+    protected override void DisplayText()
+    {
+        base.DisplayText();
+        if (!flagService.IsReached("FLG_STAGE01_STUDY_BLUEPRINT") && flagService.IsReached("FLG_STAGE01_AO_KEY_PICKED"))
+        {
+            
+            flagService.Reach("FLG_STAGE01_STUDY_BLUEPRINT");
+        }
     }
     private void ThirdState()
     {

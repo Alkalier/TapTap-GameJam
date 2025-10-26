@@ -6,8 +6,9 @@ using UnityEngine.SceneManagement;
 
 public class Vase : HotspotSceneItem
 {
-    void Awake()
+    protected override void Start()
     {
+        base.Start();
         if (!GameDataManager.IsVaseInPackage())
         {
             CanvasGroup canvasGroup;
@@ -63,91 +64,52 @@ public class Vase : HotspotSceneItem
         else
         {
             CanvasGroup canvasGroup;
+            
+            if (GetComponent<CanvasGroup>() == null) gameObject.AddComponent<CanvasGroup>();
+            canvasGroup = GetComponent<CanvasGroup>();
+            canvasGroup.alpha = 0;
+             
             switch (GameDataManager.GetVaseState())
             {
                 case 1:
                     if (SceneManager.GetActiveScene().name != "Li's Room")
                     {
-                        if (GetComponent<CanvasGroup>() == null) gameObject.AddComponent<CanvasGroup>();
-                        canvasGroup = GetComponent<CanvasGroup>();
-                        canvasGroup.alpha = 0;
                         canvasGroup.interactable = false;
-                    }
-                    else
-                    {
-                        if (GetComponent<CanvasGroup>() == null) gameObject.AddComponent<CanvasGroup>();
-                        canvasGroup = GetComponent<CanvasGroup>();
-                        canvasGroup.alpha = 0;
-                        canvasGroup.interactable = true;
-                    }       
+                        isInteractable = false;
+                    } 
                     break;
                 case 2:
                     if (SceneManager.GetActiveScene().name != "Qi's Room")
                     {
-                        if (GetComponent<CanvasGroup>() == null) gameObject.AddComponent<CanvasGroup>();
-                        canvasGroup = GetComponent<CanvasGroup>();
-                        canvasGroup.alpha = 0;
                         canvasGroup.interactable = false;
-                    }
-                    else
-                    {
-                        if (GetComponent<CanvasGroup>() == null) gameObject.AddComponent<CanvasGroup>();
-                        canvasGroup = GetComponent<CanvasGroup>();
-                        canvasGroup.alpha = 0;
-                        canvasGroup.interactable = true;
-                    }       
+                        isInteractable = false;
+                    } 
                     break;
                 case 3:
                     if (SceneManager.GetActiveScene().name != "Moao's Room")
                     {
-                        if (GetComponent<CanvasGroup>() == null) gameObject.AddComponent<CanvasGroup>();
-                        canvasGroup = GetComponent<CanvasGroup>();
-                        canvasGroup.alpha = 0;
                         canvasGroup.interactable = false;
-                    }
-                    else
-                    {
-                        if (GetComponent<CanvasGroup>() == null) gameObject.AddComponent<CanvasGroup>();
-                        canvasGroup = GetComponent<CanvasGroup>();
-                        canvasGroup.alpha = 0;
-                        canvasGroup.interactable = true;
-                    }       
+                        isInteractable = false;
+                    } 
                     break;
                 case 4:
                     if (SceneManager.GetActiveScene().name != "Study")
                     {
-                        if (GetComponent<CanvasGroup>() == null) gameObject.AddComponent<CanvasGroup>();
-                        canvasGroup = GetComponent<CanvasGroup>();
-                        canvasGroup.alpha = 0;
                         canvasGroup.interactable = false;
-                    }
-                    else
-                    {
-                        if (GetComponent<CanvasGroup>() == null) gameObject.AddComponent<CanvasGroup>();
-                        canvasGroup = GetComponent<CanvasGroup>();
-                        canvasGroup.alpha = 0;
-                        canvasGroup.interactable = true;
-                    }       
+                        isInteractable = false;
+                    } 
                     break;
                 case 5:
                     if (SceneManager.GetActiveScene().name != "Monian's Room")
                     {
-                        if (GetComponent<CanvasGroup>() == null) gameObject.AddComponent<CanvasGroup>();
-                        canvasGroup = GetComponent<CanvasGroup>();
-                        canvasGroup.alpha = 0;
                         canvasGroup.interactable = false;
-                    }
-                    else
-                    {
-                        if (GetComponent<CanvasGroup>() == null) gameObject.AddComponent<CanvasGroup>();
-                        canvasGroup = GetComponent<CanvasGroup>();
-                        canvasGroup.alpha = 0;
-                        canvasGroup.interactable = true;
-                    }       
+                        isInteractable = false;
+                    } 
                     break;
             }
             
         }
+        Debug.Log(GameDataManager.GetVaseState());  
 
     }
     protected override void InitializeInteracts()
@@ -166,6 +128,7 @@ public class Vase : HotspotSceneItem
             Debug.Log("拾取花瓶！");
             GameDataManager.SetVaseInPackage(true);
             isDisplayText = true;
+            isInteractable = false;
         }
         else
         {

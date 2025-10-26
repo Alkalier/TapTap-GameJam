@@ -41,6 +41,7 @@ public class PasswordBox : HotspotSceneItem
         
         GameContext.Instance.DiaLogManager.StartDialog(19, MoveToCorridor, true);
 
+        DOTweenUIUtility.UI_FadeOut(passwordUI.gameObject, 1);
         flagService.Reach("FLG_STAGE01_ATTIC_EVENT_MOAO");
     }
     
