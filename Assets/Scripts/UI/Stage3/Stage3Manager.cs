@@ -32,8 +32,8 @@ public class Stage3Manager : MonoBehaviour
         {
             progressBar.fillAmount = 1f;
         }
-        // TODO: 触发5-1 “好久不见”对话 该对话增加结束回调 EnterCheers 然后记得把Start里的EnterCheers删了
-        EnterCheers();
+
+        GameContext.Instance.DiaLogManager.DisplayText("大家", "好久不见！", EnterCheers);
         photoButton?.onClick.AddListener(OnPhotoButtonDown);
     }
 

@@ -320,7 +320,7 @@ public static class SaveLoadService
         return new SaveData
         {
             saveTime = DateTime.Now,
-            gameStateData = GatherGameStateData(),
+            gameStateData = GatherManualGameStateData(),
             packageData = GatherBackpackData(),
             flagData = GatherFlagData(),
             apData = GatherManualAPData()
@@ -377,8 +377,28 @@ public static class SaveLoadService
                 SpecialCameraName = null
             };
         }
-        
-        
+    }
+
+    private static GameStateData GatherManualGameStateData()
+    {
+        int _currentGameStage = GameStateManager.Instance.GetCurrentGameState();
+        string _roomName;
+        switch (_currentGameStage)
+        {
+            case 3:
+                _roomName = "Stage3";
+                break;
+            default:
+                _roomName = "Monian's Room";
+                break;
+        }
+
+        return new GameStateData
+            {
+                currentGameStage = _currentGameStage,
+                roomName = _roomName,
+                SpecialCameraName = null
+            };
     }
 
     private static List<PackageItemData> GatherBackpackData()

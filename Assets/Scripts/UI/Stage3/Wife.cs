@@ -22,8 +22,7 @@ public class Wife : HotspotSceneItem
     private void FirstState()
     {
         image.sprite = TalkingImage;
-        //TODO:对话 id127-139 对话结束事件：ReachFlag 记得给下面的删了
-        ReachFlag();
+        GameContext.Instance.DiaLogManager.StartDialog(127, ReachFlag, false);
     }
     private void ReachFlag()
     {

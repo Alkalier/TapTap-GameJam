@@ -62,6 +62,7 @@ public class BirthdayManager : MonoBehaviour
         }
         //TODO:播放对话 对话结束回调：AfterBlack
         AfterBlack();
+        // GameContext.Instance.DiaLogManager.StartDialog();
         
         elt = 0f;
         while (elt < BlowCooldownDuration)
