@@ -19,6 +19,8 @@ public class BirthdayManager : MonoBehaviour
     [SerializeField] private Sprite Qi_Talking;
     [SerializeField] private Sprite Li_Normal;
     [SerializeField] private Sprite Li_Talking;
+    [SerializeField] private GameObject WiseButtonUI;
+    [SerializeField] private GameObject BlowButtonUI;
     [SerializeField] private Button WishButton;
     [SerializeField] private Button BlowButton;
     [SerializeField] private float BubbleAppearDuration = 1f;
@@ -33,13 +35,13 @@ public class BirthdayManager : MonoBehaviour
     private void Awake()
     {
         flagService = GameContext.Instance.FlagService;
-        WishButton.onClick.AddListener(OnWishButtonClickCallBack);
-        BlowButton.onClick.AddListener(OnBlowButtonClickCallBack);
+        WishButton?.onClick.AddListener(OnWishButtonClickCallBack);
+        BlowButton?.onClick.AddListener(OnBlowButtonClickCallBack);
     }
     private void Start()
     {
-        WishButton.gameObject.SetActive(false);
-        BlowButton.gameObject.SetActive(false);
+        WiseButtonUI.SetActive(false);
+        BlowButtonUI.SetActive(false);
         Black.gameObject.SetActive(false);
         Moao_Bubble.gameObject.SetActive(false);
         Li_Bubble.gameObject.SetActive(false);
@@ -48,7 +50,7 @@ public class BirthdayManager : MonoBehaviour
     }
     private void OnWishButtonClickCallBack()
     {
-        OnWishButtonClick();
+        StartCoroutine(OnWishButtonClick());
     }
     private IEnumerator OnWishButtonClick()
     {
@@ -60,7 +62,7 @@ public class BirthdayManager : MonoBehaviour
             elt += Time.deltaTime;
             yield return null;
         }
-        //TODO:播放对话 对话结束回调：AfterBlack
+        //TODO:播放对话 对话结束回调：AfterBlack 删掉下面的AfterBlack
         AfterBlack();
         // GameContext.Instance.DiaLogManager.StartDialog();
         
@@ -74,7 +76,7 @@ public class BirthdayManager : MonoBehaviour
     }
     private void OnBlowButtonClickCallBack()
     {
-        OnBlowButtonClick();
+        StartCoroutine(OnBlowButtonClick());
     }
     private IEnumerator OnBlowButtonClick()
     {
@@ -102,14 +104,16 @@ public class BirthdayManager : MonoBehaviour
             yield return null;
         }
         flagService.Reach("FLG_STAGE04_COMPLETED");
-        PlayerPrefs.SetInt("FLG_GAME_FINISHED", 1);
-        SceneController.instance.LoadSceneDirect("MenuScene");
+        //TODO:下面这个暂时先不解除注释 最后测试再解除
+        // PlayerPrefs.SetInt("FLG_GAME_FINISHED", 1);
+        SceneController.instance.LoadSceneDirect("Menu");
+        Debug.Log("游戏通关");
         
     }
     private void AfterBlack()
     {
-        BlowButton.gameObject.SetActive(true);
-
+        BlowButtonUI.SetActive(true);
+        WiseButtonUI.SetActive(false);
         DOTweenUIUtility.UI_FadeOut(Black.gameObject, BlackDisappearDuartion);
 
     }
@@ -159,6 +163,6 @@ public class BirthdayManager : MonoBehaviour
             elt += Time.deltaTime;
             yield return null;
         }
-        DOTweenUIUtility.UI_FadeIn(WishButton.gameObject, WishButtonAppearDuration);
+        DOTweenUIUtility.UI_FadeIn(WiseButtonUI, WishButtonAppearDuration);
     }
 }

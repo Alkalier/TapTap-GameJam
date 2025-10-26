@@ -34,12 +34,6 @@ public class MonianRoomManager : MonoBehaviour
             StartCoroutine(Stage_4_Start());
         }
 
-        if (flagService.IsReached("FLG_STAGE02_ENTERED") && !flagService.IsReached("FLG_STAGE04_ENTERED"))
-        {
-            GameContext.Instance.DiaLogManager.DisplayText(dialogs[1].name,
-                 dialogs[1].text, null, true);
-        }
-
     }
     private IEnumerator Stage_4_Start()
     {
@@ -51,6 +45,14 @@ public class MonianRoomManager : MonoBehaviour
         }
         flagService.Reach("FLG_STAGE04_ENTERED");
         DOTweenUIUtility.UI_FadeOut(WhiteImage, whiteFadeOutDuration);
+        els = 0;
+        while (els < whiteFadeOutDuration)
+        {
+            els += Time.deltaTime;
+            yield return null;
+        }
+        GameContext.Instance.DiaLogManager.DisplayText(dialogs[1].name,
+            dialogs[1].text, null, true);
         Debug.Log("进入第四阶段");
         SaveLoadService.StageSave(4, "四阶段存档");
     }
