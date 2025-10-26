@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eff16a8399c2a0b4e9ef8247471d7074, type: 3}
   m_Name: FLG_STAGE01_LI_FRAME_TOUCHED04
   m_EditorClassIdentifier: 
-  FlagId: FLG_STAGE01_LI_PAINTING_CLICK04
+  FlagId: FLG_STAGE01_LI_FRAME_TOUCHED04

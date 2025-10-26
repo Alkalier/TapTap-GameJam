@@ -15,8 +15,20 @@ public class Calendar : HotspotSceneItem
         OnInteracts[2].AddListener(ThirdState);
         AfterStateChange.AddListener(SetInteract);
         
+        if(flagService.IsReached("FLG_STAGE03_COMPLETED"))
+        {
+            isInteractable = false;
+        }
     }
 
+    protected override void InitializeState()
+    {
+        base.InitializeState();
+        if(flagService.IsReached("FLG_STAGE03_COMPLETED"))
+        {
+            isInteractable = false;
+        }
+    }
     private void FirstState()
     {
         //TODO:显示特写图片（正常版本）

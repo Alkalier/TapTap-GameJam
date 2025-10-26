@@ -952,7 +952,7 @@ PrefabInstance:
     - target: {fileID: 7025371266663284091, guid: 10f3dcc18ae546740b5b8a3f1ebe8370, type: 3}
       propertyPath: flagConditions.Array.data[3].flags.Array.data[0]
       value: 
-      objectReference: {fileID: 11400000, guid: 283ad3fb310d27f4eab89e6ff68aba56, type: 2}
+      objectReference: {fileID: 11400000, guid: be7807e72a1372e419d73006c994f2b0, type: 2}
     - target: {fileID: 7025371266663284091, guid: 10f3dcc18ae546740b5b8a3f1ebe8370, type: 3}
       propertyPath: flagConditions.Array.data[3].flags.Array.data[1]
       value: 

@@ -14,8 +14,9 @@ public class AtticWardrobe : HotspotSceneItem
         }
         else
         {
-            if(SceneManager.GetActiveScene().name != "Monian's Room") Hide();
+            if (SceneManager.GetActiveScene().name != "Monian's Room") Hide();
         }
+        
     }
     protected override void InitializeInteracts()
     {
@@ -25,7 +26,19 @@ public class AtticWardrobe : HotspotSceneItem
         OnInteracts[0].AddListener(FirstStage);
         OnInteracts[1].AddListener(SecondStage);
         OnInteracts[1].AddListener(ThirdStage);
-
+        
+        if(flagService.IsReached("FLG_STAGE03_COMPLETED"))
+        {
+            isInteractable = false;
+        }
+    }
+    protected override void InitializeState()
+    {
+        base.InitializeState();
+        if(flagService.IsReached("FLG_STAGE03_COMPLETED"))
+        {
+            isInteractable = false;
+        }
     }
     private void FirstStage()
     {

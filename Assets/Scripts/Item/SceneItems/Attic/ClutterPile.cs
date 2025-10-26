@@ -10,8 +10,21 @@ public class ClutterPile : NormalSceneItem
         {
             flagService.Reach("FLG_STAGE01_ATTIC_CLUTTERPILE_CLICK");
         });
+        
+        if(flagService.IsReached("FLG_STAGE03_COMPLETED"))
+        {
+            isInteractable = false;
+        }
     }
     
+    protected override void InitState()
+    {
+        base.InitState();
+        if(flagService.IsReached("FLG_STAGE03_COMPLETED"))
+        {
+            isInteractable = false;
+        }
+    }
     protected override void DisplayText()
     {
         if (!(GameDataManager.GetCurrentAp() >= consumeAp)) return;

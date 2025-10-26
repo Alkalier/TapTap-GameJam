@@ -43,8 +43,8 @@ public class MonianRoomManager : MonoBehaviour
         while (els < stage_4_WaitingDuration)
         {
             els += Time.deltaTime;
+            yield return null;
         }
-        yield return null;
         flagService.Reach("FLG_STAGE04_ENTERED");
         DOTweenUIUtility.UI_FadeOut(WhiteImage, whiteFadeOutDuration);
         Debug.Log("进入第四阶段");

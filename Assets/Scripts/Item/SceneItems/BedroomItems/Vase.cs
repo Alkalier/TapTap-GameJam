@@ -64,11 +64,11 @@ public class Vase : HotspotSceneItem
         else
         {
             CanvasGroup canvasGroup;
-            
+
             if (GetComponent<CanvasGroup>() == null) gameObject.AddComponent<CanvasGroup>();
             canvasGroup = GetComponent<CanvasGroup>();
             canvasGroup.alpha = 0;
-             
+
             switch (GameDataManager.GetVaseState())
             {
                 case 1:
@@ -76,41 +76,54 @@ public class Vase : HotspotSceneItem
                     {
                         canvasGroup.interactable = false;
                         isInteractable = false;
-                    } 
+                    }
                     break;
                 case 2:
                     if (SceneManager.GetActiveScene().name != "Qi's Room")
                     {
                         canvasGroup.interactable = false;
                         isInteractable = false;
-                    } 
+                    }
                     break;
                 case 3:
                     if (SceneManager.GetActiveScene().name != "Moao's Room")
                     {
                         canvasGroup.interactable = false;
                         isInteractable = false;
-                    } 
+                    }
                     break;
                 case 4:
                     if (SceneManager.GetActiveScene().name != "Study")
                     {
                         canvasGroup.interactable = false;
                         isInteractable = false;
-                    } 
+                    }
                     break;
                 case 5:
                     if (SceneManager.GetActiveScene().name != "Monian's Room")
                     {
                         canvasGroup.interactable = false;
                         isInteractable = false;
-                    } 
+                    }
                     break;
             }
-            
-        }
-        Debug.Log(GameDataManager.GetVaseState());  
 
+        }
+        Debug.Log(GameDataManager.GetVaseState());
+        
+        if(flagService.IsReached("FLG_STAGE03_COMPLETED"))
+        {
+            isInteractable = false;
+        }
+    }
+    
+    protected override void InitializeState()
+    {
+        base.InitializeState();
+        if(flagService.IsReached("FLG_STAGE03_COMPLETED"))
+        {
+            isInteractable = false;
+        }
     }
     protected override void InitializeInteracts()
     {
