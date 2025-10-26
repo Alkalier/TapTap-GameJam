@@ -385,7 +385,7 @@ public static class SaveLoadService
         string _roomName;
         switch (_currentGameStage)
         {
-            case 2:
+            case 3:
                 _roomName = "Stage3";
                 break;
             default:
