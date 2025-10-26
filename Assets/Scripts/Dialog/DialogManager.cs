@@ -35,12 +35,12 @@ public class DiaLogManager : MonoBehaviour
     /// <summary>
     /// 角色图片列表
     /// </summary>
-    public List<NPCImage> NPCImages = new List<NPCImage>();
+    public List<NPCImageGroup> NPCImages = new List<NPCImageGroup>();
 
     /// <summary>
     /// 角色名字对应图片的字典
     /// </summary>
-    Dictionary<string, Sprite> imageDic = new Dictionary<string, Sprite>();
+    Dictionary<string, List<Sprite>> imageDic = new Dictionary<string, List<Sprite>>();
 
     /// <summary>
     /// 当前对话索引值
@@ -95,11 +95,16 @@ public class DiaLogManager : MonoBehaviour
     }
 
     //更新图片信息
-    public void UpdateImage(string _name)
+    public void UpdateImage(string _name, string emotion = null)
     {
-        if (imageDic.TryGetValue(_name, out Sprite sprite))
+        int emotionIndex = 0;
+        // switch (emotion)
+        // {
+        //     case ""
+        // }
+        if (imageDic.TryGetValue(_name, out List<Sprite> sprites))
         {
-            image.sprite = sprite;
+            image.sprite = sprites[emotionIndex];
         }
     }
 
@@ -421,8 +426,8 @@ public class Dialog
     public string text;
 }
 [Serializable]
-public class NPCImage
+public class NPCImageGroup
 {
     public string name;
-    public Sprite image;
+    public List<Sprite> image = new List<Sprite>();
 }

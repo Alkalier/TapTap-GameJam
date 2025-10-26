@@ -3232,11 +3232,14 @@ MonoBehaviour:
   dialogText: {fileID: 213412802}
   NPCImages:
   - name: "\u5C0F\u79BB"
-    image: {fileID: 21300000, guid: 61677d34b621889478aa81e0b22d5334, type: 3}
+    image:
+    - {fileID: 21300000, guid: 61677d34b621889478aa81e0b22d5334, type: 3}
   - name: "\u5C0F\u9F50"
-    image: {fileID: 21300000, guid: 9985932f9bc302c43859782ed456157a, type: 3}
+    image:
+    - {fileID: 21300000, guid: 9985932f9bc302c43859782ed456157a, type: 3}
   - name: "\u83AB\u50B2"
-    image: {fileID: 21300000, guid: d38e93b5e99e70044beb8003931aa0ed, type: 3}
+    image:
+    - {fileID: 21300000, guid: d38e93b5e99e70044beb8003931aa0ed, type: 3}
   dialogUI: {fileID: 199522585}
   next: {fileID: 1452946486}
   optionButton: {fileID: 1790170750020570719, guid: 9f6dce32359c8fe4fbecf100d15ad204, type: 3}
