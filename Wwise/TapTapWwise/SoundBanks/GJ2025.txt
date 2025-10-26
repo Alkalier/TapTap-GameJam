@@ -1,25 +1,29 @@
 Event	ID	Name			Wwise Object Path	Notes
-	18713424	score_down			\Default Work Unit\score_down	
-	116600283	doorlocked			\Default Work Unit\doorlocked	
-	163504537	broadcast02wea			\Default Work Unit\broadcast02wea	
-	297487227	broadcast01			\Default Work Unit\broadcast01	
-	549245189	sigh_man			\Default Work Unit\sigh_man	
-	819319636	music_daily			\Default Work Unit\music_daily	
-	1417401084	people			\Default Work Unit\people	
-	1761501022	book			\Default Work Unit\book	
-	1849692216	crysound			\Default Work Unit\crysound	
-	1853861093	sign_woman			\Default Work Unit\sign_woman	
-	2122995345	opendoor			\Default Work Unit\opendoor	
-	2274456170	turnover			\Default Work Unit\turnover	
-	2449969375	glass			\Default Work Unit\glass	
-	2548238350	radio			\Default Work Unit\radio	
-	2753751826	task			\Default Work Unit\task	
-	2929507982	buttonon			\Default Work Unit\buttonon	
-	3530510668	puffing			\Default Work Unit\puffing	
-	4038525294	music_warm			\Default Work Unit\music_warm	
-	4051332235	buttonclick			\Default Work Unit\buttonclick	
-	4072605218	clue			\Default Work Unit\clue	
-	4106209011	downstairs			\Default Work Unit\downstairs	
+	18713424	score_down			\Default Work Unit\sfx\score_down	
+	116600283	doorlocked			\Default Work Unit\sfx\doorlocked	
+	163504537	broadcast02wea			\Default Work Unit\sfx\broadcast02wea	
+	297487227	broadcast01			\Default Work Unit\sfx\broadcast01	
+	549245189	sigh_man			\Default Work Unit\sfx\sigh_man	
+	819319636	music_daily			\Default Work Unit\music\music_daily	
+	1417401084	people			\Default Work Unit\sfx\people	
+	1761501022	book			\Default Work Unit\sfx\book	
+	1849692216	crysound			\Default Work Unit\sfx\crysound	
+	1853861093	sign_woman			\Default Work Unit\sfx\sign_woman	
+	2122995345	opendoor			\Default Work Unit\sfx\opendoor	
+	2274456170	turnover			\Default Work Unit\sfx\turnover	
+	2449969375	glass			\Default Work Unit\sfx\glass	
+	2548238350	radio			\Default Work Unit\sfx\radio	
+	2644277978	music_broken			\Default Work Unit\music\music_broken	
+	2753751826	task			\Default Work Unit\sfx\task	
+	2755386661	footsteps_short			\Default Work Unit\sfx\footsteps_short	
+	2929507982	buttonon			\Default Work Unit\sfx\buttonon	
+	3264210027	footsteps_long			\Default Work Unit\sfx\footsteps_long	
+	3530510668	puffing			\Default Work Unit\sfx\puffing	
+	3645673277	music_musicbox			\Default Work Unit\music\music_musicbox	
+	4038525294	music_warm			\Default Work Unit\music\music_warm	
+	4051332235	buttonclick			\Default Work Unit\sfx\buttonclick	
+	4072605218	clue			\Default Work Unit\sfx\clue	
+	4106209011	downstairs			\Default Work Unit\sfx\downstairs	
 
 Game Parameter	ID	Name			Wwise Object Path	Notes
 	1004648580	vol_music			\Default Work Unit\vol_music	
@@ -27,25 +31,29 @@ Game Parameter	ID	Name			Wwise Object Path	Notes
 	3273357900	vol_sfx			\Default Work Unit\vol_sfx	
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
-	38340443	warm	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\49\{49F644D8-4543-60C4-AE6C-814D616F760B}.wem		\Actor-Mixer Hierarchy\Factory Synth One\music\warm		10492720
+	38340443	warm	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\90\{90F73C07-7A42-8B5C-B228-91501D4ECC38}.wem		\Actor-Mixer Hierarchy\Factory Synth One\music\warm		10492768
+	85854546	footsteps_long	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\3F\{3FD20E18-3063-703A-35CF-21613628EAFF}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\footsteps_long		3795008
 	101690224	cry sound	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\B7\{B71B536A-957B-29D6-7F7C-7F4E72C6273E}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\cry sound		784196
-	142558626	open the door	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\65\{655DAB1D-BEB3-0135-92EE-C28E8EF9725E}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\open the door		68828
-	146815996	clue	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\53\{5314EDD1-6E85-CCE4-483D-28CFA5DB009B}.wem		\Actor-Mixer Hierarchy\Factory Synth One\UI Sounds\clue		119372
-	260527522	book	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\DD\{DDEFCBEF-75E9-9D3C-419C-C92B8677251A}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\book		625920
+	142558626	open the door	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\87\{87363D0E-088C-06E0-276E-83CB9658CEC8}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\open the door		63708
+	146815996	clue	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\3A\{3A728D8A-36AC-A110-2C2C-6BC22021E4DC}.wem		\Actor-Mixer Hierarchy\Factory Synth One\UI Sounds\clue		63828
+	234326501	dailymusic	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\B0\{B0261A8E-70F1-FBC7-A416-76FDC8F73639}.wem		\Actor-Mixer Hierarchy\Factory Synth One\music\dailymusic		10319816
+	260527522	book	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\4E\{4E4F544F-AD24-5031-29B8-AD46AAC26895}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\book		384436
 	267819667	broadcast02	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\89\{896CF375-09BE-39BE-4DE3-2E906E1C254A}.wem		\Actor-Mixer Hierarchy\Factory Synth One\Instruments\broadcast02		2192252
-	541798095	turnover	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\1D\{1D56D80C-A1A7-B942-46BE-43CE342816C7}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\turnover		862768
-	605499182	glass	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\9F\{9F180E88-37BA-0AD8-43C8-87BA6DEF28B0}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\glass		124424
+	468388055	dailymusic_musicbox	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\E3\{E3009E2B-D050-02DA-AFDD-7F0774DC16FC}.wem		\Actor-Mixer Hierarchy\Factory Synth One\music\dailymusic_musicbox		9295264
+	541798095	turnover	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\EA\{EA05EFFC-6FFF-0375-B15A-8A7C629BBDA2}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\turnover		271224
+	605499182	glass	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\DB\{DB5A055F-EA98-C3EA-3DE9-4DCE13C1746D}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\glass		113024
 	606767863	puffing	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\50\{500529DA-CAD5-6AD9-0DAE-872A0C0B7E53}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\puffing		1075864
+	617278768	daily_broken	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\7D\{7D0F0295-5B5C-DD97-6C3B-8F3E2E9FA0CF}.wem		\Actor-Mixer Hierarchy\Factory Synth One\music\daily_broken		17750352
 	651235621	broadcast01weather	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\E2\{E2A4641A-4071-8E92-7156-42E5A1790BE8}.wem		\Actor-Mixer Hierarchy\Factory Synth One\Instruments\broadcast01weather		1305432
-	691266147	sigh_woman	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\33\{33499567-8674-F875-6B43-82D8E4EDBF17}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\sigh_woman		288128
-	721347383	radio	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\4B\{4B3E272C-1281-7AB5-1A67-8B795125FF1D}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\radio		2251324
-	747017731	dailymusic	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\62\{623AD290-8D40-1E81-781B-C9D1BE0D0170}.wem		\Actor-Mixer Hierarchy\Factory Synth One\music\dailymusic		9637832
+	691266147	sigh_woman	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\05\{05D274B6-74D9-50D6-C099-029B5116FAC6}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\sigh_woman		152500
+	721347383	radio	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\43\{433F71C0-E040-8C72-7E57-A2D51EA1A0FF}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\radio		1741388
 	769014969	score down	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\38\{3899EBD1-A7BD-E78D-25BB-A6704CFA2C52}.wem		\Actor-Mixer Hierarchy\Factory Synth One\UI Sounds\score down		99352
 	826092949	people	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\B7\{B7172507-0EBB-EE83-7A7B-ACF0FE3A0016}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\people		4098804
-	859836631	sigh_man	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\01\{018EC1EF-2B13-8612-AEC5-9365D45898B0}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\sigh_man		335664
-	890612224	button on	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\C3\{C3776FE6-A4BF-5CAA-3684-BC6DABA11C10}.wem		\Actor-Mixer Hierarchy\Factory Synth One\UI Sounds\button on		58904
-	938284903	button click	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\83\{83B86D75-C3E2-E63F-B16E-EBCA4B029422}.wem		\Actor-Mixer Hierarchy\Factory Synth One\UI Sounds\button click		58904
+	859836631	sigh_man	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\98\{98CAAB65-D701-7DD7-E500-F5FF39A8650D}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\sigh_man		240476
+	890612224	button on	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\97\{97F2D253-9579-58B9-7B2C-461D1F4FF2D7}.wem		\Actor-Mixer Hierarchy\Factory Synth One\UI Sounds\button on		41324
+	938284903	button click	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\30\{3034DBD0-52FC-4DAB-6A75-E58933FE4D71}.wem		\Actor-Mixer Hierarchy\Factory Synth One\UI Sounds\button click		41608
 	963541637	door locked	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\13\{13A80F4A-6872-4454-EF08-B3E45C3B9AA2}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\door locked		394000
 	995226792	task	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\CB\{CB6893A4-A098-208F-60BC-C62280C92DAB}.wem		\Actor-Mixer Hierarchy\Factory Synth One\UI Sounds\task		67856
-	1058938647	downstairs	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\C8\{C83BE08A-4075-EBDA-0B5C-C1A0148F3BF0}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\downstairs		1229560
+	1058938647	downstairs	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\49\{49EA4B65-0B90-8FA3-5098-CF41162F6FAC}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\downstairs		1194332
+	1073070095	footsteps_short	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\05\{05648167-48D5-185C-AEF7-7671C46AFD8D}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\footsteps_short		591268
 
