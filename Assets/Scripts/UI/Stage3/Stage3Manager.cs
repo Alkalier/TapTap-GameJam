@@ -48,10 +48,13 @@ public class Stage3Manager : MonoBehaviour
     {
         if (flagService.IsReached("FLG_STAGE03_ALL_DIALOGUES_DONE"))
         {
-            DOTweenUIUtility.UI_FadeIn(photoUI.gameObject,photoUIAppearDuration);
+            GameContext.Instance.DiaLogManager.DisplayText("佳佳", "让我们来把这一刻记录下来吧！",PhotoAppear,true);
         }
     }
-
+    private void PhotoAppear()
+    {
+        DOTweenUIUtility.UI_FadeIn(photoUI.gameObject,photoUIAppearDuration);
+    }
     public void OnPhotoButtonDown()
     {
         DOTweenUIUtility.UI_FadeIn(photoWhiteImage.gameObject, photoFadeInDuration);

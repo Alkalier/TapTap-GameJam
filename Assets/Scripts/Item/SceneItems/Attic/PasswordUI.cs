@@ -54,11 +54,12 @@ public class PasswordUI : MonoBehaviour
                 if (text.text == truePassword)
                 {
                     Debug.Log("密码正确！");
-                    if(flagService.IsReached("FLG_STAGE04_ENTEDED"))
+                    if(flagService.IsReached("FLG_STAGE04_ENTERED"))
                     {
                         DOTweenUIUtility.UI_FadeIn(musicbox, MusicboxAppearDuration);
                         DOTweenUIUtility.UI_FadeOut(this.gameObject, MusicboxAppearDuration, false);
                         StartCoroutine(PasswordEnter());
+                        flagService.Reach("FLG_STAGE01_ATTIC_BOX_PICKED");
                     }
                     
                 }

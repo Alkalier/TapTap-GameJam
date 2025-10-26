@@ -35,4 +35,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/LoadingScene.unity
     guid: c0e7a4e414b65aa4db5f8fcebb41ba2d
+  - enabled: 1
+    path: Assets/Scenes/SceneBuild/Birthday.unity
+    guid: f2082641b9758ed418fa08f911872a93
   m_configObjects: {}

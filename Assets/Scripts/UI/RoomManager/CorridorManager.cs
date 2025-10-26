@@ -18,7 +18,7 @@ public class CorridorManager : MonoBehaviour
     private void FirstTimeInCorridor()
     {
         if (flagService.IsReached("FLG_STAGE01_CORRIDOR_MEET_QI")) return;
-        GameContext.Instance.DiaLogManager.StartDialog(0, null, true);
+        GameContext.Instance.DiaLogManager.StartDialog(1, null, true);
         flagService.Reach("FLG_STAGE01_CORRIDOR_MEET_QI");
         
     }
