@@ -54,6 +54,7 @@ public struct APData
 [System.Serializable]
 public struct GameStateData
 {
-    public int roomIndex;
+    public string roomName;
     public int currentGameStage;
+    public string SpecialCameraName;
 }

@@ -59,7 +59,7 @@ public class AtticWardrobe : HotspotSceneItem
     protected override void DisplayText()
     {
         if (!(GameDataManager.GetCurrentAp() >= ConsumeAps[currentState])) return;
-        GameContext.Instance.DiaLogManager.DisplayItemText(itemData.name, examineText[currentState], MoaoInAttic);
+        GameContext.Instance.DiaLogManager.DisplayItemText(examineText[currentState], MoaoInAttic);
     }
     
     private void MoaoInAttic()

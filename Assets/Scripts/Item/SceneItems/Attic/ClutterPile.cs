@@ -28,7 +28,7 @@ public class ClutterPile : NormalSceneItem
     protected override void DisplayText()
     {
         if (!(GameDataManager.GetCurrentAp() >= consumeAp)) return;
-        GameContext.Instance.DiaLogManager.DisplayItemText(itemData.name, examineText, MoaoInAttic);
+        GameContext.Instance.DiaLogManager.DisplayItemText(examineText, MoaoInAttic);
     }
 
     private void MoaoInAttic()

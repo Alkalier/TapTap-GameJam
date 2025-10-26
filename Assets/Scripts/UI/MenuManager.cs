@@ -9,6 +9,7 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private Button StartButton;
     [SerializeField] private Button LoadButton;
     [SerializeField] private Button EndButton;
+    [SerializeField] private SaveLoadUI saveLoadUI;
     private FlagService flagService;
     public void Awake()
     {
@@ -32,7 +33,7 @@ public class MenuManager : MonoBehaviour
     public void LoadGame()
     {
         WwiseManager.Play(WwiseEvents.ButtonClick);
-        //TODO:Load操作
+        SaveLoadService.LoadAutoSave();     
     }
     public void StartGame()
     {
@@ -41,8 +42,7 @@ public class MenuManager : MonoBehaviour
         flagService.Reach("FLG_STAGE01_ENTERED");
 
         WwiseManager.Play(WwiseEvents.ButtonClick);
-        SaveLoadService.StageSave(GameStateManager.Instance.GetCurrentGameState(), "一阶段存档");
-        
+
         SceneController.instance.LoadSceneWithLoading("Monian's Room");
     }
     public void EndGame()

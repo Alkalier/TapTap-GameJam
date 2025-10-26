@@ -2,6 +2,7 @@ using UnityEngine;
 using System.IO;
 using System.Collections.Generic;
 using System;
+using System.ComponentModel.Design.Serialization;
 
 public static class SaveLoadService
 {
@@ -30,6 +31,7 @@ public static class SaveLoadService
     {
         string saveId = _saveId.ToString();
         ManualSave(saveId, reason);
+        AutoSave(reason);
     }
 
     /// <summary>
@@ -128,7 +130,7 @@ public static class SaveLoadService
     /// <summary>
     /// 加载自动存档槽位
     /// </summary>
-    public static bool LoadAutoSave(int slot)
+    public static bool LoadAutoSave(int slot = 0)
     {
         string filePath = Path.Combine(saveConfig.SaveRootPath, saveConfig.GetAutoSaveFileName(slot));
         return LoadFromFile(filePath);
@@ -352,13 +354,31 @@ public static class SaveLoadService
 
     private static GameStateData GatherGameStateData()
     {
-        // 从游戏状态管理器获取数据
-        // 示例实现：
-        return new GameStateData
+        int _currentGameStage = GameStateManager.Instance.GetCurrentGameState();
+        string _roomName = SceneController.instance.GatherCurrentSceneName();
+
+        if (_roomName == "SpecialSceneGroup")
         {
-            currentGameStage = GameStateManager.Instance.GetCurrentGameState(),
-            roomIndex = 0 // TODO 获取相机索引
-        };
+            string _SpecialCameraName = SpecialCameraManager.instance.GetCurrentActiveCameraName();
+
+            return new GameStateData
+            {
+                currentGameStage = _currentGameStage,
+                roomName = _roomName,
+                SpecialCameraName = _SpecialCameraName
+            };
+        }
+        else
+        {
+            return new GameStateData
+            {
+                currentGameStage = _currentGameStage,
+                roomName = _roomName,
+                SpecialCameraName = null
+            };
+        }
+        
+        
     }
 
     private static List<PackageItemData> GatherBackpackData()
@@ -402,6 +422,8 @@ public static class SaveLoadService
     private static void ApplyGameStateData(GameStateData data)
     {
         GameStateManager.Instance.SetCurrentGameState(data.currentGameStage);
+        if (data.roomName == "SpecialSceneGroup")  GameDataManager.SetSpecialCameraName(data.SpecialCameraName);
+        SceneController.instance.LoadSceneWithLoading(data.roomName);
     }
 
     private static void ApplyBackpackData(List<PackageItemData> data)

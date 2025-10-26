@@ -5,19 +5,9 @@ using UnityEngine.UI;
 
 public class SaveLoadUI : MonoBehaviour
 {
-    public static SaveLoadUI Instance;
     void Awake()
     {
-        if (Instance)
-        {
-            Destroy(this);
-        }
-        else
-        {
-            Instance = this;
-            DontDestroyOnLoad(this);
-            SaveLoadService.Initialize(saveConfig);
-        }
+        SaveLoadService.Initialize(saveConfig);
     }
 
     public Transform saveButtonGroup;

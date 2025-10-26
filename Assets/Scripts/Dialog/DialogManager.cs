@@ -35,7 +35,7 @@ public class DiaLogManager : MonoBehaviour
     /// <summary>
     /// 角色图片列表
     /// </summary>
-    public List<Sprite> sprites = new List<Sprite>();
+    public List<NPCImage> NPCImages = new List<NPCImage>();
 
     /// <summary>
     /// 角色名字对应图片的字典
@@ -88,22 +88,52 @@ public class DiaLogManager : MonoBehaviour
         DontDestroyOnLoad(this);
         EventCenter.AddListener<int>(GameEvents.OnDialogueFinished, OnDialogueFinished);
         ReadText(dialogFile);
+        foreach (var NPCImage in NPCImages)
+        {
+            imageDic.Add(NPCImage.name,NPCImage.image);
+        }
     }
 
     //更新图片信息
     public void UpdateImage(string _name)
     {
-        image.sprite = imageDic[_name];
+        if (imageDic.TryGetValue(_name, out Sprite sprite))
+        {
+            image.sprite = sprite;
+        }
+    }
+
+    public void DisplayText(string _name, string _text, Action onDialogEnd = null, bool isFadeIn = false,
+                                float _corruptionRate = 0f, float _textSpeed = 0.05f)
+    {
+        onNextCallBack = null;
+        image.gameObject.SetActive(false);
+        next.gameObject.SetActive(true);
+        nameText.gameObject.SetActive(true);
+        corruptionRate = _corruptionRate;
+        textSpeed = _textSpeed;
+        diaLogType = DiaLogType.Item;
+        onDialogEndCallback = onDialogEnd;
+        if (isFadeIn)
+        {
+            DOTweenUIUtility.UI_FadeIn(dialogUI, fadeInDuration);
+        }
+        else
+        {
+            dialogUI.SetActive(true);
+        }
+        UpdateText(_name, _text);
     }
 
     public void StartDialog(int _id, Action onDialogEnd = null, bool isFadeIn = false)
     {
-        onDialogEndCallback = null;
+        onNextCallBack = null;
         diaLogType = DiaLogType.NPC;
         dialogIndex = _id;
         // ReadText(_textAsset);
         onDialogEndCallback = onDialogEnd;
         image.gameObject.SetActive(true);
+        nameText.gameObject.SetActive(true);
         if (isFadeIn)
         {
             DOTweenUIUtility.UI_FadeIn(dialogUI, 0.5f);
@@ -116,13 +146,13 @@ public class DiaLogManager : MonoBehaviour
     }
     public void StartDialog(int _id, Action OnNext = null, Action onDialogEnd = null, bool isFadeIn = false)
     {
-        onDialogEndCallback = null;
         diaLogType = DiaLogType.NPC;
         dialogIndex = _id;
         // ReadText(_textAsset);
         onDialogEndCallback = onDialogEnd;
         onNextCallBack = OnNext;
         image.gameObject.SetActive(true);
+        nameText.gameObject.SetActive(true);
         if (isFadeIn)
         {
             DOTweenUIUtility.UI_FadeIn(dialogUI, 0.5f);
@@ -144,11 +174,14 @@ public class DiaLogManager : MonoBehaviour
     public void SetCorruptionRate(string _val) => corruptionRate = float.Parse(_val);
 
     #region 物品文本显示
-    public void DisplayItemText(string _name, string _text, Action onDialogEnd = null, bool isFadeIn = false,
+    public void DisplayItemText(string _text, Action onDialogEnd = null, bool isFadeIn = false,
                                 float _corruptionRate = 0f, float _textSpeed = 0.05f)
     {
+        onNextCallBack = null;
         onDialogEndCallback = null;
         image.gameObject.SetActive(false);
+        next.gameObject.SetActive(true);
+        nameText.gameObject.SetActive(false);
         corruptionRate = _corruptionRate;
         textSpeed = _textSpeed;
         diaLogType = DiaLogType.Item;
@@ -161,7 +194,7 @@ public class DiaLogManager : MonoBehaviour
         {
             dialogUI.SetActive(true);
         }
-        UpdateText(_name, _text);
+        UpdateText("", _text);
     }
     #endregion
 
@@ -208,7 +241,7 @@ public class DiaLogManager : MonoBehaviour
             SetTextSpeed(cells[5]);
             SetCorruptionRate(cells[6]);
             UpdateText(cells[2], cells[3]);
-            // UpdateImage(cells[2]);
+            UpdateImage(cells[2]);
             dialogIndex = int.Parse(cells[4]);
             onNextCallBack?.Invoke();
             next.gameObject.SetActive(true);
@@ -386,4 +419,10 @@ public class Dialog
 {
     public string name;
     public string text;
+}
+[Serializable]
+public class NPCImage
+{
+    public string name;
+    public Sprite image;
 }

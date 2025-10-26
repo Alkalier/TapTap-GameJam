@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: SaveConfig
   m_EditorClassIdentifier: 
   saveRootPath: Saves/
-  maxAutoSaveCount: 5
+  maxAutoSaveCount: 1

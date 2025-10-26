@@ -27,6 +27,19 @@ public class SpecialCameraManager : MonoBehaviour
     public float BlurEffectDuration = 2f;
     private float startBlurValue = 6f;
 
+    public string GetCurrentActiveCameraName()
+    {
+        if (SceneController.instance.GatherCurrentSceneName() != "SpecialSceneGroup") return null; 
+        foreach (var specialCamera in specialCameras)
+        {
+            if (specialCamera.VirtualCamera == currentActiveCamera)
+            {
+                return specialCamera.roomName;
+            }
+        }
+        return null;
+    }
+
     public void ChangeCamera(string _roomName)
     {
         foreach (var specialCamera in specialCameras)

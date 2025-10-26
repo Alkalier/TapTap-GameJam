@@ -23,8 +23,12 @@ public class MonianRoomManager : MonoBehaviour
     private void FirstTimeInRoom()
     {
         if (flagService.IsReached("FLG_STAGE01_ENTERED") && !flagService.IsReached("FLG_STAGE02_ENTERED"))
-            GameContext.Instance.DiaLogManager.DisplayItemText(dialogs[0].name,
+        {
+            SaveLoadService.StageSave(GameStateManager.Instance.GetCurrentGameState(), "一阶段存档");
+            GameContext.Instance.DiaLogManager.DisplayText(dialogs[0].name,
                  dialogs[0].text, TaskManager.Instance.SetTaskSystemActive, true);
+            Debug.Log(SceneController.instance.GatherCurrentSceneName());
+        }
         if (flagService.IsReached("FLG_STAGE03_COMPLETED") && !flagService.IsReached("FLG_STAGE04_ENTERED"))
         {
             WhiteImage.SetActive(true);
@@ -33,7 +37,8 @@ public class MonianRoomManager : MonoBehaviour
 
         if (flagService.IsReached("FLG_STAGE02_ENTERED") && !flagService.IsReached("FLG_STAGE04_ENTERED"))
         {
-            //TODO:二阶段莫念自言自语
+            GameContext.Instance.DiaLogManager.DisplayText(dialogs[1].name,
+                 dialogs[1].text, null, true);
         }
 
     }

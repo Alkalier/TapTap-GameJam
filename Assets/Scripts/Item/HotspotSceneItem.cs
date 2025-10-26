@@ -114,7 +114,7 @@ public abstract class HotspotSceneItem : SceneItem
     protected override void DisplayText()
     {
         if (!(GameDataManager.GetCurrentAp() >= ConsumeAps[currentState])) return;
-        GameContext.Instance.DiaLogManager.DisplayItemText(itemData.name, examineText[currentState]);
+        GameContext.Instance.DiaLogManager.DisplayItemText(examineText[currentState]);
     }
     protected abstract void InitializeInteracts();
     protected UnityEvent BeforeStateChange = new UnityEvent();
