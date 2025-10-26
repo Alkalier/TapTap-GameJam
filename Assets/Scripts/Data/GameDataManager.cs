@@ -72,6 +72,7 @@ public static class GameDataManager
 
     public static bool DecreaseCurrentAp(int ap)
     {
+        if (GameStateManager.Instance.GetCurrentGameState() > 2) return false;
         if (ap > _currentAP && GameStateManager.Instance.GetCurrentGameState() != 2) return false;
         if (GameStateManager.Instance.GetCurrentGameState() == 2) _currentAP += ap;
         else _currentAP -= ap;
@@ -82,6 +83,7 @@ public static class GameDataManager
 
     public static void IncreaseCurrentAp(int ap)
     {
+        if (GameStateManager.Instance.GetCurrentGameState() > 2) return;
         if (!_canApBreakMax) _currentAP = Mathf.Min(ap + _currentAP, _maxAP);
         else _currentAP += ap;
         EventCenter.Broadcast(GameEvents.OnActionPointChanged);

@@ -23,10 +23,13 @@ public class Cranes : HotspotSceneItem
         OnInteracts[2].AddListener(ThirdStage);
         OnInteracts[3].AddListener(FourthStage);
         OnInteracts[4].AddListener(FifthStage);
-        if(flagService.IsReached("FLG_STAGE01_AO_CRANE_INTERACTED04") && !flagService.IsReached("FLG_STAGE01_AO_PAPER2"))
+        if (flagService.IsReached("FLG_STAGE01_AO_CRANE_INTERACTED04") && !flagService.IsReached("FLG_STAGE01_AO_PAPER2"))
         {
             paper.SetActive(true);
         }
+        if (flagService.IsReached("FLG_STAGE01_AO_CRANE_INTERACTED01")) _interactCount = 1;
+        else if (flagService.IsReached("FLG_STAGE01_AO_CRANE_INTERACTED02")) _interactCount = 2;
+        else if (flagService.IsReached("FLG_STAGE01_AO_CRANE_INTERACTED03")) _interactCount = 3;
     }
     private void FirstStage()
     {

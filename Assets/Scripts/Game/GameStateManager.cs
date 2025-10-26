@@ -91,6 +91,7 @@ public class GameStateManager : MonoBehaviour
                     && flagService.IsReached("FLG_STAGE02_STUDY_PHOTO_REVIEW")
                     && flagService.IsReached("FLG_STAGE02_AO_RECORD_RETRIEVED"))
                 {
+                    _currentGameState++;
                     flagService.Reach("FLG_STAGE02_REQUIRED_SET_COMPLETE");
                     TaskManager.Instance.UpdateTaskTextWithClear();
                     SceneController.instance.LoadSceneWithLoading("SpecialTalkingScene");
