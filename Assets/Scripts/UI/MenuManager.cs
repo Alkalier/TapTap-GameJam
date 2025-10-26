@@ -10,6 +10,8 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private Button LoadButton;
     [SerializeField] private Button EndButton;
     [SerializeField] private SaveLoadUI saveLoadUI;
+    [SerializeField] private Image Black;
+    [SerializeField] private float blackImageFadeoutDuration;
     private FlagService flagService;
     public void Awake()
     {
@@ -20,6 +22,7 @@ public class MenuManager : MonoBehaviour
         StartButton.onClick?.AddListener(StartGame);
         LoadButton.onClick?.AddListener(LoadGame);
         EndButton.onClick?.AddListener(EndGame);
+        Black.gameObject.SetActive(false);
         WwiseManager.SetVolume(WwiseSoundSwitch.TotalVolume, 100);
         WwiseManager.SetVolume(WwiseSoundSwitch.SFXVolume, 100);
         WwiseManager.SetVolume(WwiseSoundSwitch.MusicVolume, 100);
@@ -34,6 +37,7 @@ public class MenuManager : MonoBehaviour
             {
                 WwiseManager.StopAll();
                 //TODO:播放八音盒音乐
+                DOTweenUIUtility.UI_FadeOut(Black.gameObject, blackImageFadeoutDuration);
             }
         }
     }

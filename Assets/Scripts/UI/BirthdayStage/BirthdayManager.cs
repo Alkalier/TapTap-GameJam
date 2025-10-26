@@ -61,7 +61,7 @@ public class BirthdayManager : MonoBehaviour
             yield return null;
         }
         //TODO:播放对话 对话结束回调：AfterBlack
-
+        AfterBlack();
         
         elt = 0f;
         while (elt < BlowCooldownDuration)
@@ -90,6 +90,7 @@ public class BirthdayManager : MonoBehaviour
             elt += Time.deltaTime;
             yield return null;
         }
+        
         //TODO:播放吹蜡烛音效
         
 
