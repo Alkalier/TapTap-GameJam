@@ -148,6 +148,14 @@ public abstract class SceneItem : Item
         if (destoryOnPickup) Destroy(gameObject);
         else gameObject.SetActive(false);
     }
+    public virtual void Hide()
+    {
+        CanvasGroup canvasGroup;
+        if (GetComponent<CanvasGroup>() == null) gameObject.AddComponent<CanvasGroup>();
+        canvasGroup = GetComponent<CanvasGroup>();
+        canvasGroup.alpha = 0;
+        canvasGroup.interactable = false;
+    }
     public UnityEvent OnPickup;
 
     protected abstract void UpdateState();
@@ -158,6 +166,5 @@ public abstract class SceneItem : Item
     {
         return false;
     }
-
     protected abstract void DisplayText();
 }

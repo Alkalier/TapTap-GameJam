@@ -13,6 +13,26 @@ public static class GameDataManager
     private static int _currentGameStage = 0;
     private static string _specialCameraName;
     private static int _currentConsumeAp;
+
+    //TODO:存储_isVaseInPackage，_vaseState
+    private static bool _isVaseInPackage = false;
+    private static int _vaseState = 1;
+    public static int GetVaseState()
+    {
+        return _vaseState;
+    }
+    public static bool IsVaseInPackage()
+    {
+        return _isVaseInPackage;
+    }
+    public static void SetVaseInPackage(bool isVaseInPackage)
+    {
+        if(!isVaseInPackage)
+        {
+            _vaseState = _vaseState + 1 > 5 ? 1 : _vaseState + 1;
+        }
+        _isVaseInPackage = isVaseInPackage;
+    }
     public static int GetCurrentConsumeAp()
     {
         int ConsumeAp = _currentConsumeAp;
@@ -70,13 +90,11 @@ public static class GameDataManager
     public static void IncreaseMaxAp(int ap)
     {
         _maxAP += ap;
-        EventCenter.Broadcast(GameEvents.OnActionPointChanged);
     }
 
     public static void DecreaseMaxAp(int ap)
     {
         _maxAP = Mathf.Max(0, _maxAP - ap);
-        EventCenter.Broadcast(GameEvents.OnActionPointChanged);
     }
 
     public static void SetCurrentItemID(string useItemID)
@@ -109,6 +127,5 @@ public static class GameDataManager
     public static void SetMaxAp(int val)
     {
         _maxAP = val;
-        EventCenter.Broadcast(GameEvents.OnActionPointChanged);
     }
 }

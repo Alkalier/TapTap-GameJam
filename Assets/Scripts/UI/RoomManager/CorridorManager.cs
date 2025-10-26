@@ -18,16 +18,14 @@ public class CorridorManager : MonoBehaviour
     private void FirstTimeInCorridor()
     {
         if (flagService.IsReached("FLG_STAGE01_CORRIDOR_MEET_QI")) return;
-        //TODO:第一次进入走廊 小齐对话
-        GameContext.Instance.DiaLogManager.StartDialog(0);
+        GameContext.Instance.DiaLogManager.StartDialog(0, null, true);
         flagService.Reach("FLG_STAGE01_CORRIDOR_MEET_QI");
         
     }
     private void AtticToCorridorEvent()
     {
         if (!flagService.IsReached("FLG_STAGE01_ATTIC_EVENT_MOAO") || flagService.IsReached("FLG_STAGE01_CORRIDOR_RETURN_EVENT")) return;
-        //TODO:从阁楼被赶回走廊 播放小齐对话
-        GameContext.Instance.DiaLogManager.StartDialog(19);
+        GameContext.Instance.DiaLogManager.StartDialog(26, null, true);
 
         flagService.Reach("FLG_STAGE01_CORRIDOR_RETURN_EVENT");
         SaveLoadService.StageSave(GameStateManager.Instance.GetCurrentGameState(), "一阶段存档");

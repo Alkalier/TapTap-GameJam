@@ -78,7 +78,7 @@ public abstract class NormalSceneItem : SceneItem
     {       
         if (!(GameDataManager.GetCurrentAp() >= consumeAp)) return;
         
-        GameContext.Instance.DiaLogManager.DisplayItemText(itemData.name, examineText);
+        GameContext.Instance.DiaLogManager.DisplayItemText(examineText);
     }
     
     protected abstract void InitializeInteract();

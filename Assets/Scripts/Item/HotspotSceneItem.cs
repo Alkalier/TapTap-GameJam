@@ -103,12 +103,18 @@ public abstract class HotspotSceneItem : SceneItem
             currentState++;
             AfterStateChange?.Invoke();
         }
+        if (isInteractable) return;
+        foreach (var flag in interactFlagConditions)
+        {
+            if (!flagService.IsReached(flag)) return;
+        }
+        isInteractable = true;
     }
     
     protected override void DisplayText()
     {
         if (!(GameDataManager.GetCurrentAp() >= ConsumeAps[currentState])) return;
-        GameContext.Instance.DiaLogManager.DisplayItemText(itemData.name, examineText[currentState]);
+        GameContext.Instance.DiaLogManager.DisplayItemText(examineText[currentState]);
     }
     protected abstract void InitializeInteracts();
     protected UnityEvent BeforeStateChange = new UnityEvent();

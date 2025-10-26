@@ -80,7 +80,7 @@ public class TextEffectManager : MonoBehaviour
     public void ClearAllEffects()
     {
         activeEffects.Clear();
-        ResetVertices();
+        // ResetVertices();
     }
     
     // 根据标签解析并创建特效
@@ -143,8 +143,8 @@ public class TextEffectManager : MonoBehaviour
             TMP_CharacterInfo charInfo = textInfo.characterInfo[i];
             if (!charInfo.isVisible) continue;
             char character = charInfo.character;
-            Debug.Log($"字符索引: {i}, 字符: '{(char.IsWhiteSpace(character) ? "空格" : character.ToString())}', " +
-              $"Visible: {charInfo.isVisible}, Unicode: {(int)character}");
+            // Debug.Log($"字符索引: {i}, 字符: '{(char.IsWhiteSpace(character) ? "空格" : character.ToString())}', " +
+            //   $"Visible: {charInfo.isVisible}, Unicode: {(int)character}");
 
             int materialIndex = charInfo.materialReferenceIndex;
             int vertexIndex = charInfo.vertexIndex;

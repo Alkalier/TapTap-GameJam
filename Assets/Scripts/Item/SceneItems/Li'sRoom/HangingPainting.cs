@@ -13,10 +13,16 @@ public class HangingPainting : HotspotSceneItem
         paper.SetActive(false);
         OnInteracts.Add(new UnityEvent());
         OnInteracts.Add(new UnityEvent());
+        OnInteracts.Add(new UnityEvent());
+        OnInteracts.Add(new UnityEvent());
+        OnInteracts.Add(new UnityEvent());
         OnInteracts[0].AddListener(FirstStage);
         OnInteracts[1].AddListener(SecondStage);
-        examinet = examineText[0];
-        if(flagService.IsReached("FLG_STAGE01_LI_FRAME_TOUCHED") && !flagService.IsReached("FLG_STAGE01_LI_PAPER3"))
+        OnInteracts[2].AddListener(ThirdStage);
+        OnInteracts[3].AddListener(FourthStage);
+        OnInteracts[4].AddListener(FifthStage);
+        examinet = examineText[3];
+        if (flagService.IsReached("FLG_STAGE01_LI_FRAME_TOUCHED04") && !flagService.IsReached("FLG_STAGE01_LI_PAPER3"))
         {
             paper.SetActive(true);
         }
@@ -24,17 +30,51 @@ public class HangingPainting : HotspotSceneItem
     private void FirstStage()
     {
         _interactCount++;
-        if (_interactCount == 4 && !flagService.IsReached("FLG_STAGE01_LI_FRAME_TOUCHED"))
-        {
-            examineText[0] = "好像有什么东西突然出现了";
-            flagService.Reach("FLG_STAGE01_LI_FRAME_TOUCHED");
-            paper.SetActive(true);
-        }
-        else examineText[0] = examinet;
     }
     private void SecondStage()
     {
-        
+        _interactCount++;
+
+
+    }
+    private void ThirdStage()
+    {
+        _interactCount++;
+
+    }
+    private void FourthStage()
+    {
+        _interactCount++;
+        if (flagService.IsReached("FLG_STAGE01_LI_FRAME_TOUCHED04")) return;
+        examineText[3] = "好像有什么东西突然出现了";
+        paper.SetActive(true);
+
+    }
+    private void FifthStage()
+    {
         
     }
+    protected override void DisplayText()
+    {
+        base.DisplayText();
+        if (flagService.IsReached("FLG_STAGE01_LI_FRAME_TOUCHED04")) return;
+        switch(_interactCount)
+        {
+            case 1:
+                flagService.Reach("FLG_STAGE01_LI_FRAME_TOUCHED01");
+                break;
+            case 2:
+                flagService.Reach("FLG_STAGE01_LI_FRAME_TOUCHED02");
+                break;
+            case 3:
+                flagService.Reach("FLG_STAGE01_LI_FRAME_TOUCHED03");
+                break;
+            case 4:
+                flagService.Reach("FLG_STAGE01_LI_FRAME_TOUCHED04");
+                examineText[3] = examinet;
+                break;
+        } 
+
+    }
+
 }

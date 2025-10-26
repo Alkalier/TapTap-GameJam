@@ -182,6 +182,7 @@ MonoBehaviour:
   OnPickup:
     m_PersistentCalls:
       m_Calls: []
-  examineText: 
-  flagConditions: []
+  examineText: "\u91CC\u9762\u653E\u7740\u8BB8\u591A\u7D20\u8272\u7684\u98CE\u8863"
+  flagConditions:
+  - {fileID: 0}
   consumeAp: 0

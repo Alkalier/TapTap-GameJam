@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,6 +9,9 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private Button StartButton;
     [SerializeField] private Button LoadButton;
     [SerializeField] private Button EndButton;
+    [SerializeField] private SaveLoadUI saveLoadUI;
+    [SerializeField] private Image Black;
+    [SerializeField] private float blackImageFadeoutDuration;
     private FlagService flagService;
     public void Awake()
     {
@@ -18,8 +22,24 @@ public class MenuManager : MonoBehaviour
         StartButton.onClick?.AddListener(StartGame);
         LoadButton.onClick?.AddListener(LoadGame);
         EndButton.onClick?.AddListener(EndGame);
+        Black.gameObject.SetActive(false);
         WwiseManager.SetVolume(WwiseSoundSwitch.TotalVolume, 100);
         WwiseManager.SetVolume(WwiseSoundSwitch.SFXVolume, 100);
+        WwiseManager.SetVolume(WwiseSoundSwitch.MusicVolume, 100);
+        if (PlayerPrefs.GetInt("FLG_GAME_FINISHED") == 0)
+        {
+            WwiseManager.StopAll();
+            //TODO:播放菜单音乐
+        }
+        else if(PlayerPrefs.GetInt("FLG_GAME_FINISHED") == 1)
+        {
+            if(!flagService.IsReached("FLG_STAGE04_COMPLETED"))
+            {
+                WwiseManager.StopAll();
+                //TODO:播放八音盒音乐
+                DOTweenUIUtility.UI_FadeOut(Black.gameObject, blackImageFadeoutDuration);
+            }
+        }
     }
     public void OnDisable()
     {
@@ -31,7 +51,7 @@ public class MenuManager : MonoBehaviour
     public void LoadGame()
     {
         WwiseManager.Play(WwiseEvents.ButtonClick);
-        //TODO:Load操作
+        SaveLoadService.LoadAutoSave();     
     }
     public void StartGame()
     {
@@ -40,9 +60,8 @@ public class MenuManager : MonoBehaviour
         flagService.Reach("FLG_STAGE01_ENTERED");
 
         WwiseManager.Play(WwiseEvents.ButtonClick);
-        SaveLoadService.StageSave(GameStateManager.Instance.GetCurrentGameState(), "一阶段存档");
-        
-        SceneController.instance.LoadSceneDirect("Monian's Room");
+
+        SceneController.instance.LoadSceneWithLoading("Monian's Room");
     }
     public void EndGame()
     {

@@ -35,12 +35,12 @@ public class DiaLogManager : MonoBehaviour
     /// <summary>
     /// 角色图片列表
     /// </summary>
-    public List<Sprite> sprites = new List<Sprite>();
+    public List<NPCImageGroup> NPCImages = new List<NPCImageGroup>();
 
     /// <summary>
     /// 角色名字对应图片的字典
     /// </summary>
-    Dictionary<string, Sprite> imageDic = new Dictionary<string, Sprite>();
+    Dictionary<string, List<Sprite>> imageDic = new Dictionary<string, List<Sprite>>();
 
     /// <summary>
     /// 当前对话索引值
@@ -79,32 +79,95 @@ public class DiaLogManager : MonoBehaviour
     private bool isTyping = false; // 是否正在显示文本
     private Coroutine typingCoroutine; // 打字效果的协程引用
     public DiaLogType diaLogType;
-    private Action onDialogEndCallback;
+    public Action onDialogEndCallback;
+    public Action onNextCallBack;
+    public float fadeInDuration = 1f;
 
     void Awake()
     {
         DontDestroyOnLoad(this);
         EventCenter.AddListener<int>(GameEvents.OnDialogueFinished, OnDialogueFinished);
         ReadText(dialogFile);
+        foreach (var NPCImage in NPCImages)
+        {
+            imageDic.Add(NPCImage.name,NPCImage.image);
+        }
     }
 
     //更新图片信息
-    public void UpdateImage(string _name)
+    public void UpdateImage(string _name, string emotion = null)
     {
-        image.sprite = imageDic[_name];
+        int emotionIndex = 0;
+        // switch (emotion)
+        // {
+        //     case ""
+        // }
+        if (imageDic.TryGetValue(_name, out List<Sprite> sprites))
+        {
+            image.sprite = sprites[emotionIndex];
+        }
     }
 
-    public void StartDialog(int _id, Action onDialogEnd = null)
+    public void DisplayText(string _name, string _text, Action onDialogEnd = null, bool isFadeIn = false,
+                                float _corruptionRate = 0f, float _textSpeed = 0.05f)
     {
+        onNextCallBack = null;
+        image.gameObject.SetActive(false);
+        next.gameObject.SetActive(true);
+        nameText.gameObject.SetActive(true);
+        corruptionRate = _corruptionRate;
+        textSpeed = _textSpeed;
+        diaLogType = DiaLogType.Item;
+        onDialogEndCallback = onDialogEnd;
+        if (isFadeIn)
+        {
+            DOTweenUIUtility.UI_FadeIn(dialogUI, fadeInDuration);
+        }
+        else
+        {
+            dialogUI.SetActive(true);
+        }
+        UpdateText(_name, _text);
+    }
+
+    public void StartDialog(int _id, Action onDialogEnd = null, bool isFadeIn = false)
+    {
+        onNextCallBack = null;
         diaLogType = DiaLogType.NPC;
         dialogIndex = _id;
         // ReadText(_textAsset);
         onDialogEndCallback = onDialogEnd;
         image.gameObject.SetActive(true);
-        dialogUI.SetActive(true);
+        nameText.gameObject.SetActive(true);
+        if (isFadeIn)
+        {
+            DOTweenUIUtility.UI_FadeIn(dialogUI, 0.5f);
+        }
+        else
+        {
+            dialogUI.SetActive(true);
+        }
         ShowDiaLogRow();
     }
-
+    public void StartDialog(int _id, Action OnNext = null, Action onDialogEnd = null, bool isFadeIn = false)
+    {
+        diaLogType = DiaLogType.NPC;
+        dialogIndex = _id;
+        // ReadText(_textAsset);
+        onDialogEndCallback = onDialogEnd;
+        onNextCallBack = OnNext;
+        image.gameObject.SetActive(true);
+        nameText.gameObject.SetActive(true);
+        if (isFadeIn)
+        {
+            DOTweenUIUtility.UI_FadeIn(dialogUI, 0.5f);
+        }
+        else
+        {
+            dialogUI.SetActive(true);
+        }
+        ShowDiaLogRow();
+    }
     public void ReadText(TextAsset _textAsset)
     {
         dialogRows = _textAsset.text.Split('\n').Skip(1).ToArray();//以换行来分割
@@ -116,13 +179,27 @@ public class DiaLogManager : MonoBehaviour
     public void SetCorruptionRate(string _val) => corruptionRate = float.Parse(_val);
 
     #region 物品文本显示
-    public void DisplayItemText(string _name, string _text)
+    public void DisplayItemText(string _text, Action onDialogEnd = null, bool isFadeIn = false,
+                                float _corruptionRate = 0f, float _textSpeed = 0.05f)
     {
+        onNextCallBack = null;
+        onDialogEndCallback = null;
         image.gameObject.SetActive(false);
-        corruptionRate = 0f;
+        next.gameObject.SetActive(true);
+        nameText.gameObject.SetActive(false);
+        corruptionRate = _corruptionRate;
+        textSpeed = _textSpeed;
         diaLogType = DiaLogType.Item;
-        dialogUI.SetActive(true);
-        UpdateText(_name, _text);
+        onDialogEndCallback = onDialogEnd;
+        if (isFadeIn)
+        {
+            DOTweenUIUtility.UI_FadeIn(dialogUI, fadeInDuration);
+        }
+        else
+        {
+            dialogUI.SetActive(true);
+        }
+        UpdateText("", _text);
     }
     #endregion
 
@@ -169,13 +246,15 @@ public class DiaLogManager : MonoBehaviour
             SetTextSpeed(cells[5]);
             SetCorruptionRate(cells[6]);
             UpdateText(cells[2], cells[3]);
-            // UpdateImage(cells[2]);
+            UpdateImage(cells[2]);
             dialogIndex = int.Parse(cells[4]);
+            onNextCallBack?.Invoke();
             next.gameObject.SetActive(true);
         }
         else if (cells[0] == "&" && int.Parse(cells[1]) == dialogIndex)
         {
             next.gameObject.SetActive(false);//隐藏原来的按钮
+            onNextCallBack?.Invoke();
             GenerateOption(dialogIndex);
         }
         else if (cells[0] == "END" && int.Parse(cells[1]) == dialogIndex)
@@ -202,6 +281,7 @@ public class DiaLogManager : MonoBehaviour
             {
                 case DiaLogType.Item:
                     dialogUI.SetActive(false);
+                    onDialogEndCallback?.Invoke();
                     EventCenter.Broadcast(GameEvents.OnDialogueFinished, GameDataManager.GetCurrentConsumeAp());
                     break;
                 case DiaLogType.NPC:
@@ -344,4 +424,10 @@ public class Dialog
 {
     public string name;
     public string text;
+}
+[Serializable]
+public class NPCImageGroup
+{
+    public string name;
+    public List<Sprite> image = new List<Sprite>();
 }
