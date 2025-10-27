@@ -9,10 +9,9 @@ public class Friend_1 : HotspotSceneItem
     [SerializeField] private Sprite NormalImage;
     [SerializeField] private Sprite TalkingImage;
     [SerializeField] private Stage3Manager manager;
-    private Image image;
+    public Image image;
     protected override void InitializeInteracts()
     {
-        image = GetComponent<Image>() == null ? gameObject.AddComponent<Image>() : GetComponent<Image>();
         isDisplayText = false;
         isPickable = false;
         destoryOnPickup = false;

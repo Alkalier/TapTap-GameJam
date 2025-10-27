@@ -50,8 +50,8 @@ public class Cranes : HotspotSceneItem
     }
     private void FourthStage()
     {
-        if (flagService.IsReached("FLG_STAGE01_AO_CRANE_INTERACTED04")) return;
         _interactCount++;
+        if (flagService.IsReached("FLG_STAGE01_AO_CRANE_INTERACTED04")) return;
         examineText[3] = "好像有什么东西突然出现了";
         paper.SetActive(true);
 

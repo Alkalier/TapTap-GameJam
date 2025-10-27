@@ -11,6 +11,6 @@ public class Attic : NormalSceneItem
     private void ChangeToAttic()
     {
         SpecialCameraManager.instance.ChangeCameraWithBlurEffect("阁楼");
-        WwiseManager.PlaySfxOnly(WwiseEvents.DownStairs);
+        WwiseManager.PlaySfxOnly(WwiseEvents.DownStairs);   
     }
 }

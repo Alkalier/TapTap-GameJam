@@ -14,11 +14,12 @@ public class Stage3Manager : MonoBehaviour
     [SerializeField] private float progressDuration = 3f; // 进度条持续时间（秒）
     [SerializeField] private float waitingDuration = 1.5f;
     [SerializeField] private float desireDuration = 2f;
-    [SerializeField] private Image photoUI;
+    [SerializeField] private GameObject photoUI;
     [SerializeField] private Button photoButton;
     [SerializeField] private float photoUIAppearDuration = 1f;
     [SerializeField] private float photoFadeInDuration = 0.2f;
     [SerializeField] private Image photoWhiteImage;
+    [SerializeField] private Image memoryImage;
     private FlagService flagService;
     private PackageService packageService;
     private void Start()
@@ -26,7 +27,8 @@ public class Stage3Manager : MonoBehaviour
         GameContext.Instance.apUI.gameObject.SetActive(false);
         cheersButtonUI.gameObject.SetActive(false);
         photoWhiteImage.gameObject.SetActive(false);
-        photoUI.gameObject.SetActive(false);
+        memoryImage.gameObject.SetActive(true);
+        photoUI.SetActive(false);
         flagService = GameContext.Instance.FlagService;
         if (!flagService.IsReached("FLG_STAGE03_ENTERED"))
             flagService.Reach("FLG_STAGE03_ENTERED");
@@ -56,11 +58,12 @@ public class Stage3Manager : MonoBehaviour
     }
     private void PhotoAppear()
     {
-        DOTweenUIUtility.UI_FadeIn(photoUI.gameObject,photoUIAppearDuration);
+        DOTweenUIUtility.UI_FadeIn(photoUI,photoUIAppearDuration);
     }
     public void OnPhotoButtonDown()
     {
         DOTweenUIUtility.UI_FadeIn(photoWhiteImage.gameObject, photoFadeInDuration);
+        DOTweenUIUtility.UI_FadeOut(memoryImage.gameObject, photoFadeInDuration);
         WwiseManager.PlaySfxOnly(WwiseEvents.Kacha);
         WwiseManager.ChangeBGM(WwiseEvents.Music_Broken, photoFadeInDuration * 3);
         flagService.Reach("FLG_STAGE03_COMPLETED");
