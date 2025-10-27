@@ -48,7 +48,7 @@ public class Stage3Manager : MonoBehaviour
     {
         if (flagService.IsReached("FLG_STAGE03_ALL_DIALOGUES_DONE"))
         {
-            GameContext.Instance.DiaLogManager.DisplayText("佳佳", "让我们来把这一刻记录下来吧！",PhotoAppear,true);
+            GameContext.Instance.DiaLogManager.StartDialog(155, PhotoAppear, true);
         }
     }
     private void PhotoAppear()
