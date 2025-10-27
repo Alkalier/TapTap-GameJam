@@ -35,6 +35,18 @@ public static class GameDataManager
         if(!isVaseInPackage)
         {
             _vaseState = _vaseState + 1 > 5 ? 1 : _vaseState + 1;
+            switch (_vaseState)
+            {
+                case 2:
+                    GameContext.Instance.FlagService.Reach("FLG_STAGE02_VASE_STEP_01");
+                    break;
+                case 3:
+                    GameContext.Instance.FlagService.Reach("FLG_STAGE02_VASE_STEP_02");
+                    break;
+                case 4:
+                    GameContext.Instance.FlagService.Reach("FLG_STAGE02_VASE_STEP_03");
+                    break;
+            }
         }
         _isVaseInPackage = isVaseInPackage;
     }

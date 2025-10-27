@@ -7,11 +7,8 @@ public class TaskManager : MonoBehaviour
 {
     public static TaskManager Instance { get; private set; }
     public GameObject taskSystemUI;
-    public Transform taskGroup;
     public TaskUI taskUI;
     public List<Task> taskList = new List<Task>();
-    private List<TaskUI> taskUIPool = new List<TaskUI>();
-    private int taskUIPoolIndex = 0;
 
     private void Awake()
     {
@@ -27,23 +24,22 @@ public class TaskManager : MonoBehaviour
         Init();
     }
 
-    void Start()
-    {
-        taskSystemUI.SetActive(false);
-    }
+    // void Start()
+    // {
+    //     taskSystemUI.SetActive(false);
+    // }
 
     public void SetTaskSystemActive() => taskSystemUI.SetActive(true);
     
+    public void UpdateTaskTextWithClear()
+    {
+        foreach (var task in taskList) task.Clear();
+        AddTask();
+        UpdateTaskText();
+    }
 
     private void Init()
     {
-        if (taskUIPool.Count >= 5) return;
-        for (int i = 0; i < 5; ++i)
-        {
-            GameObject go = Instantiate(taskUI.gameObject, taskGroup);
-            taskUIPool.Add(go.GetComponent<TaskUI>());
-            go.SetActive(false);
-        }
         EventCenter.AddListener(GameEvents.OnFlagChanged, UpdateTaskText);
     }
 
@@ -51,42 +47,22 @@ public class TaskManager : MonoBehaviour
     {
         int currentStage = GameDataManager.GetCurrentGameStage();
         if (taskList[currentStage] == null || taskList[currentStage].flag == null) return;
-        taskUIPool[taskUIPoolIndex].AddTask(taskList[currentStage]);
-        taskUIPool[taskUIPoolIndex].gameObject.SetActive(true);
-        taskUIPoolIndex++;
-    }
-
-    public void UpdateTaskTextWithClear()
-    {
-        foreach (var taskUI in taskUIPool)
-        {
-            taskUI.Clear();
-            taskUI.gameObject.SetActive(false);
-        }
-        taskUIPoolIndex = 0;
-        AddTask();
-        UpdateTaskText();
+        taskUI.task = taskList[currentStage];
     }
 
     // 更新任务显示文本的方法
     private void UpdateTaskText()
     {
         bool isTaskComplete = false;
-        foreach (var taskUI in taskUIPool)
+        taskUI.taskDescription.text = taskUI.task.taskDescription;
+        if (taskUI.task != null && taskUI.task.flag != null && taskUI.task.isCompleted == false
+            && GameContext.Instance.FlagService.IsReached(taskUI.task.flag.FlagId))
         {
-            if (taskUI.task != null && taskUI.task.flag != null && taskUI.task.isCompleted == false
-                && GameContext.Instance.FlagService.IsReached(taskUI.task.flag.FlagId))
+            taskUI.task.isCompleted = true;
+            if (taskUI.task.nextTaskIndex != -1)
             {
-                taskUI.task.isCompleted = true;
-                taskUI.isTaskComplete.gameObject.SetActive(true);
-
-                if (taskUI.task.nextTaskIndex != -1)
-                {
-                    taskUIPool[taskUIPoolIndex].AddTask(taskList[taskUI.task.nextTaskIndex]);
-                    taskUIPool[taskUIPoolIndex].gameObject.SetActive(true);
-                    taskUIPoolIndex++;
-                    isTaskComplete = true;
-                }
+                isTaskComplete = true;
+                taskUI.task = taskList[taskUI.task.nextTaskIndex];
             }
         }
         if (isTaskComplete) UpdateTaskText(); 

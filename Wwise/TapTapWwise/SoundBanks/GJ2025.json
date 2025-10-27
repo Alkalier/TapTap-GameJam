@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{4A08A9FF-A425-4C86-9CBC-733125A7DA99}",
     "Language": "SFX",
-    "Hash": "{67A950B8-E521-8CE2-5710-CE90F3B011A7}",
+    "Hash": "{950FB3DB-5AE5-A1C5-28DB-8CC461E951F4}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\GJ2025",
     "ShortName": "GJ2025",
     "Path": "GJ2025.bnk",
@@ -21,15 +21,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "vase_down.wav",
-      "CachePath": "03/{0350010E-DFC5-81BB-7453-3AA468FA1E8D}.wem"
-     },
-     {
-      "Id": "38340443",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "warm emotion music.wav",
-      "CachePath": "90/{90F73C07-7A42-8B5C-B228-91501D4ECC38}.wem"
+      "CachePath": "98/{98D65F08-69B1-EADD-555E-E7D59F10B439}.wem"
      },
      {
       "Id": "85854546",
@@ -64,12 +56,20 @@
       "CachePath": "3A/{3A728D8A-36AC-A110-2C2C-6BC22021E4DC}.wem"
      },
      {
+      "Id": "152345890",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "music.warm.02.wav",
+      "CachePath": "40/{401D867B-2861-80EF-93CA-A9AFC12B7FA5}.wem"
+     },
+     {
       "Id": "163813572",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "rummage.wav",
-      "CachePath": "F1/{F1CD8F07-139A-0E56-C031-DB550E44C0B7}.wem"
+      "CachePath": "2A/{2AC27347-456A-C515-5D70-94D33605ED26}.wem"
      },
      {
       "Id": "170922712",
@@ -77,7 +77,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "refrigerator.wav",
-      "CachePath": "4E/{4ECA680A-D261-0004-D50C-49197C2DAAC4}.wem"
+      "CachePath": "F4/{F442D457-A913-7CDB-F4DE-E76DDA6B678D}.wem"
      },
      {
       "Id": "234326501",
@@ -93,7 +93,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "decode.wav",
-      "CachePath": "D4/{D4FA0E3C-1007-4977-35AE-EB170181030A}.wem"
+      "CachePath": "D8/{D8F2558A-3413-4584-3B1A-78A6B27F082D}.wem"
      },
      {
       "Id": "260527522",
@@ -109,7 +109,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "broadcast_02.wav",
-      "CachePath": "B8/{B804B5B6-9E15-D2E4-8B5F-00FA604CEC6A}.wem"
+      "CachePath": "81/{81D17831-637B-EA04-7833-2C1FB816EF37}.wem"
      },
      {
       "Id": "468388055",
@@ -197,7 +197,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "kacha.wav",
-      "CachePath": "79/{79DD0A09-731E-0FFD-D856-8D6493A612B1}.wem"
+      "CachePath": "F9/{F913C7E2-F9F7-71DC-767D-11A76732DA01}.wem"
      },
      {
       "Id": "701815818",
@@ -205,7 +205,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "page soft.wav",
-      "CachePath": "EF/{EFE6C5E7-F243-F704-6D8A-8052046B278F}.wem"
+      "CachePath": "E6/{E6251FDF-788F-F17D-F059-8F4A967FB556}.wem"
      },
      {
       "Id": "721347383",
@@ -221,7 +221,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "page.wav",
-      "CachePath": "0C/{0C711244-A133-124D-FA61-C7EFFA8E09D5}.wem"
+      "CachePath": "29/{291BEDC8-D542-4E85-5393-BEB2044A89C5}.wem"
      },
      {
       "Id": "728072189",
@@ -317,7 +317,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "vase_up.wav",
-      "CachePath": "5F/{5FEFD833-0003-C956-9EE8-EAAD7B460A0F}.wem"
+      "CachePath": "2B/{2BDA1A4B-5E00-E746-FF0C-93EBDBC7FA31}.wem"
      },
      {
       "Id": "1058938647",
@@ -567,8 +567,8 @@
       "ObjectPath": "\\Events\\Default Work Unit\\sfx\\kacha",
       "GUID": "{85B26757-A6D7-48A0-BB5E-975FC89CA8CF}",
       "DurationType": "OneShot",
-      "DurationMin": "1.3846258",
-      "DurationMax": "1.3846258",
+      "DurationMin": "0.42980272",
+      "DurationMax": "0.42980272",
       "MediaRefs": [
        {
         "Id": "691961716"
@@ -633,7 +633,7 @@
       "DurationType": "Infinite",
       "MediaRefs": [
        {
-        "Id": "38340443"
+        "Id": "152345890"
        }
       ]
      },
@@ -910,6 +910,6 @@
     ]
    }
   ],
-  "FileHash": "{37259ED7-649B-3CE6-5F2A-170AC4963B98}"
+  "FileHash": "{4AA4D8E6-E0D0-13D2-ECCE-BB5D44BC0B74}"
  }
 }
