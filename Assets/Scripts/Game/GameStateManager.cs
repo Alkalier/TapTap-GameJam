@@ -57,7 +57,7 @@ public class GameStateManager : MonoBehaviour
     private void ReloadState()
     {
         if (GameDataManager.GetCurrentAp() != 0) return;
-
+        if (_currentGameState == 1 && flagService.IsReached("FLG_STAGE01_AP_CLEAR")) UpdateStateSave1();
         SaveLoadService.LoadStageSave(_currentGameState);
         GameDataManager.SetCurrentAp(GameDataManager.GetMaxAp());
         Debug.Log($"当前阶段{_currentGameState}");
@@ -78,7 +78,6 @@ public class GameStateManager : MonoBehaviour
                         _currentGameState++;
                         //TODO:切换第二阶段
                         GameDataManager.SetMaxAp(10);
-                        SaveLoadService.StageSave(_currentGameState, "二阶段存档");
                         TaskManager.Instance.UpdateTaskTextWithClear();
                     }
                 }

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class MonianRoomManager : MonoBehaviour
@@ -21,15 +22,27 @@ public class MonianRoomManager : MonoBehaviour
     }
     private void FirstTimeInRoom()
     {
-        if (flagService.IsReached("FLG_STAGE01_ENTERED") && !flagService.IsReached("FLG_STAGE02_ENTERED"))
+        if (flagService.IsReached("FLG_STAGE01_ENTERED") && !flagService.IsReached("FLG_STAGE01_FIRST_BEDROOM"))
         {
             SaveLoadService.StageSave(GameStateManager.Instance.GetCurrentGameState(), "一阶段存档");
+
             GameContext.Instance.DiaLogManager.DisplayText(dialogs[0].name,
                  dialogs[0].text, TaskManager.Instance.SetTaskSystemActive, true);
             GameContext.Instance.apUI.gameObject.SetActive(true);
-            Debug.Log(SceneController.instance.GatherCurrentSceneName());
+            flagService.Reach("FLG_STAGE01_FIRST_BEDROOM");
         }
-        if (flagService.IsReached("FLG_STAGE03_COMPLETED") && !flagService.IsReached("FLG_STAGE04_ENTERED"))
+
+        else if (flagService.IsReached("FLG_STAGE02_COMPLETED") && !flagService.IsReached("FLG_STAGE02_FIRST_BEDROOM"))
+        {
+            SaveLoadService.StageSave(GameStateManager.Instance.GetCurrentGameState(), "二阶段存档");
+
+            flagService.Reach("FLG_STAGE02_FIRST_BEDROOM");
+            GameContext.Instance.DiaLogManager.DisplayText("我", "不知道为什么还是没能出去……好奇怪，这是哪？");
+            GameContext.Instance.apUI.gameObject.SetActive(true);
+            flagService.Reach("FLG_STAGE02_FIRST_BEDROOM");
+        }
+        
+        else if (flagService.IsReached("FLG_STAGE03_COMPLETED") && !flagService.IsReached("FLG_STAGE04_FIRST_BEDROOM"))
         {
             WhiteImage.SetActive(true);
             StartCoroutine(Stage_4_Start());
@@ -56,6 +69,8 @@ public class MonianRoomManager : MonoBehaviour
             dialogs[1].text, null, true);
         Debug.Log("进入第四阶段");
         SaveLoadService.StageSave(4, "四阶段存档");
+        GameContext.Instance.apUI.gameObject.SetActive(true);
+        flagService.Reach("FLG_STAGE04_FIRST_BEDROOM");
     }
 
 }

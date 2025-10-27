@@ -91,14 +91,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemData: {fileID: 11400000, guid: 3a6de5f9f7baaeb4da05bb463fa9e8e6, type: 2}
   isInteractable: 1
-  isPickable: 1
-  destoryOnPickup: 1
-  outLineOnHover: 1
-  isDisplayText: 1
+  isPickable: 0
+  destoryOnPickup: 0
+  outLineOnHover: 0
+  isDisplayText: 0
   scaleMultiplier: 1.05
   scaleSpeed: 10
   scaleOnHover: 1
-  cursorType: 0
+  cursorType: 1
   cursorOnHover: 1
   OnPickup:
     m_PersistentCalls:
@@ -184,4 +184,4 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u94A5\u5319"
+  m_Text: "\u5C0F\u79BB"

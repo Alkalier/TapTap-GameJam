@@ -59,7 +59,7 @@ public class RadioUI : MonoBehaviour
 
     void Start()
     {
-        WwiseManager.StopAll();
+        WwiseManager.StopSFX();
         flagService = GameContext.Instance.FlagService;
         // 设置旋钮回调
         if (integerKnob != null)
@@ -131,8 +131,7 @@ public class RadioUI : MonoBehaviour
             && !(Math.Abs(GetCurrentFrequency() - targetSecond.targetFreq) <= targetFreqTolerance))
         {
             isRightFrequence = false;
-            WwiseManager.StopAll();
-            WwiseManager.Play(WwiseEvents.Radio);
+            WwiseManager.PlaySfxOnly(WwiseEvents.Radio);
         }
     }
 
@@ -206,7 +205,7 @@ public class RadioUI : MonoBehaviour
         if (isStillInRange && flagService != null && !flagService.IsReached(flagName))
         {
             flagService.Reach(flagName);
-            WwiseManager.Play(wwiseEvent);
+            WwiseManager.PlaySfxOnly(wwiseEvent);
             isRightFrequence = true;
             Debug.Log($"触发Flag：{flagName}（频率 {targetFreq} 保持2秒）");
         }

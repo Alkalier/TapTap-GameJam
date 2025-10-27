@@ -600,6 +600,50 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 284521765382094382, guid: 3e2eaa4fb93bb6e40b4cdc3f22376538, type: 3}
   m_PrefabInstance: {fileID: 5629009737178636214}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1758500380
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1758500382}
+  - component: {fileID: 1758500381}
+  m_Layer: 0
+  m_Name: StudyManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1758500381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1758500380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54e8f48f9c40962459c68fdd71fedfa4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &1758500382
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1758500380}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 962.23474, y: 607.47424, z: -130.97021}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!224 &1822508342 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6403771439755600872, guid: 5a9c22d59dcdece4181cc01480b7ed59, type: 3}
@@ -1167,3 +1211,4 @@ SceneRoots:
   - {fileID: 1932163691}
   - {fileID: 1247296715}
   - {fileID: 229430267}
+  - {fileID: 1758500382}

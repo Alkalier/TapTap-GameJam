@@ -14,6 +14,7 @@ public class SpecialTalkingScene : MonoBehaviour
     void Awake()
     {
         flagService = GameContext.Instance.FlagService;
+        GameContext.Instance.apUI.gameObject.SetActive(false);
         foreach (var panel in panels)
         {
             panel.SetActive(false);

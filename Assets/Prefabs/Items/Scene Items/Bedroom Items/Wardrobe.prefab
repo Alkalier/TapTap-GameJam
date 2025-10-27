@@ -97,7 +97,7 @@ MonoBehaviour:
   scaleMultiplier: 1.05
   scaleSpeed: 10
   scaleOnHover: 1
-  cursorType: 0
+  cursorType: 1
   cursorOnHover: 1
   OnPickup:
     m_PersistentCalls:

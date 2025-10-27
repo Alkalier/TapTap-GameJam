@@ -23,6 +23,7 @@ public class Stage3Manager : MonoBehaviour
     private PackageService packageService;
     private void Start()
     {
+        GameContext.Instance.apUI.gameObject.SetActive(false);
         cheersButtonUI.gameObject.SetActive(false);
         photoWhiteImage.gameObject.SetActive(false);
         photoUI.gameObject.SetActive(false);
