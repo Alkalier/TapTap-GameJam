@@ -6,8 +6,6 @@ using UnityEngine.UI;
 public class PackageUI : MonoBehaviour
 {
     public static PackageUI Instance;
-    [SerializeField] public TextMeshProUGUI packageItemText;
-    [SerializeField] public Button itemUseButton;
     [SerializeField] public Image backgroundImage;
     public Transform packageItemGroup;
 
@@ -43,9 +41,6 @@ public class PackageUI : MonoBehaviour
 
     public void OnBackgroundClick()
     {
-        if (itemUseButton.gameObject.activeInHierarchy)
-            itemUseButton.gameObject.SetActive(false);
-        else
-            gameObject.SetActive(false);
+        gameObject.SetActive(false);
     }
 }
