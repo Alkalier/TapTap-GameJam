@@ -333,10 +333,10 @@ public class DiaLogManager : MonoBehaviour
         {
             GameObject button = Instantiate(optionButton, buttonGroup);
             //绑定按钮事件
-            button.GetComponentInChildren<TMP_Text>().text = cells[3];
+            button.GetComponentInChildren<TMP_Text>().text = cells[4];
             button.GetComponent<Button>().onClick.AddListener(delegate
             {
-                OnOptionClick(int.Parse(cells[4]));
+                OnOptionClick(int.Parse(cells[5]));
             }
             );
             GenerateOption(_index + 1);
