@@ -70,6 +70,7 @@ public class PasswordUI : MonoBehaviour
         packageItemGroup.GetChild(10).GetComponent<Button>().onClick.AddListener(delegate
             {
                 WwiseManager.PlaySfxOnly(WwiseEvents.Decode);
+                if (currentPassword.Length - 1 < 0) return;
                 currentPassword.Remove(currentPassword.Length - 1, 1);
                 text.text = currentPassword.ToString();
             }
