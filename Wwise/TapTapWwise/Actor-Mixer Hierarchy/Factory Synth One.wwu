@@ -12840,6 +12840,9 @@ Content provided by Vincent Gagnon
 							<ChildrenList>
 								<AudioFileSource Name="kacha" ID="{CE1347DB-287D-4110-8876-544C1C0F6755}">
 									<PropertyList>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="0.465509339982027"/>
+										<Property Name="TrimEnd" Type="Real64" Value="0.895312055472665"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
 												<Value>-15</Value>
@@ -19172,21 +19175,18 @@ Content provided by Vincent Gagnon
 								</Reference>
 							</ReferenceList>
 							<ChildrenList>
-								<AudioFileSource Name="warm emotion music" ID="{56B68177-BF45-43E3-9F95-B16D23B0D4B2}">
+								<AudioFileSource Name="music_warm_02" ID="{3EF865B7-8923-4DBD-A77E-2EB976DC274E}">
 									<PropertyList>
-										<Property Name="FadeInDuration" Type="Real64" Value="1.20050523205951"/>
-										<Property Name="LoopBegin" Type="Real64" Value="0.626350555857137"/>
-										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
-												<Value>-22</Value>
+												<Value>-15</Value>
 											</ValueList>
 										</Property>
 									</PropertyList>
 									<Language>SFX</Language>
-									<AudioFile>warm emotion music.wav</AudioFile>
+									<AudioFile>music.warm.02.wav</AudioFile>
 									<MediaIDList>
-										<MediaID ID="38340443"/>
+										<MediaID ID="152345890"/>
 									</MediaIDList>
 								</AudioFileSource>
 							</ChildrenList>
@@ -19265,7 +19265,7 @@ Content provided by Vincent Gagnon
 								</ObjectList>
 							</ObjectLists>
 							<ActiveSourceList>
-								<ActiveSource Name="warm emotion music" ID="{56B68177-BF45-43E3-9F95-B16D23B0D4B2}" Platform="Linked"/>
+								<ActiveSource Name="music_warm_02" ID="{3EF865B7-8923-4DBD-A77E-2EB976DC274E}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 						<Sound Name="dailymusic_musicbox" ID="{1B35328B-B0DA-4AA4-882A-FEC623F49A62}" ShortID="817579885">
