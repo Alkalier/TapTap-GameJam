@@ -9,6 +9,11 @@ public class StorageBox : NormalSceneItem
     {
         OnInteract.AddListener(StorageBoxInteract);
     }
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.WoodOpen);
+    }
     private void StorageBoxInteract()
     {
         

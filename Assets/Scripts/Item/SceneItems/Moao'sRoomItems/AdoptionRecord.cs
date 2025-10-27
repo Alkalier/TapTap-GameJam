@@ -17,8 +17,14 @@ public class AdoptionRecord : HotspotSceneItem
         }
         else
         {
-            if(SceneManager.GetActiveScene().name != "Monian's Room") Hide();
+            if (SceneManager.GetActiveScene().name != "Monian's Room") Hide();
         }
+    }
+    
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.WoodOpen);
     }
     protected override void InitializeInteracts()
     {

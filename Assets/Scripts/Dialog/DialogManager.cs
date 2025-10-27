@@ -98,10 +98,21 @@ public class DiaLogManager : MonoBehaviour
     public void UpdateImage(string _name, string emotion = null)
     {
         int emotionIndex = 0;
-        // switch (emotion)
-        // {
-        //     case ""
-        // }
+        switch (emotion)
+        {
+            case "无表情":
+                emotionIndex = 0;
+                break;
+            case "笑" :
+                emotionIndex = 1;
+                break;
+            case "愤怒" :
+                emotionIndex = 2;
+                break;
+            case "担心" :
+                emotionIndex = 3;
+                break;
+        }
         if (imageDic.TryGetValue(_name, out List<Sprite> sprites))
         {
             image.sprite = sprites[emotionIndex];
@@ -137,7 +148,6 @@ public class DiaLogManager : MonoBehaviour
         dialogIndex = _id;
         // ReadText(_textAsset);
         onDialogEndCallback = onDialogEnd;
-        image.gameObject.SetActive(true);
         nameText.gameObject.SetActive(true);
         if (isFadeIn)
         {
@@ -156,7 +166,6 @@ public class DiaLogManager : MonoBehaviour
         // ReadText(_textAsset);
         onDialogEndCallback = onDialogEnd;
         onNextCallBack = OnNext;
-        image.gameObject.SetActive(true);
         nameText.gameObject.SetActive(true);
         if (isFadeIn)
         {
@@ -243,11 +252,19 @@ public class DiaLogManager : MonoBehaviour
         string[] cells = dialogRows[dialogIndex].Split(',');
         if (cells[0] == "#" && int.Parse(cells[1]) == dialogIndex)
         {
-            SetTextSpeed(cells[5]);
-            SetCorruptionRate(cells[6]);
-            UpdateText(cells[2], cells[3]);
-            UpdateImage(cells[2]);
-            dialogIndex = int.Parse(cells[4]);
+            SetTextSpeed(cells[6]);
+            SetCorruptionRate(cells[7]);
+            UpdateText(cells[2], cells[4]);
+            if (cells[3] != "无")
+            {
+                image.gameObject.SetActive(true);
+                UpdateImage(cells[3], cells[8]);
+            }
+            else
+            {
+                image.gameObject.SetActive(false);
+            }
+            dialogIndex = int.Parse(cells[5]);
             onNextCallBack?.Invoke();
             next.gameObject.SetActive(true);
         }
@@ -316,10 +333,10 @@ public class DiaLogManager : MonoBehaviour
         {
             GameObject button = Instantiate(optionButton, buttonGroup);
             //绑定按钮事件
-            button.GetComponentInChildren<TMP_Text>().text = cells[3];
+            button.GetComponentInChildren<TMP_Text>().text = cells[4];
             button.GetComponent<Button>().onClick.AddListener(delegate
             {
-                OnOptionClick(int.Parse(cells[4]));
+                OnOptionClick(int.Parse(cells[5]));
             }
             );
             GenerateOption(_index + 1);

@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f7295b28e28d210418c65bb2dcbb4d05, type: 3}
-  m_Name: Test2
+  m_Name: Default
   m_EditorClassIdentifier: 
-  cursorType: 1
-  cursorTexture: {fileID: 10912, guid: 0000000000000000f000000000000000, type: 0}
-  hotSpot: {x: 32, y: 32}
+  cursorType: 0
+  cursorTexture: {fileID: 2800000, guid: 246922c65f6770e42996272d0d605c76, type: 3}
+  hotSpot: {x: 0, y: 0}
   cursorMode: 0

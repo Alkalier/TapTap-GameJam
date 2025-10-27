@@ -25,6 +25,14 @@ public class QiComputer : HotspotSceneItem
         {
             paper.SetActive(true);
         }
+        if (flagService.IsReached("FLG_STAGE01_AO_CRANE_INTERACTED01")) _interactCount = 1;
+        if (flagService.IsReached("FLG_STAGE01_AO_CRANE_INTERACTED02")) _interactCount = 2;
+        if (flagService.IsReached("FLG_STAGE01_AO_CRANE_INTERACTED03")) _interactCount = 3;
+    }
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.Computer);
     }
     private void FirstStage()
     {

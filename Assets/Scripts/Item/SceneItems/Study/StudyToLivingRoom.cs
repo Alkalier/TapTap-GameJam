@@ -12,6 +12,6 @@ public class StudyToLivingRoom : NormalSceneItem
     {
         GameDataManager.SetSpecialCameraName("客厅");
         SceneController.instance.LoadSceneWithLoading("SpecialSceneGroup");
-        WwiseManager.Play(WwiseEvents.OpenDoor);
+        WwiseManager.PlaySfxOnly(WwiseEvents.OpenDoor);
     }
 }

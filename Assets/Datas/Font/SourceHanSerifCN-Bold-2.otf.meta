@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 06d33657c303b7d42bfc3f7fcf295379
+guid: 4478874cdc85a7843b0f0c20159d39b7
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - ??????
+  - Source Han Serif CN
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

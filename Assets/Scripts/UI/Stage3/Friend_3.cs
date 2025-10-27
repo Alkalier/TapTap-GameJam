@@ -22,7 +22,7 @@ public class Friend_3 : HotspotSceneItem
     private void FirstState()
     {
         image.sprite = TalkingImage;
-        GameContext.Instance.DiaLogManager.StartDialog(120, ReachFlag, false);
+        GameContext.Instance.DiaLogManager.StartDialog(128, ReachFlag, false);
 
     }
     private void ReachFlag()

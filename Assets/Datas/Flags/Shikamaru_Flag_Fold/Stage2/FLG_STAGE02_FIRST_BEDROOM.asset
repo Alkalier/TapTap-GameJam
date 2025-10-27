@@ -9,10 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7295b28e28d210418c65bb2dcbb4d05, type: 3}
-  m_Name: Test
+  m_Script: {fileID: 11500000, guid: eff16a8399c2a0b4e9ef8247471d7074, type: 3}
+  m_Name: FLG_STAGE02_FIRST_BEDROOM
   m_EditorClassIdentifier: 
-  cursorType: 0
-  cursorTexture: {fileID: 10906, guid: 0000000000000000f000000000000000, type: 0}
-  hotSpot: {x: 16, y: 16}
-  cursorMode: 0
+  FlagId: FLG_STAGE02_FIRST_BEDROOM

@@ -9,6 +9,7 @@ public class Paper2 : HotspotSceneItem
     {
         OnInteracts.Add(new UnityEvent());
         OnInteracts[0].AddListener(FirstStage);
+        gameObject.SetActive(false);
     }
     protected override void InitializeInteracts()
     {
@@ -16,6 +17,12 @@ public class Paper2 : HotspotSceneItem
     }
     public void InitOnInteracts()
     {
+    }
+    
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.Pagesoft);
     }
     private void FirstStage()
     {

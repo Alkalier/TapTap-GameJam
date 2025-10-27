@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameStateManager : MonoBehaviour
 {
@@ -50,16 +51,15 @@ public class GameStateManager : MonoBehaviour
     private void StateSave1()
     {
         if (_currentGameState != 1 || flagService.IsReached("FLG_STAGE01_AUTOSAVE_AP3") || GameDataManager.GetCurrentAp() != 3) return;
-        //TODO: 播放小离事件
+        GameContext.Instance.DiaLogManager.StartDialog(61, null, true);
         SaveLoadService.AutoSave("朋友请喝茶");
         flagService.Reach("FLG_STAGE01_AUTOSAVE_AP3");
     }
     private void ReloadState()
     {
         if (GameDataManager.GetCurrentAp() != 0) return;
-
-        SaveLoadService.LoadStageSave(_currentGameState);
-        WwiseManager.StopAll();
+        if (_currentGameState == 1 && !flagService.IsReached("FLG_STAGE01_AP_CLEAR")) UpdateStateSave1();
+        else SaveLoadService.LoadStageSave(_currentGameState);
         GameDataManager.SetCurrentAp(GameDataManager.GetMaxAp());
         Debug.Log($"当前阶段{_currentGameState}");
     }
@@ -73,17 +73,17 @@ public class GameStateManager : MonoBehaviour
                     && flagService.IsReached("FLG_STAGE01_STUDY_BLUEPRINT")
                     && flagService.IsReached("FLG_STAGE01_FOYER_BANANA_ATTEMPT"))
                 {
-                    flagService.Reach("FLG_STAGE01_COMPLETED");
                     if (GameDataManager.GetCurrentAp() == 0)
                     {
+                        flagService.Reach("FLG_STAGE01_COMPLETED");
                         _currentGameState++;
                         //TODO:切换第二阶段
                         GameDataManager.SetMaxAp(10);
-                        SaveLoadService.StageSave(_currentGameState, "二阶段存档");
                         TaskManager.Instance.UpdateTaskTextWithClear();
+                        SceneController.instance.LoadSceneWithLoading("Monian's Room");
                     }
                 }
-                ReloadState();
+                else ReloadState();
                 break;
             case 2:
             //TODO:补全切换阶段条件
@@ -107,7 +107,6 @@ public class GameStateManager : MonoBehaviour
                         _currentGameState++;
                         //TODO:切换第四阶段逻辑 回到房间中 部分UI崩坏等
                         TaskManager.Instance.UpdateTaskTextWithClear();
-                        SaveLoadService.StageSave(_currentGameState, "四阶段存档");
                     }
                 }
                 else ReloadState();
@@ -118,12 +117,10 @@ public class GameStateManager : MonoBehaviour
                     flagService.Reach("FLG_STAGE04_COMPLETED");
                     if (flagService.IsReached("FLG_STAGE04_ENDING_SPECIAL"))
                     {
-                        //TODO:特殊结局操作
                         return;
                     }
-                    //TODO:普通结局操作
                 }
-                ReloadState();
+                else ReloadState();
                 break;
         }
 
@@ -133,11 +130,11 @@ public class GameStateManager : MonoBehaviour
     {
         if (flagService.IsReached("FLG_STAGE01_AP_CLEAR")) return;
 
-        SaveLoadService.StageSave(1, "一阶段存档");
+        SaveLoadService.LoadStageSave(_currentGameState);
 
         flagService.Reach("FLG_STAGE01_AP_CLEAR");
-        
-        SaveLoadService.LoadStageSave(1);
+
+        SaveLoadService.ManualSave("1");
     }
 
 

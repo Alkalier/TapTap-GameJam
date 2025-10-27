@@ -110,11 +110,16 @@ public abstract class HotspotSceneItem : SceneItem
         }
         isInteractable = true;
     }
-    
+
     protected override void DisplayText()
     {
         if (!(GameDataManager.GetCurrentAp() >= ConsumeAps[currentState])) return;
         GameContext.Instance.DiaLogManager.DisplayItemText(examineText[currentState]);
+    }
+    public override void ResetItem()
+    {
+        base.ResetItem();
+        currentState = 0;
     }
     protected abstract void InitializeInteracts();
     protected UnityEvent BeforeStateChange = new UnityEvent();

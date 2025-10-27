@@ -10,11 +10,35 @@
     "Type": "User",
     "GUID": "{4A08A9FF-A425-4C86-9CBC-733125A7DA99}",
     "Language": "SFX",
-    "Hash": "{ABD66727-B7D2-5D7E-D6FB-1B59C645F774}",
+    "Hash": "{1A144A8B-DE9E-2718-D50E-2A73847E9B4C}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\GJ2025",
     "ShortName": "GJ2025",
     "Path": "GJ2025.bnk",
     "Media": [
+     {
+      "Id": "21436561",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "vase_down.wav",
+      "CachePath": "98/{98D65F08-69B1-EADD-555E-E7D59F10B439}.wem"
+     },
+     {
+      "Id": "38340443",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "warm emotion music.wav",
+      "CachePath": "90/{90F73C07-7A42-8B5C-B228-91501D4ECC38}.wem"
+     },
+     {
+      "Id": "85854546",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "footsteps_long.wav",
+      "CachePath": "3F/{3FD20E18-3063-703A-35CF-21613628EAFF}.wem"
+     },
      {
       "Id": "101690224",
       "Language": "SFX",
@@ -29,7 +53,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "open door.wav",
-      "CachePath": "65/{655DAB1D-BEB3-0135-92EE-C28E8EF9725E}.wem"
+      "CachePath": "87/{87363D0E-088C-06E0-276E-83CB9658CEC8}.wem"
      },
      {
       "Id": "146815996",
@@ -37,7 +61,39 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "clue.wav",
-      "CachePath": "53/{5314EDD1-6E85-CCE4-483D-28CFA5DB009B}.wem"
+      "CachePath": "3A/{3A728D8A-36AC-A110-2C2C-6BC22021E4DC}.wem"
+     },
+     {
+      "Id": "163813572",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "rummage.wav",
+      "CachePath": "2A/{2AC27347-456A-C515-5D70-94D33605ED26}.wem"
+     },
+     {
+      "Id": "170922712",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "refrigerator.wav",
+      "CachePath": "F4/{F442D457-A913-7CDB-F4DE-E76DDA6B678D}.wem"
+     },
+     {
+      "Id": "234326501",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "dailymusic.wav",
+      "CachePath": "B0/{B0261A8E-70F1-FBC7-A416-76FDC8F73639}.wem"
+     },
+     {
+      "Id": "250811248",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "decode.wav",
+      "CachePath": "D8/{D8F2558A-3413-4584-3B1A-78A6B27F082D}.wem"
      },
      {
       "Id": "260527522",
@@ -45,7 +101,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "book.wav",
-      "CachePath": "DD/{DDEFCBEF-75E9-9D3C-419C-C92B8677251A}.wem"
+      "CachePath": "4E/{4E4F544F-AD24-5031-29B8-AD46AAC26895}.wem"
      },
      {
       "Id": "267819667",
@@ -53,7 +109,47 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "broadcast_02.wav",
-      "CachePath": "89/{896CF375-09BE-39BE-4DE3-2E906E1C254A}.wem"
+      "CachePath": "81/{81D17831-637B-EA04-7833-2C1FB816EF37}.wem"
+     },
+     {
+      "Id": "468388055",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "music.daliy.musicbox.wav",
+      "CachePath": "E3/{E3009E2B-D050-02DA-AFDD-7F0774DC16FC}.wem"
+     },
+     {
+      "Id": "510169088",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "key.wav",
+      "CachePath": "51/{51A71244-8784-87BA-5C3E-5A0291031984}.wem"
+     },
+     {
+      "Id": "541798095",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "turn over.wav",
+      "CachePath": "EA/{EA05EFFC-6FFF-0375-B15A-8A7C629BBDA2}.wem"
+     },
+     {
+      "Id": "588450911",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "wood open.wav",
+      "CachePath": "64/{64A930F2-7037-AE9A-1468-EB5ECBD6A9C5}.wem"
+     },
+     {
+      "Id": "590895196",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "window slap.wav",
+      "CachePath": "19/{1946EF7A-35A1-D0F0-EB69-3ABB2BBFCF4F}.wem"
      },
      {
       "Id": "605499182",
@@ -61,7 +157,23 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "glass.wav",
-      "CachePath": "9F/{9F180E88-37BA-0AD8-43C8-87BA6DEF28B0}.wem"
+      "CachePath": "DB/{DB5A055F-EA98-C3EA-3DE9-4DCE13C1746D}.wem"
+     },
+     {
+      "Id": "606767863",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "puffing.wav",
+      "CachePath": "50/{500529DA-CAD5-6AD9-0DAE-872A0C0B7E53}.wem"
+     },
+     {
+      "Id": "617278768",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "broken.wav",
+      "CachePath": "7D/{7D0F0295-5B5C-DD97-6C3B-8F3E2E9FA0CF}.wem"
      },
      {
       "Id": "651235621",
@@ -77,7 +189,23 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "sigh_woman.wav",
-      "CachePath": "33/{33499567-8674-F875-6B43-82D8E4EDBF17}.wem"
+      "CachePath": "05/{05D274B6-74D9-50D6-C099-029B5116FAC6}.wem"
+     },
+     {
+      "Id": "691961716",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "kacha.wav",
+      "CachePath": "79/{79DD0A09-731E-0FFD-D856-8D6493A612B1}.wem"
+     },
+     {
+      "Id": "701815818",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "page soft.wav",
+      "CachePath": "E6/{E6251FDF-788F-F17D-F059-8F4A967FB556}.wem"
      },
      {
       "Id": "721347383",
@@ -85,7 +213,31 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "radio.wav",
-      "CachePath": "4B/{4B3E272C-1281-7AB5-1A67-8B795125FF1D}.wem"
+      "CachePath": "43/{433F71C0-E040-8C72-7E57-A2D51EA1A0FF}.wem"
+     },
+     {
+      "Id": "727159022",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "page.wav",
+      "CachePath": "29/{291BEDC8-D542-4E85-5393-BEB2044A89C5}.wem"
+     },
+     {
+      "Id": "728072189",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "computer.wav",
+      "CachePath": "CA/{CAED3EF2-5C4F-EF59-5E18-39FBDFFD8DFA}.wem"
+     },
+     {
+      "Id": "737997719",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "candles.wav",
+      "CachePath": "B1/{B10C8080-0E9F-BD5C-41AD-ACBA52E8F816}.wem"
      },
      {
       "Id": "769014969",
@@ -96,12 +248,28 @@
       "CachePath": "38/{3899EBD1-A7BD-E78D-25BB-A6704CFA2C52}.wem"
      },
      {
+      "Id": "815182166",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "text.wav",
+      "CachePath": "93/{930CFE78-432D-D401-186B-99BECBECA06C}.wem"
+     },
+     {
       "Id": "826092949",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "people.wav",
-      "CachePath": "7F/{7F418452-9648-FA7B-373B-FB5DD99234EE}.wem"
+      "CachePath": "B7/{B7172507-0EBB-EE83-7A7B-ACF0FE3A0016}.wem"
+     },
+     {
+      "Id": "859836631",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "sigh_man.wav",
+      "CachePath": "98/{98CAAB65-D701-7DD7-E500-F5FF39A8650D}.wem"
      },
      {
       "Id": "890612224",
@@ -109,7 +277,15 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "button on.wav",
-      "CachePath": "C3/{C3776FE6-A4BF-5CAA-3684-BC6DABA11C10}.wem"
+      "CachePath": "97/{97F2D253-9579-58B9-7B2C-461D1F4FF2D7}.wem"
+     },
+     {
+      "Id": "899984056",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "doll.wav",
+      "CachePath": "4F/{4F4900CB-D3DE-F678-66E0-D6DBD391614F}.wem"
      },
      {
       "Id": "938284903",
@@ -117,7 +293,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "button click.wav",
-      "CachePath": "83/{83B86D75-C3E2-E63F-B16E-EBCA4B029422}.wem"
+      "CachePath": "30/{3034DBD0-52FC-4DAB-6A75-E58933FE4D71}.wem"
      },
      {
       "Id": "963541637",
@@ -136,23 +312,39 @@
       "CachePath": "CB/{CB6893A4-A098-208F-60BC-C62280C92DAB}.wem"
      },
      {
+      "Id": "1042170739",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "vase_up.wav",
+      "CachePath": "2B/{2BDA1A4B-5E00-E746-FF0C-93EBDBC7FA31}.wem"
+     },
+     {
       "Id": "1058938647",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "downstairs.wav",
-      "CachePath": "C8/{C83BE08A-4075-EBDA-0B5C-C1A0148F3BF0}.wem"
+      "CachePath": "49/{49EA4B65-0B90-8FA3-5098-CF41162F6FAC}.wem"
+     },
+     {
+      "Id": "1073070095",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "footsteps_short.wav",
+      "CachePath": "05/{05648167-48D5-185C-AEF7-7671C46AFD8D}.wem"
      }
     ],
     "Events": [
      {
       "Id": "1761501022",
       "Name": "book",
-      "ObjectPath": "\\Events\\Default Work Unit\\book",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\book",
       "GUID": "{40A0CB51-5329-4A97-B9A5-053CFFCE82B9}",
       "DurationType": "OneShot",
-      "DurationMin": "3.2595",
-      "DurationMax": "3.2595",
+      "DurationMin": "2.001775",
+      "DurationMax": "2.001775",
       "MediaRefs": [
        {
         "Id": "260527522"
@@ -162,7 +354,7 @@
      {
       "Id": "297487227",
       "Name": "broadcast01",
-      "ObjectPath": "\\Events\\Default Work Unit\\broadcast01",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\broadcast01",
       "GUID": "{5C9FAB98-0C8D-4C56-B6A8-11C32CAE771D}",
       "DurationType": "OneShot",
       "DurationMin": "6.798625",
@@ -176,7 +368,7 @@
      {
       "Id": "163504537",
       "Name": "broadcast02wea",
-      "ObjectPath": "\\Events\\Default Work Unit\\broadcast02wea",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\broadcast02wea",
       "GUID": "{DD2FD896-AFAD-4A87-B091-E291CAFB3CCA}",
       "DurationType": "OneShot",
       "DurationMin": "11.4174795",
@@ -190,11 +382,11 @@
      {
       "Id": "4051332235",
       "Name": "buttonclick",
-      "ObjectPath": "\\Events\\Default Work Unit\\buttonclick",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\buttonclick",
       "GUID": "{610CF855-60C2-42EB-A13A-94149C04B598}",
       "DurationType": "OneShot",
-      "DurationMin": "0.30629167",
-      "DurationMax": "0.30629167",
+      "DurationMin": "0.21618867",
+      "DurationMax": "0.21618867",
       "MediaRefs": [
        {
         "Id": "938284903"
@@ -204,11 +396,11 @@
      {
       "Id": "2929507982",
       "Name": "buttonon",
-      "ObjectPath": "\\Events\\Default Work Unit\\buttonon",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\buttonon",
       "GUID": "{70B08369-5EA6-4A95-866C-E47B50862ABC}",
       "DurationType": "OneShot",
-      "DurationMin": "0.30629167",
-      "DurationMax": "0.30629167",
+      "DurationMin": "0.21472596",
+      "DurationMax": "0.21472596",
       "MediaRefs": [
        {
         "Id": "890612224"
@@ -216,13 +408,27 @@
       ]
      },
      {
+      "Id": "3312705577",
+      "Name": "candles",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\candles",
+      "GUID": "{B5348968-F23A-4F14-A323-ED860C8BC841}",
+      "DurationType": "OneShot",
+      "DurationMin": "2.5865307",
+      "DurationMax": "2.5865307",
+      "MediaRefs": [
+       {
+        "Id": "737997719"
+       }
+      ]
+     },
+     {
       "Id": "4072605218",
       "Name": "clue",
-      "ObjectPath": "\\Events\\Default Work Unit\\clue",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\clue",
       "GUID": "{43A01C41-64E8-4C39-BA97-B0885EC45016}",
       "DurationType": "OneShot",
-      "DurationMin": "0.6212292",
-      "DurationMax": "0.6212292",
+      "DurationMin": "0.3316782",
+      "DurationMax": "0.3316782",
       "MediaRefs": [
        {
         "Id": "146815996"
@@ -230,9 +436,23 @@
       ]
      },
      {
+      "Id": "2376682602",
+      "Name": "computer",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\computer",
+      "GUID": "{8461A44C-CC05-4799-9086-83BA93877652}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.8461452",
+      "DurationMax": "1.8461452",
+      "MediaRefs": [
+       {
+        "Id": "728072189"
+       }
+      ]
+     },
+     {
       "Id": "1849692216",
       "Name": "crysound",
-      "ObjectPath": "\\Events\\Default Work Unit\\crysound",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\crysound",
       "GUID": "{A880DDFB-5CFF-4406-AC34-00A10F11CE02}",
       "DurationType": "OneShot",
       "DurationMin": "4.083854",
@@ -244,9 +464,37 @@
       ]
      },
      {
+      "Id": "2802704915",
+      "Name": "decode",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\decode",
+      "GUID": "{4E01B059-C58D-4CD3-99C4-9F15432730CF}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.30937448",
+      "DurationMax": "0.30937448",
+      "MediaRefs": [
+       {
+        "Id": "250811248"
+       }
+      ]
+     },
+     {
+      "Id": "1894625214",
+      "Name": "doll",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\doll",
+      "GUID": "{818B2748-21C2-4465-AC33-59EDD164459E}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.76442176",
+      "DurationMax": "0.76442176",
+      "MediaRefs": [
+       {
+        "Id": "899984056"
+       }
+      ]
+     },
+     {
       "Id": "116600283",
       "Name": "doorlocked",
-      "ObjectPath": "\\Events\\Default Work Unit\\doorlocked",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\doorlocked",
       "GUID": "{C3436676-9596-4EA2-9A82-C1F1E372F72F}",
       "DurationType": "OneShot",
       "DurationMin": "2.0515833",
@@ -260,11 +508,11 @@
      {
       "Id": "4106209011",
       "Name": "downstairs",
-      "ObjectPath": "\\Events\\Default Work Unit\\downstairs",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\downstairs",
       "GUID": "{44D56D8B-9F81-40C5-A497-D8CDF8101C09}",
       "DurationType": "OneShot",
-      "DurationMin": "6.403458",
-      "DurationMax": "6.403458",
+      "DurationMin": "6.2199783",
+      "DurationMax": "6.2199783",
       "MediaRefs": [
        {
         "Id": "1058938647"
@@ -272,13 +520,41 @@
       ]
      },
      {
+      "Id": "3264210027",
+      "Name": "footsteps_long",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\footsteps_long",
+      "GUID": "{7522E47A-672E-4774-B91D-2D1C905FC2F5}",
+      "DurationType": "OneShot",
+      "DurationMin": "19.765167",
+      "DurationMax": "19.765167",
+      "MediaRefs": [
+       {
+        "Id": "85854546"
+       }
+      ]
+     },
+     {
+      "Id": "2755386661",
+      "Name": "footsteps_short",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\footsteps_short",
+      "GUID": "{5D0538D0-0A56-4180-9BB6-5161BDAD43D4}",
+      "DurationType": "OneShot",
+      "DurationMin": "3.07902",
+      "DurationMax": "3.07902",
+      "MediaRefs": [
+       {
+        "Id": "1073070095"
+       }
+      ]
+     },
+     {
       "Id": "2449969375",
       "Name": "glass",
-      "ObjectPath": "\\Events\\Default Work Unit\\glass",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\glass",
       "GUID": "{1819623E-3460-4377-AA25-0D1C9098F310}",
       "DurationType": "OneShot",
-      "DurationMin": "0.64754164",
-      "DurationMax": "0.64754164",
+      "DurationMin": "0.5881682",
+      "DurationMax": "0.5881682",
       "MediaRefs": [
        {
         "Id": "605499182"
@@ -286,13 +562,89 @@
       ]
      },
      {
+      "Id": "1809127917",
+      "Name": "kacha",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\kacha",
+      "GUID": "{85B26757-A6D7-48A0-BB5E-975FC89CA8CF}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.3846258",
+      "DurationMax": "1.3846258",
+      "MediaRefs": [
+       {
+        "Id": "691961716"
+       }
+      ]
+     },
+     {
+      "Id": "1183067778",
+      "Name": "key",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\key",
+      "GUID": "{B27059DB-633A-49CE-AB0D-F2270A9C987D}",
+      "DurationType": "OneShot",
+      "DurationMin": "2.3124943",
+      "DurationMax": "2.3124943",
+      "MediaRefs": [
+       {
+        "Id": "510169088"
+       }
+      ]
+     },
+     {
+      "Id": "2644277978",
+      "Name": "music_broken",
+      "ObjectPath": "\\Events\\Default Work Unit\\music\\music_broken",
+      "GUID": "{6083BDA2-2E88-4E5E-8C4B-741E251960DB}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "617278768"
+       }
+      ]
+     },
+     {
+      "Id": "819319636",
+      "Name": "music_daily",
+      "ObjectPath": "\\Events\\Default Work Unit\\music\\music_daily",
+      "GUID": "{A6FD6C5C-31BC-430E-884B-FD2D887C4D52}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "234326501"
+       }
+      ]
+     },
+     {
+      "Id": "3645673277",
+      "Name": "music_musicbox",
+      "ObjectPath": "\\Events\\Default Work Unit\\music\\music_musicbox",
+      "GUID": "{B6C8BD6C-6C3F-4CAC-9467-34E89A203824}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "468388055"
+       }
+      ]
+     },
+     {
+      "Id": "4038525294",
+      "Name": "music_warm",
+      "ObjectPath": "\\Events\\Default Work Unit\\music\\music_warm",
+      "GUID": "{E274CA7B-CA9D-4C24-8101-3408C9DD8A4B}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "38340443"
+       }
+      ]
+     },
+     {
       "Id": "2122995345",
       "Name": "opendoor",
-      "ObjectPath": "\\Events\\Default Work Unit\\opendoor",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\opendoor",
       "GUID": "{C88C0253-323F-4DD2-A988-AC619E0714E7}",
       "DurationType": "OneShot",
-      "DurationMin": "0.35797918",
-      "DurationMax": "0.35797918",
+      "DurationMin": "0.33131024",
+      "DurationMax": "0.33131024",
       "MediaRefs": [
        {
         "Id": "142558626"
@@ -300,13 +652,41 @@
       ]
      },
      {
+      "Id": "1828363052",
+      "Name": "page",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\page",
+      "GUID": "{762705A0-311B-451A-B999-7A899F1D1546}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.93773866",
+      "DurationMax": "0.93773866",
+      "MediaRefs": [
+       {
+        "Id": "727159022"
+       }
+      ]
+     },
+     {
+      "Id": "2074599500",
+      "Name": "pagesoft",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\pagesoft",
+      "GUID": "{807A46A3-4AA8-49D2-A5CF-ACFD1C113DB9}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.3063369",
+      "DurationMax": "1.3063369",
+      "MediaRefs": [
+       {
+        "Id": "701815818"
+       }
+      ]
+     },
+     {
       "Id": "1417401084",
       "Name": "people",
-      "ObjectPath": "\\Events\\Default Work Unit\\people",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\people",
       "GUID": "{A55B62DA-8B14-4B1D-8627-97B2E1839B73}",
       "DurationType": "OneShot",
-      "DurationMin": "20.083376",
-      "DurationMax": "20.083376",
+      "DurationMin": "21.347437",
+      "DurationMax": "21.347437",
       "MediaRefs": [
        {
         "Id": "826092949"
@@ -314,13 +694,25 @@
       ]
      },
      {
+      "Id": "3530510668",
+      "Name": "puffing",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\puffing",
+      "GUID": "{924E36F6-D22E-4248-98FB-CE8075A196EF}",
+      "DurationType": "OneShot",
+      "DurationMin": "5.602958",
+      "DurationMax": "5.602958",
+      "MediaRefs": [
+       {
+        "Id": "606767863"
+       }
+      ]
+     },
+     {
       "Id": "2548238350",
       "Name": "radio",
-      "ObjectPath": "\\Events\\Default Work Unit\\radio",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\radio",
       "GUID": "{59D15EE1-58AA-435C-AFD8-EE5200679903}",
-      "DurationType": "OneShot",
-      "DurationMin": "11.725146",
-      "DurationMax": "11.725146",
+      "DurationType": "Infinite",
       "MediaRefs": [
        {
         "Id": "721347383"
@@ -328,9 +720,37 @@
       ]
      },
      {
+      "Id": "172781235",
+      "Name": "refrigerator",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\refrigerator",
+      "GUID": "{91C4E2BB-0FB7-4383-8A5B-E6A0D6EBC05D}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.7148305",
+      "DurationMax": "0.7148305",
+      "MediaRefs": [
+       {
+        "Id": "170922712"
+       }
+      ]
+     },
+     {
+      "Id": "99913241",
+      "Name": "rummuge",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\rummuge",
+      "GUID": "{FBA71D45-588F-47A6-8617-47D2463B36E9}",
+      "DurationType": "OneShot",
+      "DurationMin": "6.850332",
+      "DurationMax": "6.850332",
+      "MediaRefs": [
+       {
+        "Id": "163813572"
+       }
+      ]
+     },
+     {
       "Id": "18713424",
       "Name": "score_down",
-      "ObjectPath": "\\Events\\Default Work Unit\\score_down",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\score_down",
       "GUID": "{FD1FFB94-57D1-4381-B7BF-20F8C485DD3D}",
       "DurationType": "OneShot",
       "DurationMin": "0.51695836",
@@ -342,13 +762,27 @@
       ]
      },
      {
-      "Id": "404702068",
-      "Name": "signwoman",
-      "ObjectPath": "\\Events\\Default Work Unit\\signwoman",
+      "Id": "549245189",
+      "Name": "sigh_man",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\sigh_man",
+      "GUID": "{068FFF6C-FF4C-4A5B-BE83-853C1FF280CC}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.2519699",
+      "DurationMax": "1.2519699",
+      "MediaRefs": [
+       {
+        "Id": "859836631"
+       }
+      ]
+     },
+     {
+      "Id": "1853861093",
+      "Name": "sign_woman",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\sign_woman",
       "GUID": "{AF0734CD-1A14-47F8-A8E8-FDF2BC7DF21F}",
       "DurationType": "OneShot",
-      "DurationMin": "1.5001667",
-      "DurationMax": "1.5001667",
+      "DurationMin": "0.79378444",
+      "DurationMax": "0.79378444",
       "MediaRefs": [
        {
         "Id": "691266147"
@@ -358,7 +792,7 @@
      {
       "Id": "2753751826",
       "Name": "task",
-      "ObjectPath": "\\Events\\Default Work Unit\\task",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\task",
       "GUID": "{320BE2E5-8DF0-491C-A4E4-A63EB6FB6037}",
       "DurationType": "OneShot",
       "DurationMin": "0.35291666",
@@ -368,9 +802,99 @@
         "Id": "995226792"
        }
       ]
+     },
+     {
+      "Id": "2972449336",
+      "Name": "text",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\text",
+      "GUID": "{1B6B562A-D445-4CE8-B510-771D2ED84C5C}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.41346937",
+      "DurationMax": "0.41346937",
+      "MediaRefs": [
+       {
+        "Id": "815182166"
+       }
+      ]
+     },
+     {
+      "Id": "2274456170",
+      "Name": "turnover",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\turnover",
+      "GUID": "{36465CE5-8FB4-44C3-BF4C-F34D4970AF69}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.4118665",
+      "DurationMax": "1.4118665",
+      "MediaRefs": [
+       {
+        "Id": "541798095"
+       }
+      ]
+     },
+     {
+      "Id": "3792412509",
+      "Name": "vase_down",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\vase_down",
+      "GUID": "{DC20750F-09AC-4F49-8AE3-A65620362039}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.77761227",
+      "DurationMax": "0.77761227",
+      "MediaRefs": [
+       {
+        "Id": "21436561"
+       }
+      ]
+     },
+     {
+      "Id": "962527018",
+      "Name": "vase_up",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\vase_up",
+      "GUID": "{0AA16986-A577-4775-9283-5A8CB4427A90}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.4920664",
+      "DurationMax": "0.4920664",
+      "MediaRefs": [
+       {
+        "Id": "1042170739"
+       }
+      ]
+     },
+     {
+      "Id": "2308100714",
+      "Name": "window_slap",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\window_slap",
+      "GUID": "{7064337E-6E20-4290-93C1-FA00331D737F}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.264",
+      "DurationMax": "1.264",
+      "MediaRefs": [
+       {
+        "Id": "590895196"
+       }
+      ]
+     },
+     {
+      "Id": "2040612613",
+      "Name": "wood_open",
+      "ObjectPath": "\\Events\\Default Work Unit\\sfx\\wood_open",
+      "GUID": "{28A2C784-CFDC-43C9-94DF-0FDF4D0D8F16}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.9230839",
+      "DurationMax": "0.9230839",
+      "MediaRefs": [
+       {
+        "Id": "588450911"
+       }
+      ]
      }
     ],
     "GameParameters": [
+     {
+      "Id": "1004648580",
+      "Name": "vol_music",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\vol_music",
+      "GUID": "{B814F69C-EC99-49B0-B789-CCF4B094AB8F}"
+     },
      {
       "Id": "2565740564",
       "Name": "vol_all",
@@ -386,6 +910,6 @@
     ]
    }
   ],
-  "FileHash": "{49497E48-8170-CC84-7AC5-C5D7E7B950F1}"
+  "FileHash": "{A827DE75-3F61-C868-5EDD-4924D44CC342}"
  }
 }

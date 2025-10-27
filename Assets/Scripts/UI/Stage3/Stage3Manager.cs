@@ -20,8 +20,10 @@ public class Stage3Manager : MonoBehaviour
     [SerializeField] private float photoFadeInDuration = 0.2f;
     [SerializeField] private Image photoWhiteImage;
     private FlagService flagService;
+    private PackageService packageService;
     private void Start()
     {
+        GameContext.Instance.apUI.gameObject.SetActive(false);
         cheersButtonUI.gameObject.SetActive(false);
         photoWhiteImage.gameObject.SetActive(false);
         photoUI.gameObject.SetActive(false);
@@ -35,6 +37,7 @@ public class Stage3Manager : MonoBehaviour
 
         GameContext.Instance.DiaLogManager.DisplayText("大家", "好久不见！", EnterCheers);
         photoButton?.onClick.AddListener(OnPhotoButtonDown);
+        packageService = GameContext.Instance.PackageService;
     }
 
     private void EnterCheers()
@@ -48,7 +51,7 @@ public class Stage3Manager : MonoBehaviour
     {
         if (flagService.IsReached("FLG_STAGE03_ALL_DIALOGUES_DONE"))
         {
-            GameContext.Instance.DiaLogManager.DisplayText("佳佳", "让我们来把这一刻记录下来吧！",PhotoAppear,true);
+            GameContext.Instance.DiaLogManager.StartDialog(155, PhotoAppear, true);
         }
     }
     private void PhotoAppear()
@@ -58,7 +61,9 @@ public class Stage3Manager : MonoBehaviour
     public void OnPhotoButtonDown()
     {
         DOTweenUIUtility.UI_FadeIn(photoWhiteImage.gameObject, photoFadeInDuration);
-        Debug.Log("第三阶段完成 后面等下DLC");
+        WwiseManager.PlaySfxOnly(WwiseEvents.Kacha);
+        WwiseManager.ChangeBGM(WwiseEvents.Music_Broken, photoFadeInDuration * 3);
+        flagService.Reach("FLG_STAGE03_COMPLETED");
         StartCoroutine(StageComplete());
     }   
     private IEnumerator StageComplete()
@@ -69,7 +74,7 @@ public class Stage3Manager : MonoBehaviour
             elapsedTime += Time.deltaTime;
             yield return null;
         }
-        flagService.Reach("FLG_STAGE03_COMPLETED");
+        packageService.AddItem("ITEM_PHOTO_PARTY");
         //这里不需要异步场景加载
         SceneController.instance.LoadSceneDirect("Monian's Room");
     }

@@ -82,10 +82,8 @@ public abstract class NormalPackageItem : PackageItem
 
     protected override void DisplayItemText()
     {
-        PackageUI.Instance.packageItemText.text = examineText;
-        PackageUI.Instance.packageItemText.transform.position = transform.position + new Vector3(0, 25, 0);
-        PackageUI.Instance.packageItemText.gameObject.SetActive(true);
+        GameContext.Instance.DiaLogManager.DisplayItemText(examineText);
     }
-    
+
     protected abstract void InitializeUse();
 }

@@ -12,10 +12,12 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private SaveLoadUI saveLoadUI;
     [SerializeField] private Image Black;
     [SerializeField] private float blackImageFadeoutDuration;
+    private ItemService itemService;
     private FlagService flagService;
     public void Awake()
     {
         flagService = GameContext.Instance.FlagService;
+        itemService = GameContext.Instance.ItemService;
     }
     public void Start()
     {
@@ -28,16 +30,31 @@ public class MenuManager : MonoBehaviour
         WwiseManager.SetVolume(WwiseSoundSwitch.MusicVolume, 100);
         if (PlayerPrefs.GetInt("FLG_GAME_FINISHED") == 0)
         {
+            if(GameDataManager.isMusic)
+            {
+                WwiseManager.ChangeBGM(WwiseEvents.Music_MusicBox, 3);
+                return;
+            }
             WwiseManager.StopAll();
             //TODO:播放菜单音乐
+            WwiseManager.Play(WwiseEvents.Music_MusicBox);
+            GameDataManager.isMusic = true;
         }
         else if(PlayerPrefs.GetInt("FLG_GAME_FINISHED") == 1)
         {
-            if(!flagService.IsReached("FLG_STAGE04_COMPLETED"))
+            if (!flagService.IsReached("FLG_STAGE04_COMPLETED"))
             {
+
                 WwiseManager.StopAll();
                 //TODO:播放八音盒音乐
+                WwiseManager.Play(WwiseEvents.Music_MusicBox);
+                GameDataManager.isMusic = true;
+            }
+            else
+            {
+                WwiseManager.ChangeBGM(WwiseEvents.Music_MusicBox, 3);
                 DOTweenUIUtility.UI_FadeOut(Black.gameObject, blackImageFadeoutDuration);
+                return;
             }
         }
     }
@@ -56,11 +73,12 @@ public class MenuManager : MonoBehaviour
     public void StartGame()
     {
         flagService.ResetAll();
+        itemService.ReloadItems();
         GameStateManager.Instance.SetCurrentGameState(1);
         flagService.Reach("FLG_STAGE01_ENTERED");
 
         WwiseManager.Play(WwiseEvents.ButtonClick);
-
+        WwiseManager.ChangeBGM(WwiseEvents.Music_Daily, 2);
         SceneController.instance.LoadSceneWithLoading("Monian's Room");
     }
     public void EndGame()

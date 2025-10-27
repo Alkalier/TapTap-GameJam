@@ -331,7 +331,7 @@ MonoBehaviour:
     ParentPath: SoundBanks\Default Work Unit
     guid: 5c7ada4a153cc74385151189f9ec5955
     GuidInternal: 
-    m_lastTime: -8584401999927750852
+    m_lastTime: -8584400508800896318
     List:
     - name: GJ2025
       guid: ffa9084a25a4864c9cbc733125a7da99
@@ -359,7 +359,7 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: a9d6907fecff514fb1ab4d11d37de202
     GuidInternal: 
-    m_lastTime: -8584401999933115844
+    m_lastTime: -8584400508801373330
     List:
     - name: book
       guid: 51cba0402953974ab9a5053cffce82b9
@@ -371,13 +371,16 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: book
         ObjectType: 3
         guid: 51cba0402953974ab9a5053cffce82b9
-      Path: Events\Default Work Unit\book
+      Path: Events\Default Work Unit\sfx\book
       maxAttenuation: 0
-      maxDuration: 3.2595
-      minDuration: 3.2595
+      maxDuration: 2.001775
+      minDuration: 2.001775
     - name: broadcast01
       guid: 98ab9f5c8d0c564cb6a811c32cae771d
       id: 297487227
@@ -388,10 +391,13 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: broadcast01
         ObjectType: 3
         guid: 98ab9f5c8d0c564cb6a811c32cae771d
-      Path: Events\Default Work Unit\broadcast01
+      Path: Events\Default Work Unit\sfx\broadcast01
       maxAttenuation: 0
       maxDuration: 6.798625
       minDuration: 6.798625
@@ -405,10 +411,13 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: broadcast02wea
         ObjectType: 3
         guid: 96d82fddadaf874ab091e291cafb3cca
-      Path: Events\Default Work Unit\broadcast02wea
+      Path: Events\Default Work Unit\sfx\broadcast02wea
       maxAttenuation: 0
       maxDuration: 11.4174795
       minDuration: 11.4174795
@@ -422,13 +431,16 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: buttonclick
         ObjectType: 3
         guid: 55f80c61c260eb42a13a94149c04b598
-      Path: Events\Default Work Unit\buttonclick
+      Path: Events\Default Work Unit\sfx\buttonclick
       maxAttenuation: 0
-      maxDuration: 0.30629167
-      minDuration: 0.30629167
+      maxDuration: 0.21618867
+      minDuration: 0.21618867
     - name: buttonon
       guid: 6983b070a65e954a866ce47b50862abc
       id: 2929507982
@@ -439,13 +451,36 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: buttonon
         ObjectType: 3
         guid: 6983b070a65e954a866ce47b50862abc
-      Path: Events\Default Work Unit\buttonon
+      Path: Events\Default Work Unit\sfx\buttonon
       maxAttenuation: 0
-      maxDuration: 0.30629167
-      minDuration: 0.30629167
+      maxDuration: 0.21472596
+      minDuration: 0.21472596
+    - name: candles
+      guid: 688934b53af2144fa323ed860c8bc841
+      id: 3312705577
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
+      - ElementName: candles
+        ObjectType: 3
+        guid: 688934b53af2144fa323ed860c8bc841
+      Path: Events\Default Work Unit\sfx\candles
+      maxAttenuation: 0
+      maxDuration: 2.5865307
+      minDuration: 2.5865307
     - name: clue
       guid: 411ca043e864394cba97b0885ec45016
       id: 4072605218
@@ -456,13 +491,36 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: clue
         ObjectType: 3
         guid: 411ca043e864394cba97b0885ec45016
-      Path: Events\Default Work Unit\clue
+      Path: Events\Default Work Unit\sfx\clue
       maxAttenuation: 0
-      maxDuration: 0.6212292
-      minDuration: 0.6212292
+      maxDuration: 0.3316782
+      minDuration: 0.3316782
+    - name: computer
+      guid: 4ca4618405cc9947908683ba93877652
+      id: 2376682602
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
+      - ElementName: computer
+        ObjectType: 3
+        guid: 4ca4618405cc9947908683ba93877652
+      Path: Events\Default Work Unit\sfx\computer
+      maxAttenuation: 0
+      maxDuration: 1.8461452
+      minDuration: 1.8461452
     - name: crysound
       guid: fbdd80a8ff5c0644ac3400a10f11ce02
       id: 1849692216
@@ -473,13 +531,56 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: crysound
         ObjectType: 3
         guid: fbdd80a8ff5c0644ac3400a10f11ce02
-      Path: Events\Default Work Unit\crysound
+      Path: Events\Default Work Unit\sfx\crysound
       maxAttenuation: 0
       maxDuration: 4.083854
       minDuration: 4.083854
+    - name: decode
+      guid: 59b0014e8dc5d34c99c49f15432730cf
+      id: 2802704915
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
+      - ElementName: decode
+        ObjectType: 3
+        guid: 59b0014e8dc5d34c99c49f15432730cf
+      Path: Events\Default Work Unit\sfx\decode
+      maxAttenuation: 0
+      maxDuration: 0.30937448
+      minDuration: 0.30937448
+    - name: doll
+      guid: 48278b81c2216544ac3359edd164459e
+      id: 1894625214
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
+      - ElementName: doll
+        ObjectType: 3
+        guid: 48278b81c2216544ac3359edd164459e
+      Path: Events\Default Work Unit\sfx\doll
+      maxAttenuation: 0
+      maxDuration: 0.76442176
+      minDuration: 0.76442176
     - name: doorlocked
       guid: 766643c39695a24e9a82c1f1e372f72f
       id: 116600283
@@ -490,10 +591,13 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: doorlocked
         ObjectType: 3
         guid: 766643c39695a24e9a82c1f1e372f72f
-      Path: Events\Default Work Unit\doorlocked
+      Path: Events\Default Work Unit\sfx\doorlocked
       maxAttenuation: 0
       maxDuration: 2.0515833
       minDuration: 2.0515833
@@ -507,13 +611,16 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: downstairs
         ObjectType: 3
         guid: 8b6dd544819fc540a497d8cdf8101c09
-      Path: Events\Default Work Unit\downstairs
+      Path: Events\Default Work Unit\sfx\downstairs
       maxAttenuation: 0
-      maxDuration: 6.403458
-      minDuration: 6.403458
+      maxDuration: 6.2199783
+      minDuration: 6.2199783
     - name: footsteps_long
       guid: 7ae422752e677447b91d2d1c905fc2f5
       id: 3264210027
@@ -524,13 +631,16 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: footsteps_long
         ObjectType: 3
         guid: 7ae422752e677447b91d2d1c905fc2f5
-      Path: Events\Default Work Unit\footsteps_long
+      Path: Events\Default Work Unit\sfx\footsteps_long
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 19.765167
+      minDuration: 19.765167
     - name: footsteps_short
       guid: d038055d560a80419bb65161bdad43d4
       id: 2755386661
@@ -541,13 +651,16 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: footsteps_short
         ObjectType: 3
         guid: d038055d560a80419bb65161bdad43d4
-      Path: Events\Default Work Unit\footsteps_short
+      Path: Events\Default Work Unit\sfx\footsteps_short
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 3.07902
+      minDuration: 3.07902
     - name: glass
       guid: 3e62191860347743aa250d1c9098f310
       id: 2449969375
@@ -558,13 +671,93 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: glass
         ObjectType: 3
         guid: 3e62191860347743aa250d1c9098f310
-      Path: Events\Default Work Unit\glass
+      Path: Events\Default Work Unit\sfx\glass
       maxAttenuation: 0
-      maxDuration: 0.64754164
-      minDuration: 0.64754164
+      maxDuration: 0.5881682
+      minDuration: 0.5881682
+    - name: kacha
+      guid: 5767b285d7a6a048bb5e975fc89ca8cf
+      id: 1809127917
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
+      - ElementName: kacha
+        ObjectType: 3
+        guid: 5767b285d7a6a048bb5e975fc89ca8cf
+      Path: Events\Default Work Unit\sfx\kacha
+      maxAttenuation: 0
+      maxDuration: 1.3846258
+      minDuration: 1.3846258
+    - name: key
+      guid: db5970b23a63ce49ab0df2270a9c987d
+      id: 1183067778
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
+      - ElementName: key
+        ObjectType: 3
+        guid: db5970b23a63ce49ab0df2270a9c987d
+      Path: Events\Default Work Unit\sfx\key
+      maxAttenuation: 0
+      maxDuration: 2.3124943
+      minDuration: 2.3124943
+    - name: music
+      guid: b0d58497fabaaa49b4be95efaa26273b
+      id: 3991942870
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: music
+        ObjectType: 4
+        guid: b0d58497fabaaa49b4be95efaa26273b
+      Path: Events\Default Work Unit\music
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: music_broken
+      guid: a2bd8360882e5e4e8c4b741e251960db
+      id: 2644277978
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: music
+        ObjectType: 4
+        guid: b0d58497fabaaa49b4be95efaa26273b
+      - ElementName: music_broken
+        ObjectType: 3
+        guid: a2bd8360882e5e4e8c4b741e251960db
+      Path: Events\Default Work Unit\music\music_broken
+      maxAttenuation: 0
+      maxDuration: 0
+      minDuration: 0
     - name: music_daily
       guid: 5c6cfda6bc310e43884bfd2d887c4d52
       id: 819319636
@@ -575,13 +768,36 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: music
+        ObjectType: 4
+        guid: b0d58497fabaaa49b4be95efaa26273b
       - ElementName: music_daily
         ObjectType: 3
         guid: 5c6cfda6bc310e43884bfd2d887c4d52
-      Path: Events\Default Work Unit\music_daily
+      Path: Events\Default Work Unit\music\music_daily
       maxAttenuation: 0
-      maxDuration: 50.19654
-      minDuration: 50.19654
+      maxDuration: 0
+      minDuration: 0
+    - name: music_musicbox
+      guid: 6cbdc8b63f6cac4c946734e89a203824
+      id: 3645673277
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: music
+        ObjectType: 4
+        guid: b0d58497fabaaa49b4be95efaa26273b
+      - ElementName: music_musicbox
+        ObjectType: 3
+        guid: 6cbdc8b63f6cac4c946734e89a203824
+      Path: Events\Default Work Unit\music\music_musicbox
+      maxAttenuation: 0
+      maxDuration: 0
+      minDuration: 0
     - name: music_warm
       guid: 7bca74e29dca244c81013408c9dd8a4b
       id: 4038525294
@@ -592,13 +808,16 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: music
+        ObjectType: 4
+        guid: b0d58497fabaaa49b4be95efaa26273b
       - ElementName: music_warm
         ObjectType: 3
         guid: 7bca74e29dca244c81013408c9dd8a4b
-      Path: Events\Default Work Unit\music_warm
+      Path: Events\Default Work Unit\music\music_warm
       maxAttenuation: 0
-      maxDuration: 54.649082
-      minDuration: 54.649082
+      maxDuration: 0
+      minDuration: 0
     - name: opendoor
       guid: 53028cc83f32d24da988ac619e0714e7
       id: 2122995345
@@ -609,13 +828,56 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: opendoor
         ObjectType: 3
         guid: 53028cc83f32d24da988ac619e0714e7
-      Path: Events\Default Work Unit\opendoor
+      Path: Events\Default Work Unit\sfx\opendoor
       maxAttenuation: 0
-      maxDuration: 0.35797918
-      minDuration: 0.35797918
+      maxDuration: 0.33131024
+      minDuration: 0.33131024
+    - name: page
+      guid: a00527761b311a45b9997a899f1d1546
+      id: 1828363052
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
+      - ElementName: page
+        ObjectType: 3
+        guid: a00527761b311a45b9997a899f1d1546
+      Path: Events\Default Work Unit\sfx\page
+      maxAttenuation: 0
+      maxDuration: 0.93773866
+      minDuration: 0.93773866
+    - name: pagesoft
+      guid: a3467a80a84ad249a5cfacfd1c113db9
+      id: 2074599500
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
+      - ElementName: pagesoft
+        ObjectType: 3
+        guid: a3467a80a84ad249a5cfacfd1c113db9
+      Path: Events\Default Work Unit\sfx\pagesoft
+      maxAttenuation: 0
+      maxDuration: 1.3063369
+      minDuration: 1.3063369
     - name: people
       guid: da625ba5148b1d4b862797b2e1839b73
       id: 1417401084
@@ -626,10 +888,13 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: people
         ObjectType: 3
         guid: da625ba5148b1d4b862797b2e1839b73
-      Path: Events\Default Work Unit\people
+      Path: Events\Default Work Unit\sfx\people
       maxAttenuation: 0
       maxDuration: 21.347437
       minDuration: 21.347437
@@ -643,10 +908,13 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: puffing
         ObjectType: 3
         guid: f6364e922ed2484298fbce8075a196ef
-      Path: Events\Default Work Unit\puffing
+      Path: Events\Default Work Unit\sfx\puffing
       maxAttenuation: 0
       maxDuration: 5.602958
       minDuration: 5.602958
@@ -660,13 +928,56 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: radio
         ObjectType: 3
         guid: e15ed159aa585c43afd8ee5200679903
-      Path: Events\Default Work Unit\radio
+      Path: Events\Default Work Unit\sfx\radio
       maxAttenuation: 0
-      maxDuration: 11.725146
-      minDuration: 11.725146
+      maxDuration: 0
+      minDuration: 0
+    - name: refrigerator
+      guid: bbe2c491b70f83438a5be6a0d6ebc05d
+      id: 172781235
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
+      - ElementName: refrigerator
+        ObjectType: 3
+        guid: bbe2c491b70f83438a5be6a0d6ebc05d
+      Path: Events\Default Work Unit\sfx\refrigerator
+      maxAttenuation: 0
+      maxDuration: 0.7148305
+      minDuration: 0.7148305
+    - name: rummuge
+      guid: 451da7fb8f58a647861747d2463b36e9
+      id: 99913241
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
+      - ElementName: rummuge
+        ObjectType: 3
+        guid: 451da7fb8f58a647861747d2463b36e9
+      Path: Events\Default Work Unit\sfx\rummuge
+      maxAttenuation: 0
+      maxDuration: 6.850332
+      minDuration: 6.850332
     - name: score_down
       guid: 94fb1ffdd1578143b7bf20f8c485dd3d
       id: 18713424
@@ -677,13 +988,33 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: score_down
         ObjectType: 3
         guid: 94fb1ffdd1578143b7bf20f8c485dd3d
-      Path: Events\Default Work Unit\score_down
+      Path: Events\Default Work Unit\sfx\score_down
       maxAttenuation: 0
       maxDuration: 0.51695836
       minDuration: 0.51695836
+    - name: sfx
+      guid: 4bb45fc9b8656448bc3c0535ddbb40af
+      id: 393239870
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
+      Path: Events\Default Work Unit\sfx
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
     - name: sigh_man
       guid: 6cff8f064cff5b4abe83853c1ff280cc
       id: 549245189
@@ -694,13 +1025,16 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: sigh_man
         ObjectType: 3
         guid: 6cff8f064cff5b4abe83853c1ff280cc
-      Path: Events\Default Work Unit\sigh_man
+      Path: Events\Default Work Unit\sfx\sigh_man
       maxAttenuation: 0
-      maxDuration: 1.74775
-      minDuration: 1.74775
+      maxDuration: 1.2519699
+      minDuration: 1.2519699
     - name: sign_woman
       guid: cd3407af141af847a8e8fdf2bc7df21f
       id: 1853861093
@@ -711,13 +1045,16 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: sign_woman
         ObjectType: 3
         guid: cd3407af141af847a8e8fdf2bc7df21f
-      Path: Events\Default Work Unit\sign_woman
+      Path: Events\Default Work Unit\sfx\sign_woman
       maxAttenuation: 0
-      maxDuration: 1.5001667
-      minDuration: 1.5001667
+      maxDuration: 0.79378444
+      minDuration: 0.79378444
     - name: task
       guid: e5e20b32f08d1c49a4e4a63eb6fb6037
       id: 2753751826
@@ -728,13 +1065,36 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: task
         ObjectType: 3
         guid: e5e20b32f08d1c49a4e4a63eb6fb6037
-      Path: Events\Default Work Unit\task
+      Path: Events\Default Work Unit\sfx\task
       maxAttenuation: 0
       maxDuration: 0.35291666
       minDuration: 0.35291666
+    - name: text
+      guid: 2a566b1b45d4e84cb510771d2ed84c5c
+      id: 2972449336
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
+      - ElementName: text
+        ObjectType: 3
+        guid: 2a566b1b45d4e84cb510771d2ed84c5c
+      Path: Events\Default Work Unit\sfx\text
+      maxAttenuation: 0
+      maxDuration: 0.41346937
+      minDuration: 0.41346937
     - name: turnover
       guid: e55c4636b48fc344bf4cf34d4970af69
       id: 2274456170
@@ -745,13 +1105,96 @@ MonoBehaviour:
       - ElementName: Default Work Unit
         ObjectType: 12
         guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
       - ElementName: turnover
         ObjectType: 3
         guid: e55c4636b48fc344bf4cf34d4970af69
-      Path: Events\Default Work Unit\turnover
+      Path: Events\Default Work Unit\sfx\turnover
       maxAttenuation: 0
-      maxDuration: 4.4930835
-      minDuration: 4.4930835
+      maxDuration: 1.4118665
+      minDuration: 1.4118665
+    - name: vase_down
+      guid: 0f7520dcac09494f8ae3a65620362039
+      id: 3792412509
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
+      - ElementName: vase_down
+        ObjectType: 3
+        guid: 0f7520dcac09494f8ae3a65620362039
+      Path: Events\Default Work Unit\sfx\vase_down
+      maxAttenuation: 0
+      maxDuration: 0.77761227
+      minDuration: 0.77761227
+    - name: vase_up
+      guid: 8669a10a77a5754792835a8cb4427a90
+      id: 962527018
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
+      - ElementName: vase_up
+        ObjectType: 3
+        guid: 8669a10a77a5754792835a8cb4427a90
+      Path: Events\Default Work Unit\sfx\vase_up
+      maxAttenuation: 0
+      maxDuration: 0.4920664
+      minDuration: 0.4920664
+    - name: window_slap
+      guid: 7e336470206e904293c1fa00331d737f
+      id: 2308100714
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
+      - ElementName: window_slap
+        ObjectType: 3
+        guid: 7e336470206e904293c1fa00331d737f
+      Path: Events\Default Work Unit\sfx\window_slap
+      maxAttenuation: 0
+      maxDuration: 1.264
+      minDuration: 1.264
+    - name: wood_open
+      guid: 84c7a228dccfc94394df0fdf4d0d8f16
+      id: 2040612613
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: sfx
+        ObjectType: 4
+        guid: 4bb45fc9b8656448bc3c0535ddbb40af
+      - ElementName: wood_open
+        ObjectType: 3
+        guid: 84c7a228dccfc94394df0fdf4d0d8f16
+      Path: Events\Default Work Unit\sfx\wood_open
+      maxAttenuation: 0
+      maxDuration: 0.9230839
+      minDuration: 0.9230839
   RtpcWwu:
   - PhysicalPath: Game Parameters\Default Work Unit.wwu
     PathAndIcons:

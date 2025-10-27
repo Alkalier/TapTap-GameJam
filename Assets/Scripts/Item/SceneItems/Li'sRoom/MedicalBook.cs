@@ -17,6 +17,11 @@ public class MedicalBook : NormalSceneItem
             if(SceneManager.GetActiveScene().name != "Moao's Room") Hide();
         }
     }
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.Book);
+    }
     protected override void InitializeInteract()
     {
         OnInteract.AddListener(MedicalBookInteract);

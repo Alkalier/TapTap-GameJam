@@ -13,7 +13,11 @@ public class Window : NormalSceneItem
             isInteractable = false;
         }
     }
-    protected override void InitState()
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.WindowSlap);
+    }    protected override void InitState()
     {
         base.InitState();
         if(flagService.IsReached("FLG_STAGE03_COMPLETED"))

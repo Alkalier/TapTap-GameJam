@@ -13,12 +13,6 @@ public class BirthdayManager : MonoBehaviour
     [SerializeField] private Image Qi;
     [SerializeField] private Image Li;
     [SerializeField] private Image Black;
-    [SerializeField] private Sprite Moao_Normal;
-    [SerializeField] private Sprite Moao_Talking;
-    [SerializeField] private Sprite Qi_Normal;
-    [SerializeField] private Sprite Qi_Talking;
-    [SerializeField] private Sprite Li_Normal;
-    [SerializeField] private Sprite Li_Talking;
     [SerializeField] private GameObject WiseButtonUI;
     [SerializeField] private GameObject BlowButtonUI;
     [SerializeField] private Button WishButton;
@@ -62,9 +56,7 @@ public class BirthdayManager : MonoBehaviour
             elt += Time.deltaTime;
             yield return null;
         }
-        //TODO:播放对话 对话结束回调：AfterBlack 删掉下面的AfterBlack
-        AfterBlack();
-        // GameContext.Instance.DiaLogManager.StartDialog();
+        GameContext.Instance.DiaLogManager.StartDialog(189, AfterBlack, true);
         
         elt = 0f;
         while (elt < BlowCooldownDuration)
@@ -127,7 +119,6 @@ public class BirthdayManager : MonoBehaviour
         }
         elt = 0f;
         DOTweenUIUtility.UI_FadeIn(Moao_Bubble.gameObject, BubbleAppearDuration);
-        Moao.sprite = Moao_Talking;
         while (elt < BubbleAppearDuration)
         {
             elt += Time.deltaTime;
@@ -141,7 +132,6 @@ public class BirthdayManager : MonoBehaviour
             yield return null;
         }
         DOTweenUIUtility.UI_FadeIn(Li_Bubble.gameObject, BubbleAppearDuration);
-        Li.sprite = Li_Talking;
         elt = 0f;
         while (elt < BubbleAppearDuration)
         {
@@ -156,7 +146,6 @@ public class BirthdayManager : MonoBehaviour
             yield return null;
         }
         DOTweenUIUtility.UI_FadeIn(Qi_Bubble.gameObject, BubbleAppearDuration);
-        Qi.sprite = Qi_Talking;
         elt = 0f;
         while (elt < BubbleAppearDuration)
         {

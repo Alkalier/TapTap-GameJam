@@ -59,7 +59,7 @@ public class RadioUI : MonoBehaviour
 
     void Start()
     {
-        WwiseManager.StopAll();
+        WwiseManager.StopSFX();
         flagService = GameContext.Instance.FlagService;
         // 设置旋钮回调
         if (integerKnob != null)
@@ -82,10 +82,25 @@ public class RadioUI : MonoBehaviour
         CheckStationProximity();
         CheckTargetFrequencies();
     }
+
     void OnQuitButtonClicked()
     {
+        currentDecimal = 50;
+        currentInteger = 50;
         gameObject.SetActive(false);
+        if (GameStateManager.Instance.GetCurrentGameState() != 2) return;
+
+        if (flagService.IsReached("FLG_STAGE02_RADIO_BROADCAST_SECOND")
+            && flagService.IsReached("FLG_STAGE02_STUDY_PHOTO_REVIEW")
+            && flagService.IsReached("FLG_STAGE02_AO_RECORD_RETRIEVED"))
+        {
+            GameStateManager.Instance.SetCurrentGameState(3);
+            flagService.Reach("FLG_STAGE02_REQUIRED_SET_COMPLETE");
+            TaskManager.Instance.UpdateTaskTextWithClear();
+            SceneController.instance.LoadSceneWithLoading("SpecialTalkingScene");
+        }
     }
+
     // 整数旋钮变化回调
     void OnIntegerKnobChanged(int value)
     {
@@ -120,8 +135,7 @@ public class RadioUI : MonoBehaviour
             && !(Math.Abs(GetCurrentFrequency() - targetSecond.targetFreq) <= targetFreqTolerance))
         {
             isRightFrequence = false;
-            WwiseManager.StopAll();
-            WwiseManager.Play(WwiseEvents.Radio);
+            WwiseManager.PlaySfxOnly(WwiseEvents.Radio);
         }
     }
 
@@ -195,7 +209,7 @@ public class RadioUI : MonoBehaviour
         if (isStillInRange && flagService != null && !flagService.IsReached(flagName))
         {
             flagService.Reach(flagName);
-            WwiseManager.Play(wwiseEvent);
+            WwiseManager.PlaySfxOnly(wwiseEvent);
             isRightFrequence = true;
             Debug.Log($"触发Flag：{flagName}（频率 {targetFreq} 保持2秒）");
         }

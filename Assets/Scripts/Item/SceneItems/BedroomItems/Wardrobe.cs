@@ -14,6 +14,11 @@ public class Wardrobe : NormalSceneItem
         }
     }
 
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.WoodOpen);
+    }
     protected override void InitState()
     {
         base.InitState();

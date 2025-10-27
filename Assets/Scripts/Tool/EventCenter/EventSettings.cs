@@ -4,6 +4,9 @@ public enum GameEvents
     OnFlagChanged,
     OnActionPointChanged,
     OnDialogueFinished,
+    OnVolumeChanged,
+    OnBGMVolumeChanged,
+    OnEffectVolumeChanged
 }
 
 public delegate void CallBack();

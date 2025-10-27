@@ -16,7 +16,13 @@ public class AtticWardrobe : HotspotSceneItem
         {
             if (SceneManager.GetActiveScene().name != "Monian's Room") Hide();
         }
-        
+
+    }
+    
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.WoodOpen);
     }
     protected override void InitializeInteracts()
     {
@@ -42,10 +48,9 @@ public class AtticWardrobe : HotspotSceneItem
     }
     private void FirstStage()
     {
-        flagService.Reach("FLG_STAGE01_ATTIC_SUIT_OBTAINED");
         flagService.Reach("FLG_STAGE01_ATTIC_WARDROBE_CLICK");
         //TODO:衣服到背包中
-
+        packageService.AddItem("ITEM_SUIT_ATTIC");
     }
     private void SecondStage()
     {
@@ -60,6 +65,9 @@ public class AtticWardrobe : HotspotSceneItem
     {
         if (!(GameDataManager.GetCurrentAp() >= ConsumeAps[currentState])) return;
         GameContext.Instance.DiaLogManager.DisplayItemText(examineText[currentState], MoaoInAttic);
+        
+        if(!flagService.IsReached("FLG_STAGE01_ATTIC_SUIT_OBTAINED"))
+            flagService.Reach("FLG_STAGE01_ATTIC_SUIT_OBTAINED");
     }
     
     private void MoaoInAttic()
@@ -68,7 +76,7 @@ public class AtticWardrobe : HotspotSceneItem
         if (flagService.IsReached("FLG_STAGE01_ATTIC_EVENT_MOAO") || !flagService.IsReached("FLG_STAGE01_ATTIC_CLUTTERPILE_CLICK")
             || !flagService.IsReached("FLG_STAGE01_ATTIC_PASSWORDBOX_CLICK") || !flagService.IsReached("FLG_STAGE01_ATTIC_WARDROBE_CLICK")) return;
         
-        GameContext.Instance.DiaLogManager.StartDialog(19, MoveToCorridor, true);
+        GameContext.Instance.DiaLogManager.StartDialog(20, MoveToCorridor, true);
 
         flagService.Reach("FLG_STAGE01_ATTIC_EVENT_MOAO");
     }

@@ -78,7 +78,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u94A5\u5319"
+  m_Text: "\u5C0F\u9F50"
 --- !u!1 &4623972116465646149
 GameObject:
   m_ObjectHideFlags: 0
@@ -170,14 +170,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemData: {fileID: 11400000, guid: 37baf620b46937d4f984ad3cd1d647a9, type: 2}
   isInteractable: 1
-  isPickable: 1
-  destoryOnPickup: 1
-  outLineOnHover: 1
-  isDisplayText: 1
+  isPickable: 0
+  destoryOnPickup: 0
+  outLineOnHover: 0
+  isDisplayText: 0
   scaleMultiplier: 1.05
   scaleSpeed: 10
   scaleOnHover: 1
-  cursorType: 0
+  cursorType: 1
   cursorOnHover: 1
   OnPickup:
     m_PersistentCalls:

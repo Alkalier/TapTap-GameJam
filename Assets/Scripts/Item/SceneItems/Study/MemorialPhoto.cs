@@ -29,6 +29,11 @@ public class MemorialPhoto : HotspotSceneItem
         OnInteracts[0].AddListener(FirstState);
         OnInteracts[0].AddListener(SecondState);
     }
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.Text);
+    }
 
     private void FirstState()
     {

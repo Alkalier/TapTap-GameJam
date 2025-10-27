@@ -24,6 +24,6 @@ public class LiRoom : NormalSceneItem
     private void ChangeToLi()
     {
         SceneController.instance.LoadSceneWithLoading("Li's Room");
-        WwiseManager.Play(WwiseEvents.OpenDoor);
+        WwiseManager.PlaySfxOnly(WwiseEvents.OpenDoor);
     }
 }

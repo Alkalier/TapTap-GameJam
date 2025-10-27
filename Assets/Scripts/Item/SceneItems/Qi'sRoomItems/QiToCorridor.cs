@@ -12,6 +12,6 @@ public class QiToCorridor : NormalSceneItem
     {
         GameDataManager.SetSpecialCameraName("走廊");
         SceneController.instance.LoadSceneWithLoading("SpecialSceneGroup");
-        WwiseManager.Play(WwiseEvents.OpenDoor);
+        WwiseManager.PlaySfxOnly(WwiseEvents.OpenDoor);
     }
 }

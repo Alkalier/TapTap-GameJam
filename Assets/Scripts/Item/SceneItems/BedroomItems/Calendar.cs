@@ -20,6 +20,11 @@ public class Calendar : HotspotSceneItem
             isInteractable = false;
         }
     }
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.Page);
+    }
 
     protected override void InitializeState()
     {
@@ -36,6 +41,7 @@ public class Calendar : HotspotSceneItem
         flagService.Reach("FLG_STAGE01_TASK_FIND_EXIT");
         flagService.Reach("FLG_STAGE01_BEDROOM_CALENDAR");
         WwiseManager.Play(WwiseEvents.Book);
+        TaskManager.Instance.SetTaskSystemActive();
         TaskManager.Instance.UpdateTaskTextWithClear();
     }
     private void SecondState()

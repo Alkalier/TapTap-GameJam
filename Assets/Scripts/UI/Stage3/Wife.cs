@@ -22,7 +22,7 @@ public class Wife : HotspotSceneItem
     private void FirstState()
     {
         image.sprite = TalkingImage;
-        GameContext.Instance.DiaLogManager.StartDialog(127, ReachFlag, false);
+        GameContext.Instance.DiaLogManager.StartDialog(136, ReachFlag, false);
     }
     private void ReachFlag()
     {

@@ -14,6 +14,7 @@ public class SpecialTalkingScene : MonoBehaviour
     void Awake()
     {
         flagService = GameContext.Instance.FlagService;
+        GameContext.Instance.apUI.gameObject.SetActive(false);
         foreach (var panel in panels)
         {
             panel.SetActive(false);
@@ -30,7 +31,7 @@ public class SpecialTalkingScene : MonoBehaviour
 
     void Start()
     {
-        GameContext.Instance.DiaLogManager.StartDialog(73, SetPanel, LoadStage_3, true);
+        GameContext.Instance.DiaLogManager.StartDialog(78, SetPanel, LoadStage_3, true);
     }
 
     //在这个场景内 每次点击对话框的NEXT时，都进行一次调用
@@ -55,5 +56,6 @@ public class SpecialTalkingScene : MonoBehaviour
         blackPanel.SetActive(true);
         SceneController.instance.LoadSceneWithLoading("Stage3");
         flagService.Reach("FLG_STAGE02_COMPLETED");
+        WwiseManager.ChangeBGM(WwiseEvents.Music_Warm,4);
     }
 }

@@ -12,6 +12,6 @@ public class AtticToCorridor : NormalSceneItem
     private void ChangeToCorridor()
     {
         SpecialCameraManager.instance.ChangeCameraWithBlurEffect("走廊");
-        WwiseManager.Play(WwiseEvents.DownStairs);
+        WwiseManager.PlaySfxOnly(WwiseEvents.DownStairs);
     }
 }

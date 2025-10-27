@@ -29,64 +29,96 @@ public class PasswordUI : MonoBehaviour
 
     private void Init()
     {
-        for (int i = 0; i < 10; i++)
+        if (GameContext.Instance.FlagService.IsReached("FLG_STAGE03_COMPLETED"))
         {
-            int currentIndex = i;
-            packageItemGroup.GetChild(i).GetComponent<Button>().onClick.AddListener(delegate
+            int[] num = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 0 };
+            for (int i = 0; i < 10; i++)
             {
-                if (currentPassword.Length < passwordLength)
+                int currentIndex = Random.Range(0, 10 - i);
+                (num[currentIndex], num[9 - i]) = (num[9 - i], num[currentIndex]);
+                int targetNum = num[9 - i];
+                packageItemGroup.GetChild(i).GetComponent<Button>().onClick.AddListener(delegate
                 {
-                    currentPassword.Append(((currentIndex + 1) % 10).ToString());
-                    text.text = currentPassword.ToString();    
+                    WwiseManager.PlaySfxOnly(WwiseEvents.Decode);
+                    if (currentPassword.Length < passwordLength)
+                    {
+                        currentPassword.Append(targetNum.ToString());
+                        text.text = currentPassword.ToString();
+                    }
                 }
+                );
             }
-            );
+        }
+        else
+        {
+            for (int i = 0; i < 10; i++)
+            {
+                int currentIndex = i;
+                packageItemGroup.GetChild(i).GetComponent<Button>().onClick.AddListener(delegate
+                {
+                    WwiseManager.PlaySfxOnly(WwiseEvents.Decode);
+                    if (currentPassword.Length < passwordLength)
+                    {
+                        currentPassword.Append(((currentIndex + 1) % 10).ToString());
+                        text.text = currentPassword.ToString();
+                    }
+                }
+                );
+            }
         }
 
         packageItemGroup.GetChild(10).GetComponent<Button>().onClick.AddListener(delegate
             {
-                text.text.Remove(text.text.Length - 1, 1);
+                WwiseManager.PlaySfxOnly(WwiseEvents.Decode);
+                if (currentPassword.Length - 1 < 0) return;
+                currentPassword.Remove(currentPassword.Length - 1, 1);
+                text.text = currentPassword.ToString();
             }
             );
 
         packageItemGroup.GetChild(11).GetComponent<Button>().onClick.AddListener(delegate
             {
+                WwiseManager.PlaySfxOnly(WwiseEvents.Decode);
                 if (text.text == truePassword)
                 {
                     Debug.Log("密码正确！");
-                    if(flagService.IsReached("FLG_STAGE04_ENTERED"))
+                    if (flagService.IsReached("FLG_STAGE04_ENTERED"))
                     {
                         DOTweenUIUtility.UI_FadeIn(musicbox, MusicboxAppearDuration);
                         DOTweenUIUtility.UI_FadeOut(this.gameObject, MusicboxAppearDuration, false);
+                        //TODO:密码正确音效
                         StartCoroutine(PasswordEnter());
                         flagService.Reach("FLG_STAGE01_ATTIC_BOX_PICKED");
                     }
-                    
                 }
                 else
                 {
                     Debug.Log("密码错误！");
                     // 执行错误反馈
+                    // TODO:加入错误音效
                     text.text = ""; // 清空输入
+                    currentPassword.Clear();
                 }
             }
             );
     }
+    
     public void OnBackgroundClick()
     {
+        text.text = ""; // 清空输入
+        currentPassword.Clear();
         gameObject.SetActive(false);
     }
+
     private IEnumerator PasswordEnter()
     {
         float elt = 0f;
+        WwiseManager.ChangeBGM(WwiseEvents.Music_MusicBox, MusicboxAppearDuration * 4);
         while (elt < MusicboxAppearDuration)
         {
             elt += Time.deltaTime;
             yield return null;
         }
-        WwiseManager.StopAll();
-        //TODO:播放八音盒版本音乐
-        // WwiseManager.Play("");
         //TODO:如果有 展示八音盒描述文本 并把下一行删掉 ChangeSceneCallBack作为描述文本结束后的回调 如果没有 啥都不用干
 
         ChangeSceneCallBack();
@@ -103,7 +135,7 @@ public class PasswordUI : MonoBehaviour
             elt += Time.deltaTime;
             yield return null;
         }
-        SceneController.instance.LoadSceneDirect("Birthday");
+        SceneController.instance.LoadSceneWithLoading("Birthday");
         
     }
 }

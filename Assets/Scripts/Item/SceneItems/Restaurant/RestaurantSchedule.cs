@@ -14,8 +14,14 @@ public class RestaurantSchedule : HotspotSceneItem
         }
         else
         {
-            if(SceneManager.GetActiveScene().name != "Qi's Room") Hide();
+            if (SceneManager.GetActiveScene().name != "Qi's Room") Hide();
         }
+    }
+    
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.Page);
     }
     protected override void InitializeInteracts()
     {

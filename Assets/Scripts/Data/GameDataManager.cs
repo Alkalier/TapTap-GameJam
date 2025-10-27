@@ -13,6 +13,11 @@ public static class GameDataManager
     private static int _currentGameStage = 0;
     private static string _specialCameraName;
     private static int _currentConsumeAp;
+    public static float musicVolume = 100f;
+    public static float sfxVolume = 100f;
+    public static float allVolume = 100f;
+    public static bool isMusic = false;
+
 
     //TODO:存储_isVaseInPackage，_vaseState
     private static bool _isVaseInPackage = false;
