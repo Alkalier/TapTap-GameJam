@@ -82,8 +82,11 @@ public class RadioUI : MonoBehaviour
         CheckStationProximity();
         CheckTargetFrequencies();
     }
+
     void OnQuitButtonClicked()
     {
+        currentDecimal = 50;
+        currentInteger = 50;
         gameObject.SetActive(false);
         if (GameStateManager.Instance.GetCurrentGameState() != 2) return;
 
@@ -97,6 +100,7 @@ public class RadioUI : MonoBehaviour
             SceneController.instance.LoadSceneWithLoading("SpecialTalkingScene");
         }
     }
+
     // 整数旋钮变化回调
     void OnIntegerKnobChanged(int value)
     {
