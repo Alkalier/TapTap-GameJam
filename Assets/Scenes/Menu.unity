@@ -6649,6 +6649,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TaskUI
       objectReference: {fileID: 0}
+    - target: {fileID: 6742907890345439546, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8220764182165843927, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -6663,7 +6667,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8220764182165843927, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8220764182165843927, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_AnchorMin.x
@@ -6671,15 +6675,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8220764182165843927, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8220764182165843927, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 160
       objectReference: {fileID: 0}
     - target: {fileID: 8220764182165843927, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 8220764182165843927, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6711,11 +6715,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8220764182165843927, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 8220764182165843927, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -22.5
       objectReference: {fileID: 0}
     - target: {fileID: 8220764182165843927, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
