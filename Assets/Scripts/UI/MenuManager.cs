@@ -9,7 +9,7 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private Button StartButton;
     [SerializeField] private Button LoadButton;
     [SerializeField] private Button EndButton;
-    [SerializeField] private SaveLoadUI saveLoadUI;
+    [SerializeField] private Button SettingButton;
     [SerializeField] private Image Black;
     [SerializeField] private float blackImageFadeoutDuration;
     private ItemService itemService;
@@ -24,6 +24,7 @@ public class MenuManager : MonoBehaviour
         StartButton.onClick?.AddListener(StartGame);
         LoadButton.onClick?.AddListener(LoadGame);
         EndButton.onClick?.AddListener(EndGame);
+        SettingButton.onClick?.AddListener(OpeningSetting);
         Black.gameObject.SetActive(false);
         WwiseManager.SetVolume(WwiseSoundSwitch.TotalVolume, 100);
         WwiseManager.SetVolume(WwiseSoundSwitch.SFXVolume, 100);
@@ -63,7 +64,7 @@ public class MenuManager : MonoBehaviour
         StartButton.onClick?.RemoveAllListeners();
         LoadButton.onClick?.RemoveAllListeners();
         EndButton.onClick?.RemoveAllListeners();
-
+        EndButton.onClick?.RemoveAllListeners();
     }
     public void LoadGame()
     {
@@ -85,5 +86,10 @@ public class MenuManager : MonoBehaviour
     {
         WwiseManager.Play(WwiseEvents.ButtonClick);
         Application.Quit();
+    }
+
+    public void OpeningSetting()
+    {
+        GameContext.Instance.setUI.gameObject.SetActive(true);
     }
 }
