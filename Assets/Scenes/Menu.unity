@@ -3307,7 +3307,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ec5216d4b40aee4388d0cfd543474be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dialogFile: {fileID: 4900000, guid: 74ecb39795a5b544b8f8ca4fe82640d0, type: 3}
+  dialogFile: {fileID: 4900000, guid: 47a678d235976fc43adc8690925e8c56, type: 3}
   image: {fileID: 191566811}
   nameText: {fileID: 1153525096}
   dialogText: {fileID: 213412802}
@@ -3315,12 +3315,21 @@ MonoBehaviour:
   - name: "\u5C0F\u79BB"
     image:
     - {fileID: 21300000, guid: 24e75279d82d85c43881b1cdd89df6fe, type: 3}
+    - {fileID: 21300000, guid: 256b4ea2cafefb949ae0df50345cd194, type: 3}
+    - {fileID: 21300000, guid: 881ce7aa10036194599b0020e60b2332, type: 3}
+    - {fileID: 21300000, guid: dde8cc4e02834f74691dc4c5ebdda288, type: 3}
   - name: "\u5C0F\u9F50"
     image:
     - {fileID: 21300000, guid: e368e401e169d5b44abad149385e13f0, type: 3}
+    - {fileID: 21300000, guid: dfc02390a2dbc444c9838b308d10b664, type: 3}
+    - {fileID: 0}
+    - {fileID: 21300000, guid: 5083167c08111ac44a4fdf4d7390628b, type: 3}
   - name: "\u83AB\u50B2"
     image:
     - {fileID: 21300000, guid: 9d3486e8706a37046a15bc774e300218, type: 3}
+    - {fileID: 21300000, guid: ea60fd1405e1e154db1bf76f7d0f4222, type: 3}
+    - {fileID: 21300000, guid: d9af221a4f344234ca37d185868b8817, type: 3}
+    - {fileID: 21300000, guid: e8b6447574ff9db4c980e4222cd55cdc, type: 3}
   dialogUI: {fileID: 199522585}
   next: {fileID: 1452946486}
   optionButton: {fileID: 1790170750020570719, guid: 9f6dce32359c8fe4fbecf100d15ad204, type: 3}

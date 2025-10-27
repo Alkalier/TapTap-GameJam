@@ -12,7 +12,6 @@ public class XiaoQi : NormalSceneItem
 
     protected override void InitializeInteract()
     {
-        // TODO: dialog
-        OnInteract.AddListener(() => { });
+        OnInteract.AddListener(() => { GameContext.Instance.DiaLogManager.StartDialog(156, null, false); });
     }
 }
