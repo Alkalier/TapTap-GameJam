@@ -37,7 +37,7 @@ public class ClutterPile : NormalSceneItem
         if (flagService.IsReached("FLG_STAGE01_ATTIC_EVENT_MOAO") || !flagService.IsReached("FLG_STAGE01_ATTIC_CLUTTERPILE_CLICK")
             || !flagService.IsReached("FLG_STAGE01_ATTIC_PASSWORDBOX_CLICK") || !flagService.IsReached("FLG_STAGE01_ATTIC_WARDROBE_CLICK")) return;
         
-        GameContext.Instance.DiaLogManager.StartDialog(19, MoveToCorridor, true);
+        GameContext.Instance.DiaLogManager.StartDialog(20, MoveToCorridor, true);
 
         flagService.Reach("FLG_STAGE01_ATTIC_EVENT_MOAO");
     }
