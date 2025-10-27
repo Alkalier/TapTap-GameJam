@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 public class GameContext : MonoBehaviour
 {
@@ -26,6 +27,7 @@ public class GameContext : MonoBehaviour
     [SerializeField] private PackageUI packageUI;
     [SerializeField] public UIAP apUI;
     [SerializeField] public DiaLogManager DiaLogManager;
+    [SerializeField] public SetUI setUI;
     public FlagService FlagService { get; private set; }
     public CursorService CursorService{ get; private set; }
     public ItemService ItemService { get; private set; }
@@ -82,6 +84,10 @@ public class GameContext : MonoBehaviour
         {
             packageUI.gameObject.SetActive(true);
             packageUI.UpdateUI();
+        }
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            setUI.gameObject.SetActive(true);
         }
     }
 }
