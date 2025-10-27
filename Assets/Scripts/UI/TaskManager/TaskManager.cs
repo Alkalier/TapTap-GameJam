@@ -24,10 +24,10 @@ public class TaskManager : MonoBehaviour
         Init();
     }
 
-    void Start()
-    {
-        taskSystemUI.SetActive(false);
-    }
+    // void Start()
+    // {
+    //     taskSystemUI.SetActive(false);
+    // }
 
     public void SetTaskSystemActive() => taskSystemUI.SetActive(true);
     
