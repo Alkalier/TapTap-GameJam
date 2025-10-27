@@ -10,6 +10,7 @@ public class TaskUI : MonoBehaviour
 
     public void Clear()
     {
+        task.isCompleted = false;
         taskDescription.text = "";
         isTaskComplete.gameObject.SetActive(false);
         task = null;
