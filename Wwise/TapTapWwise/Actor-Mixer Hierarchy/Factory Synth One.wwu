@@ -2171,6 +2171,9 @@ Content provided by Vincent Gagnon
 							<ChildrenList>
 								<AudioFileSource Name="button on" ID="{CB25AF8B-1119-4B0A-9788-7DA88864C7A4}">
 									<PropertyList>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="0.0582158951784387"/>
+										<Property Name="TrimEnd" Type="Real64" Value="0.272941857368466"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
 												<Value>-15</Value>
@@ -2274,6 +2277,9 @@ Content provided by Vincent Gagnon
 							<ChildrenList>
 								<AudioFileSource Name="button click" ID="{85D2CF8F-B7B7-4CE2-96A5-1C71686A2D60}">
 									<PropertyList>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="0.0590935217389177"/>
+										<Property Name="TrimEnd" Type="Real64" Value="0.275282194863076"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
 												<Value>-15</Value>
@@ -2377,6 +2383,10 @@ Content provided by Vincent Gagnon
 							<ChildrenList>
 								<AudioFileSource Name="clue" ID="{F5C7181F-D4B5-4F2B-BFEB-FCE14679BE81}">
 									<PropertyList>
+										<Property Name="LoopBegin" Type="Real64" Value="0.104428208432202"/>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="0.0878146298179881"/>
+										<Property Name="TrimEnd" Type="Real64" Value="0.41949285492264"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
 												<Value>-18</Value>
@@ -9903,6 +9913,9 @@ Content provided by Vincent Gagnon
 							<ChildrenList>
 								<AudioFileSource Name="book" ID="{3BD7D7C4-F819-4058-ABBD-046612DC622A}">
 									<PropertyList>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="0.955746426167893"/>
+										<Property Name="TrimEnd" Type="Real64" Value="2.95752148749744"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
 												<Value>-13.2</Value>
@@ -10006,6 +10019,9 @@ Content provided by Vincent Gagnon
 							<ChildrenList>
 								<AudioFileSource Name="downstairs" ID="{BD1A6809-6729-4D64-BD0C-066D62C090C9}">
 									<PropertyList>
+										<Property Name="LoopBegin" Type="Real64" Value="0"/>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimEnd" Type="Real64" Value="6.21997814435695"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
 												<Value>-5.5</Value>
@@ -10109,6 +10125,9 @@ Content provided by Vincent Gagnon
 							<ChildrenList>
 								<AudioFileSource Name="sigh_woman" ID="{09B293FA-F5DB-4FC5-9636-4F63A7471877}">
 									<PropertyList>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="0.136118273338821"/>
+										<Property Name="TrimEnd" Type="Real64" Value="0.929902742573503"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
 												<Value>-6.2</Value>
@@ -10418,6 +10437,9 @@ Content provided by Vincent Gagnon
 							<ChildrenList>
 								<AudioFileSource Name="open door" ID="{EB7429ED-8C67-4FDB-BB0C-81C3FBBB08B4}">
 									<PropertyList>
+										<Property Name="LoopBegin" Type="Real64" Value="0"/>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimEnd" Type="Real64" Value="0.331310232958115"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
 												<Value>-16</Value>
@@ -10632,6 +10654,9 @@ Content provided by Vincent Gagnon
 							<ChildrenList>
 								<AudioFileSource Name="glass" ID="{2200ADBC-5E16-4475-8E80-EEC169195935}">
 									<PropertyList>
+										<Property Name="LoopBegin" Type="Real64" Value="0.0593734511673279"/>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="0.0593734511673279"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
 												<Value>-14</Value>
@@ -10838,6 +10863,9 @@ Content provided by Vincent Gagnon
 							<ChildrenList>
 								<AudioFileSource Name="sigh_man" ID="{9CA0053D-C1AC-4FCD-8854-919B45AD3904}">
 									<PropertyList>
+										<Property Name="LoopBegin" Type="Real64" Value="0.495780064588291"/>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="0.495780064588291"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
 												<Value>-11.6</Value>
@@ -10941,6 +10969,8 @@ Content provided by Vincent Gagnon
 							<ChildrenList>
 								<AudioFileSource Name="puffing" ID="{FF02A96A-431A-44A3-A752-EFF83490E8C3}">
 									<PropertyList>
+										<Property Name="LoopBegin" Type="Real64" Value="0"/>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
 												<Value>-2.7</Value>
@@ -11044,6 +11074,11 @@ Content provided by Vincent Gagnon
 							<ChildrenList>
 								<AudioFileSource Name="turn over" ID="{76457E03-1AD5-4B44-978F-E2EB0ADD3A6A}">
 									<PropertyList>
+										<Property Name="FadeOutDuration" Type="Real64" Value="0.0772449881436148"/>
+										<Property Name="LoopBegin" Type="Real64" Value="1.39040978658507"/>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="1.19300592799583"/>
+										<Property Name="TrimEnd" Type="Real64" Value="2.60487251204497"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
 												<Value>9.4</Value>
@@ -11250,6 +11285,9 @@ Content provided by Vincent Gagnon
 							<ChildrenList>
 								<AudioFileSource Name="footsteps_short" ID="{C41DD01E-7E11-42ED-9C33-77E33D27FAB1}">
 									<PropertyList>
+										<Property Name="LoopBegin" Type="Real64" Value="0"/>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimEnd" Type="Real64" Value="3.0790201293887"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
 												<Value>-24</Value>
@@ -17471,11 +17509,13 @@ Content provided by Vincent Gagnon
 								</Reference>
 							</ReferenceList>
 							<ChildrenList>
-								<AudioFileSource Name="daily music" ID="{BCAFD4C2-B39E-4FEB-85A1-10AC760FCE5A}">
+								<AudioFileSource Name="dailymusic" ID="{B002E97A-DE32-4F8F-A102-3844BB796ACA}">
 									<PropertyList>
-										<Property Name="FadeInDuration" Type="Real64" Value="6.9997086547735"/>
-										<Property Name="FadeOutDuration" Type="Real64" Value="1.15063703914085"/>
+										<Property Name="FadeInDuration" Type="Real64" Value="2.55680757538979"/>
+										<Property Name="FadeOutDuration" Type="Real64" Value="5.16919792415761"/>
 										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="1.0004899208047"/>
+										<Property Name="TrimEnd" Type="Real64" Value="54.7490347172283"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
 												<Value>-24</Value>
@@ -17483,9 +17523,9 @@ Content provided by Vincent Gagnon
 										</Property>
 									</PropertyList>
 									<Language>SFX</Language>
-									<AudioFile>daily music.wav</AudioFile>
+									<AudioFile>dailymusic.wav</AudioFile>
 									<MediaIDList>
-										<MediaID ID="747017731"/>
+										<MediaID ID="234326501"/>
 									</MediaIDList>
 								</AudioFileSource>
 							</ChildrenList>
@@ -17564,7 +17604,7 @@ Content provided by Vincent Gagnon
 								</ObjectList>
 							</ObjectLists>
 							<ActiveSourceList>
-								<ActiveSource Name="daily music" ID="{BCAFD4C2-B39E-4FEB-85A1-10AC760FCE5A}" Platform="Linked"/>
+								<ActiveSource Name="dailymusic" ID="{B002E97A-DE32-4F8F-A102-3844BB796ACA}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 						<Sound Name="warm" ID="{70F23D52-CB81-49F6-8845-013D2115E1D0}" ShortID="1056695643">
@@ -17587,7 +17627,7 @@ Content provided by Vincent Gagnon
 										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
-												<Value>-20</Value>
+												<Value>-22</Value>
 											</ValueList>
 										</Property>
 									</PropertyList>
@@ -17674,6 +17714,223 @@ Content provided by Vincent Gagnon
 							</ObjectLists>
 							<ActiveSourceList>
 								<ActiveSource Name="warm emotion music" ID="{56B68177-BF45-43E3-9F95-B16D23B0D4B2}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="dailymusic_musicbox" ID="{1B35328B-B0DA-4AA4-882A-FEC623F49A62}" ShortID="817579885">
+							<PropertyList>
+								<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{41FBDBBC-0CB3-4E4F-8AAD-AE23F6A62BB8}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{DE43FD8C-AF11-477D-B5E6-92B4CE1095E1}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="music_daliy_musicbox" ID="{D6A087E2-8553-4BCA-A2F5-5B8472C91576}">
+									<PropertyList>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="2.02320214738819"/>
+										<Property Name="VolumeOffset" Type="Real64">
+											<ValueList>
+												<Value>-18</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>music.daliy.musicbox.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="468388055"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{28D3B086-0A39-4DAA-9831-0A9CAD718A3A}" ShortID="821426565">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_all" ID="{47F0492B-9AC5-4814-B91E-3483908A4BCA}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{D033AACB-A7A4-492F-AAB2-EEEAB700E203}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{E7C1B701-8157-484D-9C7D-EA22DCE19766}" ShortID="67888931">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_music" ID="{B814F69C-EC99-49B0-B789-CCF4B094AB8F}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{6C71977B-AD99-4170-9DDB-B5D10B36BF79}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+							<ActiveSourceList>
+								<ActiveSource Name="music_daliy_musicbox" ID="{D6A087E2-8553-4BCA-A2F5-5B8472C91576}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="daily_broken" ID="{BD6FA749-9156-4C77-AE64-0713F55E1572}" ShortID="546463696">
+							<PropertyList>
+								<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{41FBDBBC-0CB3-4E4F-8AAD-AE23F6A62BB8}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{DE43FD8C-AF11-477D-B5E6-92B4CE1095E1}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="broken" ID="{4EB07303-F305-4BE1-BF38-FCF87F047C48}">
+									<PropertyList>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="1.57360431776803"/>
+										<Property Name="TrimEnd" Type="Real64" Value="94.022854609361"/>
+										<Property Name="VolumeOffset" Type="Real64">
+											<ValueList>
+												<Value>-5</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>broken.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="617278768"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{F9D8B2AA-052E-4584-8A26-A77A2FF3830C}" ShortID="916254324">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_all" ID="{47F0492B-9AC5-4814-B91E-3483908A4BCA}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{530E2495-A000-4CFA-AF0B-A4F84E656003}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{03337708-2282-47F8-9807-05F8E70A7652}" ShortID="1050126414">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_music" ID="{B814F69C-EC99-49B0-B789-CCF4B094AB8F}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{5D96E96D-EE6D-4C65-80C2-370CFE4A26E9}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+							<ActiveSourceList>
+								<ActiveSource Name="broken" ID="{4EB07303-F305-4BE1-BF38-FCF87F047C48}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 					</ChildrenList>
