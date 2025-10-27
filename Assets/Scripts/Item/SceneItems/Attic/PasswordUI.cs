@@ -104,6 +104,8 @@ public class PasswordUI : MonoBehaviour
     
     public void OnBackgroundClick()
     {
+        text.text = ""; // 清空输入
+        currentPassword.Clear();
         gameObject.SetActive(false);
     }
 
