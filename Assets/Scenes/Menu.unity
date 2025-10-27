@@ -2422,9 +2422,9 @@ MonoBehaviour:
     isCompleted: 0
     flag: {fileID: 11400000, guid: e4750b906c4c85849902a01c39106217, type: 2}
     nextTaskIndex: 4
-  - taskDescription: "\u628A\u82B1\u74F6\u6446\u653E\u5230\u4E0B\u4E00\u4E2A\u623F\u95F4\u7684\u6B63\u786E\u4F4D\u7F6E"
+  - taskDescription: "\u5C06\u82B1\u74F6\u5E26\u5230\u4E0B\u4E00\u4E2A\u623F\u95F4"
     isCompleted: 0
-    flag: {fileID: 11400000, guid: 77147ae292b24af498c805801f7777f1, type: 2}
+    flag: {fileID: 11400000, guid: 0bf831ad81985da409a4291a6f2b3be9, type: 2}
     nextTaskIndex: 7
   - taskDescription: 
     isCompleted: 0
@@ -2446,13 +2446,25 @@ MonoBehaviour:
     isCompleted: 0
     flag: {fileID: 11400000, guid: 6ce0c57885953914fa7d0857541914da, type: 2}
     nextTaskIndex: -1
-  - taskDescription: "\u518D\u53BB\u770B\u4E00\u770B\u5979\u7684\u7167\u7247"
+  - taskDescription: "\u5C06\u82B1\u74F6\u5E26*(\u4E0B\u4E00\u4E2A*(\u95F4"
     isCompleted: 0
-    flag: {fileID: 11400000, guid: 6ce0c57885953914fa7d0857541914da, type: 2}
-    nextTaskIndex: -1
-  - taskDescription: "\u7FFB\u627E\u83AB\u50B2\u7684\u67DC\u5B50"
+    flag: {fileID: 11400000, guid: 9e1b35fdb2406ca40a8ab05be4b40094, type: 2}
+    nextTaskIndex: 8
+  - taskDescription: " ()\u82B1\u860B^&\u5230\u4E0B@#\u623F~`@"
     isCompleted: 0
-    flag: {fileID: 11400000, guid: 6ce0c57885953914fa7d0857541914da, type: 2}
+    flag: {fileID: 11400000, guid: f5de469ffbafa3e459171e91e6f3fca4, type: 2}
+    nextTaskIndex: 9
+  - taskDescription: "\u6536\u542C\u5E7F\u64AD"
+    isCompleted: 0
+    flag: {fileID: 11400000, guid: 6b76125de60b60a49b2e6dd7d4b4f1fe, type: 2}
+    nextTaskIndex: 10
+  - taskDescription: "\u518D\u53BB\u770B\u770B\u5979\u7684\u7167\u7247"
+    isCompleted: 0
+    flag: {fileID: 11400000, guid: 3dd07c8be51486b44962dbca7418a381, type: 2}
+    nextTaskIndex: 11
+  - taskDescription: "\u770B\u770B\u83AB\u5FF5\u7684\u67DC\u5B50"
+    isCompleted: 0
+    flag: {fileID: 11400000, guid: 40bb1f0661cde0b429e0927e8cb8c502, type: 2}
     nextTaskIndex: -1
 --- !u!4 &766544177
 Transform:
@@ -6320,7 +6332,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2122573512
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6659,15 +6671,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8220764182165843927, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8220764182165843927, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 160
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8220764182165843927, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 45
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8220764182165843927, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6699,11 +6711,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8220764182165843927, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 80
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8220764182165843927, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -22.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8220764182165843927, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
