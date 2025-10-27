@@ -56,9 +56,7 @@ public class BirthdayManager : MonoBehaviour
             elt += Time.deltaTime;
             yield return null;
         }
-        //TODO:播放对话 对话结束回调：AfterBlack 删掉下面的AfterBlack
-        AfterBlack();
-        // GameContext.Instance.DiaLogManager.StartDialog();
+        GameContext.Instance.DiaLogManager.StartDialog(189, AfterBlack, true);
         
         elt = 0f;
         while (elt < BlowCooldownDuration)

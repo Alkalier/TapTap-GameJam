@@ -98,10 +98,21 @@ public class DiaLogManager : MonoBehaviour
     public void UpdateImage(string _name, string emotion = null)
     {
         int emotionIndex = 0;
-        // switch (emotion)
-        // {
-        //     case ""
-        // }
+        switch (emotion)
+        {
+            case "无表情":
+                emotionIndex = 0;
+                break;
+            case "笑" :
+                emotionIndex = 1;
+                break;
+            case "愤怒" :
+                emotionIndex = 2;
+                break;
+            case "担心" :
+                emotionIndex = 3;
+                break;
+        }
         if (imageDic.TryGetValue(_name, out List<Sprite> sprites))
         {
             image.sprite = sprites[emotionIndex];
@@ -246,7 +257,7 @@ public class DiaLogManager : MonoBehaviour
             SetTextSpeed(cells[5]);
             SetCorruptionRate(cells[6]);
             UpdateText(cells[2], cells[3]);
-            UpdateImage(cells[2]);
+            UpdateImage(cells[2], cells[7]);
             dialogIndex = int.Parse(cells[4]);
             onNextCallBack?.Invoke();
             next.gameObject.SetActive(true);
