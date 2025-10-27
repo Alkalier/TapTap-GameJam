@@ -85,6 +85,17 @@ public class RadioUI : MonoBehaviour
     void OnQuitButtonClicked()
     {
         gameObject.SetActive(false);
+        if (GameStateManager.Instance.GetCurrentGameState() != 2) return;
+
+        if (flagService.IsReached("FLG_STAGE02_RADIO_BROADCAST_SECOND")
+            && flagService.IsReached("FLG_STAGE02_STUDY_PHOTO_REVIEW")
+            && flagService.IsReached("FLG_STAGE02_AO_RECORD_RETRIEVED"))
+        {
+            GameStateManager.Instance.SetCurrentGameState(3);
+            flagService.Reach("FLG_STAGE02_REQUIRED_SET_COMPLETE");
+            TaskManager.Instance.UpdateTaskTextWithClear();
+            SceneController.instance.LoadSceneWithLoading("SpecialTalkingScene");
+        }
     }
     // 整数旋钮变化回调
     void OnIntegerKnobChanged(int value)

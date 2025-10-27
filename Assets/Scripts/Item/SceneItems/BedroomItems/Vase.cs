@@ -21,6 +21,7 @@ public class Vase : HotspotSceneItem
                         canvasGroup = GetComponent<CanvasGroup>();
                         canvasGroup.alpha = 0;
                         canvasGroup.interactable = false;
+                        isInteractable = false;
                     }
                     break;
                 case 2:
@@ -30,6 +31,7 @@ public class Vase : HotspotSceneItem
                         canvasGroup = GetComponent<CanvasGroup>();
                         canvasGroup.alpha = 0;
                         canvasGroup.interactable = false;
+                        isInteractable = false;
                     }
                     break;
                 case 3:
@@ -39,6 +41,7 @@ public class Vase : HotspotSceneItem
                         canvasGroup = GetComponent<CanvasGroup>();
                         canvasGroup.alpha = 0;
                         canvasGroup.interactable = false;
+                        isInteractable = false;
                     }
                     break;
                 case 4:
@@ -48,6 +51,7 @@ public class Vase : HotspotSceneItem
                         canvasGroup = GetComponent<CanvasGroup>();
                         canvasGroup.alpha = 0;
                         canvasGroup.interactable = false;
+                        isInteractable = false;
                     }
                     break;
                 case 5:
@@ -57,6 +61,7 @@ public class Vase : HotspotSceneItem
                         canvasGroup = GetComponent<CanvasGroup>();
                         canvasGroup.alpha = 0;
                         canvasGroup.interactable = false;
+                        isInteractable = false;
                     }
                     break;
             }

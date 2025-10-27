@@ -9,6 +9,7 @@ public class Paper3 : HotspotSceneItem
     {
         OnInteracts.Add(new UnityEvent());
         OnInteracts[0].AddListener(FirstStage);
+        gameObject.SetActive(false);
     }
     protected override void InitializeInteracts()
     {
