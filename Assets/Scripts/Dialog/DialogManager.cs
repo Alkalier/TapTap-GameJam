@@ -148,7 +148,6 @@ public class DiaLogManager : MonoBehaviour
         dialogIndex = _id;
         // ReadText(_textAsset);
         onDialogEndCallback = onDialogEnd;
-        image.gameObject.SetActive(true);
         nameText.gameObject.SetActive(true);
         if (isFadeIn)
         {
@@ -167,7 +166,6 @@ public class DiaLogManager : MonoBehaviour
         // ReadText(_textAsset);
         onDialogEndCallback = onDialogEnd;
         onNextCallBack = OnNext;
-        image.gameObject.SetActive(true);
         nameText.gameObject.SetActive(true);
         if (isFadeIn)
         {
@@ -254,11 +252,19 @@ public class DiaLogManager : MonoBehaviour
         string[] cells = dialogRows[dialogIndex].Split(',');
         if (cells[0] == "#" && int.Parse(cells[1]) == dialogIndex)
         {
-            SetTextSpeed(cells[5]);
-            SetCorruptionRate(cells[6]);
-            UpdateText(cells[2], cells[3]);
-            UpdateImage(cells[2], cells[7]);
-            dialogIndex = int.Parse(cells[4]);
+            SetTextSpeed(cells[6]);
+            SetCorruptionRate(cells[7]);
+            UpdateText(cells[2], cells[4]);
+            if (cells[3] != "无")
+            {
+                image.gameObject.SetActive(true);
+                UpdateImage(cells[3], cells[8]);
+            }
+            else
+            {
+                image.gameObject.SetActive(false);
+            }
+            dialogIndex = int.Parse(cells[5]);
             onNextCallBack?.Invoke();
             next.gameObject.SetActive(true);
         }
