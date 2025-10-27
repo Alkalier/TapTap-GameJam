@@ -55,6 +55,10 @@ public abstract class PackageItem : Item
         //TODO:调用UI接口，关闭物品介绍
         PackageUI.Instance.packageItemText.gameObject.SetActive(false);
 
+    }    
+    public override void ResetItem()
+    {
+        
     }
     public override void OnPointerDown(PointerEventData eventData)
     {

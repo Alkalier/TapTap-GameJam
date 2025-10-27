@@ -20,6 +20,7 @@ public class Stage3Manager : MonoBehaviour
     [SerializeField] private float photoFadeInDuration = 0.2f;
     [SerializeField] private Image photoWhiteImage;
     private FlagService flagService;
+    private PackageService packageService;
     private void Start()
     {
         cheersButtonUI.gameObject.SetActive(false);
@@ -35,6 +36,7 @@ public class Stage3Manager : MonoBehaviour
 
         GameContext.Instance.DiaLogManager.DisplayText("大家", "好久不见！", EnterCheers);
         photoButton?.onClick.AddListener(OnPhotoButtonDown);
+        packageService = GameContext.Instance.PackageService;
     }
 
     private void EnterCheers()
@@ -58,6 +60,8 @@ public class Stage3Manager : MonoBehaviour
     public void OnPhotoButtonDown()
     {
         DOTweenUIUtility.UI_FadeIn(photoWhiteImage.gameObject, photoFadeInDuration);
+        WwiseManager.PlaySfxOnly(WwiseEvents.Kacha);
+        WwiseManager.ChangeBGM(WwiseEvents.Music_Broken, photoFadeInDuration * 3);
         Debug.Log("第三阶段完成 后面等下DLC");
         StartCoroutine(StageComplete());
     }   
@@ -69,6 +73,7 @@ public class Stage3Manager : MonoBehaviour
             elapsedTime += Time.deltaTime;
             yield return null;
         }
+        packageService.AddItem("ITEM_PHOTO_PARTY");
         flagService.Reach("FLG_STAGE03_COMPLETED");
         //这里不需要异步场景加载
         SceneController.instance.LoadSceneDirect("Monian's Room");

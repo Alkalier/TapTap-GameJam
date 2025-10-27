@@ -26,6 +26,11 @@ public class QiComputer : HotspotSceneItem
             paper.SetActive(true);
         }
     }
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.Computer);
+    }
     private void FirstStage()
     {
         _interactCount++;

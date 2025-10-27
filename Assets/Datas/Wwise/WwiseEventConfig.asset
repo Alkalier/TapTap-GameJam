@@ -36,10 +36,26 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: e313ae0ca3a465f4db711070baad9f91, type: 2}
+  Candle:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: cb292e915e704af4b9da06b9a170584f, type: 2}
+  Computer:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 9f23bb43cdd987b4482cac0b2d55f183, type: 2}
   CrySound:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: 8d3a202a4914af24b8c3c449a877d144, type: 2}
+  Decode:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 6ab800aa009213d4c837a88263f0c936, type: 2}
+  Doll:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 51b7713ed7d5c7e42a01b431327224b5, type: 2}
   DoorLocked:
     idInternal: 0
     valueGuidInternal: 
@@ -48,26 +64,66 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: 9e27e4c03d8266a448c37f473dddbd94, type: 2}
+  Footsteps_Long:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 532c86ce632151e49bb3ba85e2b7fd51, type: 2}
+  Footsteps_Short:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: c2fdb5940497fa3479b590a99054708b, type: 2}
   Glass:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: 7af615e70bc79be4b8651c99c94391df, type: 2}
+  Kacha:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 3d4e731d5119e8843b87325d566ad858, type: 2}
+  Key:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 1f2d16fa1c875e44fb9b40e1fe251624, type: 2}
   OpenDoor:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: 4387c0295c86fce4f9977a95cbbd3801, type: 2}
+  Page:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: d623ddfa7c1df4845b536bade731b7fc, type: 2}
+  Pagesoft:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 9af9235c36f6f1e43912705fc4a19c82, type: 2}
   People:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: 157ebb20018239843b3c4bc948684e94, type: 2}
+  Puffing:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 426faaba1006ecc4faae0e21ec453ba6, type: 2}
   Radio:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: aeacb6f936a12df4f90b51104330d301, type: 2}
+  Refrigerator:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 20240fc9e4662b649b6729705d6d1cd2, type: 2}
+  Rummuge:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: b4ec7b9c930424f45945a8657bd5bccd, type: 2}
   Score_down:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: 5a65459bc0ec0294a881a121180a7ff2, type: 2}
+  SignMan:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 6baff0412f6a3394d88d7f716a49cd8c, type: 2}
   SignWoman:
     idInternal: 0
     valueGuidInternal: 
@@ -76,3 +132,43 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: 5ec63fda60850c44684bfc6ad85289a5, type: 2}
+  Text:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: a6063f7a5f38d5b4fad85485afb143f8, type: 2}
+  Turnover:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: ff6bad2e38cb2484cb2b8d91a476507c, type: 2}
+  VaseDown:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 88b8053bd40e06c4b8467aeb1d1598fe, type: 2}
+  VaseUp:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 959ed2a98ee1d904d98a5329b4fc7230, type: 2}
+  WindowSlap:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: e1bf87097b24f5343aa579b1754251ac, type: 2}
+  WoodOpen:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 592d46326af1e704694948418f6538ff, type: 2}
+  Music_Broken:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 19bc7c2054cf86042a2d2ff802cd3981, type: 2}
+  Music_Daily:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 73ac8b441bfd5a347a6be6e73ffccfaa, type: 2}
+  Music_MusicBox:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: a0ce7a147df3fda4d962f39aacf86ab7, type: 2}
+  Music_Warm:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: dd54e8567b7e824488cc903a11429097, type: 2}

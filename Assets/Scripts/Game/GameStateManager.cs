@@ -59,7 +59,6 @@ public class GameStateManager : MonoBehaviour
         if (GameDataManager.GetCurrentAp() != 0) return;
 
         SaveLoadService.LoadStageSave(_currentGameState);
-        WwiseManager.StopAll();
         GameDataManager.SetCurrentAp(GameDataManager.GetMaxAp());
         Debug.Log($"当前阶段{_currentGameState}");
     }

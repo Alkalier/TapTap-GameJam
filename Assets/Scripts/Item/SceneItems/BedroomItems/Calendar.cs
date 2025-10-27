@@ -20,6 +20,11 @@ public class Calendar : HotspotSceneItem
             isInteractable = false;
         }
     }
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.Page);
+    }
 
     protected override void InitializeState()
     {

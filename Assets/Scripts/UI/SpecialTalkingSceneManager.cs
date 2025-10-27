@@ -55,5 +55,6 @@ public class SpecialTalkingScene : MonoBehaviour
         blackPanel.SetActive(true);
         SceneController.instance.LoadSceneWithLoading("Stage3");
         flagService.Reach("FLG_STAGE02_COMPLETED");
+        WwiseManager.ChangeBGM(WwiseEvents.Music_Warm,4);
     }
 }

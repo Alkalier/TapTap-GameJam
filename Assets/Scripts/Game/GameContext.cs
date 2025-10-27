@@ -45,6 +45,7 @@ public class GameContext : MonoBehaviour
         InitItemService();
         InitPackageService();
         InitWwiseEvents();
+        WwiseManager.Init();
     }
     // 初始化FlagService
     private void InitFlagService()

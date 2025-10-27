@@ -128,6 +128,11 @@ public abstract class HotspotPackageItem : PackageItem
         public bool consumeOnUse;
         public int consumeAp = 1;
     }
+    public override void ResetItem()
+    {
+        base.ResetItem();
+        currentState = 0;
+    }
 
     protected override void DisplayItemText()
     {

@@ -20,6 +20,11 @@ public class QiOldNoteBook : HotspotSceneItem
             if(SceneManager.GetActiveScene().name != "Li's Room") Hide();
         }
     }
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.Book);
+    }
     protected override void InitializeInteracts()
     {
         OnInteracts.Add(new UnityEvent());

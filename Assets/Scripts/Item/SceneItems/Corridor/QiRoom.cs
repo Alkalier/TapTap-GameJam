@@ -24,6 +24,6 @@ public class QiRoom : NormalSceneItem
     private void ChangeToQi()
     {
         SceneController.instance.LoadSceneWithLoading("Qi's Room");
-        WwiseManager.Play(WwiseEvents.OpenDoor);
+        WwiseManager.PlaySfxOnly(WwiseEvents.OpenDoor);
     }
 }

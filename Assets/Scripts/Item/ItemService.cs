@@ -86,5 +86,15 @@ public class ItemService
         }
         return _packageItemMap[item.itemId];
     }
-
+    public void ReloadItems()
+    {
+        foreach (var item in _packageItemMap)
+        {
+            item.Value.ResetItem();
+        }
+        foreach(var item in _sceneItemMap)
+        {
+            item.Value.ResetItem();
+        }
+    }
 }

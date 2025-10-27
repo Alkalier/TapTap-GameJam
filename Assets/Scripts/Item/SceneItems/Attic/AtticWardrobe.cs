@@ -16,7 +16,13 @@ public class AtticWardrobe : HotspotSceneItem
         {
             if (SceneManager.GetActiveScene().name != "Monian's Room") Hide();
         }
-        
+
+    }
+    
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.WoodOpen);
     }
     protected override void InitializeInteracts()
     {

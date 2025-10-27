@@ -14,6 +14,11 @@ public class Paper3 : HotspotSceneItem
     {
 
     }
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.Pagesoft);
+    }
     private void FirstStage()
     {
         if (!isPickable) return;

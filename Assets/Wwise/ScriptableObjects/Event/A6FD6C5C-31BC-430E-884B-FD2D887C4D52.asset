@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ee5cb479ce3f5745b1b6ebfc9311214, type: 3}
+  m_Name: A6FD6C5C-31BC-430E-884B-FD2D887C4D52
+  m_EditorClassIdentifier: 
+  objectName: music_daily
+  id: 819319636
+  guid: A6FD6C5C-31BC-430E-884B-FD2D887C4D52
+  IsInUserDefinedSoundBank: 1

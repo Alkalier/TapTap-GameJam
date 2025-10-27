@@ -14,6 +14,11 @@ public class StudyWardrobe : HotspotSceneItem
         OnInteracts[1].AddListener(SecondState);
         OnInteracts[2].AddListener(ThirdState);
     }
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.WoodOpen);
+    }
     private void FirstState()
     {
         //TODO:若未进入一阶段补充阶段 无法转到物品二阶段

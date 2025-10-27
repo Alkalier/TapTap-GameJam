@@ -16,7 +16,11 @@ public class ClutterPile : NormalSceneItem
             isInteractable = false;
         }
     }
-    
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.Rummuge);
+    }
     protected override void InitState()
     {
         base.InitState();

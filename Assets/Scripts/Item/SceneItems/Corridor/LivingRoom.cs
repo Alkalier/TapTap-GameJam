@@ -24,6 +24,6 @@ public class LivingRoom : NormalSceneItem
     private void ChangeToLivingRoom()
     {
         SpecialCameraManager.instance.ChangeCameraWithBlurEffect("客厅");
-        WwiseManager.Play(WwiseEvents.DownStairs);
+        WwiseManager.PlaySfxOnly(WwiseEvents.DownStairs);
     }
 }

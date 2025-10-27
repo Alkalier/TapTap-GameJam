@@ -18,5 +18,6 @@ public abstract class Item : MonoBehaviour,IPointerEnterHandler,IPointerExitHand
     /// </summary>
     /// <returns></returns>
     public abstract bool Use();
+    public abstract void ResetItem();
 
 }

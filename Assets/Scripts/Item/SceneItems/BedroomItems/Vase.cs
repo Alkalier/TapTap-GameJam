@@ -142,6 +142,7 @@ public class Vase : HotspotSceneItem
             GameDataManager.SetVaseInPackage(true);
             isDisplayText = true;
             isInteractable = false;
+            WwiseManager.PlaySfxOnly(WwiseEvents.VaseUp);
         }
         else
         {
@@ -149,6 +150,7 @@ public class Vase : HotspotSceneItem
             Debug.Log("放下花瓶！");
             GameDataManager.SetVaseInPackage(false);
             isDisplayText = false;
+            WwiseManager.PlaySfxOnly(WwiseEvents.VaseDown);
             
         }
     }

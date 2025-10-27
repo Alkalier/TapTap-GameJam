@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ee5cb479ce3f5745b1b6ebfc9311214, type: 3}
+  m_Name: 4E01B059-C58D-4CD3-99C4-9F15432730CF
+  m_EditorClassIdentifier: 
+  objectName: decode
+  id: 2802704915
+  guid: 4E01B059-C58D-4CD3-99C4-9F15432730CF
+  IsInUserDefinedSoundBank: 1

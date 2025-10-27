@@ -11,6 +11,11 @@ public class Refrigerator : HotspotSceneItem
         OnInteracts[0].AddListener(FirstStage);
         OnInteracts[1].AddListener(SecondStage);
     }
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.Refrigerator);
+    }
     private void FirstStage()
     {
         

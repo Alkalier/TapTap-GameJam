@@ -27,6 +27,12 @@ public class HangingPainting : HotspotSceneItem
             paper.SetActive(true);
         }
     }
+    
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.Pagesoft);
+    }
     private void FirstStage()
     {
         _interactCount++;

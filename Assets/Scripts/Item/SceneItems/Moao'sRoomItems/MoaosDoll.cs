@@ -18,6 +18,11 @@ public class MoaosDoll : NormalSceneItem
             if(SceneManager.GetActiveScene().name != "Li's Room") Hide();
         }
     }
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.Doll);
+    }
     protected override void InitializeInteract()
     {
         OnInteract.AddListener(() => { });

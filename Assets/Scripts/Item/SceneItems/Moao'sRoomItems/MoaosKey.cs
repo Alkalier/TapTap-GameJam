@@ -13,6 +13,11 @@ public class MoaosKey : NormalSceneItem
         }
         OnInteract.AddListener(PickUpKey);
     }
+    public override void Interact()
+    {
+        base.Interact();
+        WwiseManager.PlaySfxOnly(WwiseEvents.Key);
+    }
     private void PickUpKey()
     {
         flagService.Reach("FLG_STAGE01_AO_KEY_PICKED");

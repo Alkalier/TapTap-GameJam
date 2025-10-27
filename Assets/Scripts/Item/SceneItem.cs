@@ -157,7 +157,10 @@ public abstract class SceneItem : Item
         canvasGroup.interactable = false;
     }
     public UnityEvent OnPickup;
-
+    public override void ResetItem()
+    {
+        
+    }
     protected abstract void UpdateState();
     public abstract void Interact();
     protected abstract void Init();
