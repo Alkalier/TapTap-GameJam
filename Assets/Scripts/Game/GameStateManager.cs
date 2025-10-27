@@ -50,7 +50,7 @@ public class GameStateManager : MonoBehaviour
     private void StateSave1()
     {
         if (_currentGameState != 1 || flagService.IsReached("FLG_STAGE01_AUTOSAVE_AP3") || GameDataManager.GetCurrentAp() != 3) return;
-        //TODO: 播放小离事件
+        GameContext.Instance.DiaLogManager.StartDialog(61, null, true);
         SaveLoadService.AutoSave("朋友请喝茶");
         flagService.Reach("FLG_STAGE01_AUTOSAVE_AP3");
     }
