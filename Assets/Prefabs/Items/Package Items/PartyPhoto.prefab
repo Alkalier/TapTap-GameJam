@@ -89,11 +89,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemData: {fileID: 11400000, guid: 2ee5f9d4231e3e94fa0836d6e93dc156, type: 2}
-  stackSize: 1
   canUse: 1
-  consumeOnUse: 0
   examineTime: 1.5
   cursorType: 0
   hoverTime: 0
-  useStates: []
+  useStates:
+  - examineText: 
+    successText: 
+    failureText: 
+    useFlagCondition: []
+    consumeOnUse: 0
+    consumeAp: 0
   flagConditions: []

@@ -63,7 +63,7 @@ public class Stage3Manager : MonoBehaviour
         DOTweenUIUtility.UI_FadeIn(photoWhiteImage.gameObject, photoFadeInDuration);
         WwiseManager.PlaySfxOnly(WwiseEvents.Kacha);
         WwiseManager.ChangeBGM(WwiseEvents.Music_Broken, photoFadeInDuration * 3);
-        Debug.Log("第三阶段完成 后面等下DLC");
+        flagService.Reach("FLG_STAGE03_COMPLETED");
         StartCoroutine(StageComplete());
     }   
     private IEnumerator StageComplete()
@@ -75,7 +75,6 @@ public class Stage3Manager : MonoBehaviour
             yield return null;
         }
         packageService.AddItem("ITEM_PHOTO_PARTY");
-        flagService.Reach("FLG_STAGE03_COMPLETED");
         //这里不需要异步场景加载
         SceneController.instance.LoadSceneDirect("Monian's Room");
     }

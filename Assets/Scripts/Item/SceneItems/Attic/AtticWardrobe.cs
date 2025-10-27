@@ -48,10 +48,9 @@ public class AtticWardrobe : HotspotSceneItem
     }
     private void FirstStage()
     {
-        flagService.Reach("FLG_STAGE01_ATTIC_SUIT_OBTAINED");
         flagService.Reach("FLG_STAGE01_ATTIC_WARDROBE_CLICK");
         //TODO:衣服到背包中
-
+        packageService.AddItem("ITEM_SUIT_ATTIC");
     }
     private void SecondStage()
     {
@@ -66,6 +65,9 @@ public class AtticWardrobe : HotspotSceneItem
     {
         if (!(GameDataManager.GetCurrentAp() >= ConsumeAps[currentState])) return;
         GameContext.Instance.DiaLogManager.DisplayItemText(examineText[currentState], MoaoInAttic);
+        
+        if(!flagService.IsReached("FLG_STAGE01_ATTIC_SUIT_OBTAINED"))
+            flagService.Reach("FLG_STAGE01_ATTIC_SUIT_OBTAINED");
     }
     
     private void MoaoInAttic()

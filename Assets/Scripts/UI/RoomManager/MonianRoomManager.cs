@@ -32,14 +32,13 @@ public class MonianRoomManager : MonoBehaviour
             flagService.Reach("FLG_STAGE01_FIRST_BEDROOM");
         }
 
-        else if (flagService.IsReached("FLG_STAGE02_COMPLETED") && !flagService.IsReached("FLG_STAGE02_FIRST_BEDROOM"))
+        else if (flagService.IsReached("FLG_STAGE01_COMPLETED") && !flagService.IsReached("FLG_STAGE02_FIRST_BEDROOM"))
         {
             SaveLoadService.StageSave(GameStateManager.Instance.GetCurrentGameState(), "二阶段存档");
 
             flagService.Reach("FLG_STAGE02_FIRST_BEDROOM");
             GameContext.Instance.DiaLogManager.DisplayText("我", "不知道为什么还是没能出去……好奇怪，这是哪？");
             GameContext.Instance.apUI.gameObject.SetActive(true);
-            flagService.Reach("FLG_STAGE02_FIRST_BEDROOM");
         }
         
         else if (flagService.IsReached("FLG_STAGE03_COMPLETED") && !flagService.IsReached("FLG_STAGE04_FIRST_BEDROOM"))
