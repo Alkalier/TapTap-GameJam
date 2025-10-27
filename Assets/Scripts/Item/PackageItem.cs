@@ -43,7 +43,6 @@ public abstract class PackageItem : Item
         isHovering = true;
         lastCursorType = cursorService.GetCursorType();
         cursorService.SetCursor(cursorType);
-        DisplayItemText();
     }
     public override void OnPointerExit(PointerEventData eventData)
     {
@@ -52,8 +51,6 @@ public abstract class PackageItem : Item
         isExaming = false;
         GameDataManager.SetCurrentItemID("");
         cursorService.SetCursor(lastCursorType);
-        //TODO:调用UI接口，关闭物品介绍
-        PackageUI.Instance.packageItemText.gameObject.SetActive(false);
 
     }
     public override void OnPointerDown(PointerEventData eventData)
@@ -61,18 +58,7 @@ public abstract class PackageItem : Item
         if (canUse)
         {
             GameDataManager.SetCurrentItemID(itemId);
-            //TODO:显示使用UI
-            Button button = PackageUI.Instance.itemUseButton;
-            button.transform.position = transform.position + new Vector3(100, 0, 0);
-            //绑定按钮事件
-            button.onClick.AddListener(delegate
-            {
-                GameContext.Instance.ItemService.GetPackageItem(GameDataManager.GetCurrentItemID()).Use();
-            }
-            );
-            button.gameObject.SetActive(true);
-
-
+            DisplayItemText();
             // TODO:测试用 后期删掉
             // Use();
         }

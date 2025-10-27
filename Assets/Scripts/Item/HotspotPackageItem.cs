@@ -131,9 +131,7 @@ public abstract class HotspotPackageItem : PackageItem
 
     protected override void DisplayItemText()
     {
-        PackageUI.Instance.packageItemText.text = useStates[currentState].examineText;
-        PackageUI.Instance.packageItemText.transform.position = transform.position + new Vector3(0, 25, 0);
-        PackageUI.Instance.packageItemText.gameObject.SetActive(true);
+        GameContext.Instance.DiaLogManager.DisplayItemText(useStates[currentState].examineText);
     }
     
     protected abstract void InitializeUses();
