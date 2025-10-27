@@ -24,6 +24,7 @@ public class GameContext : MonoBehaviour
     [SerializeField] private WwiseEventConfig eventConfig;
     [Header("UI配置")]
     [SerializeField] private PackageUI packageUI;
+    [SerializeField] public UIAP apUI;
     [SerializeField] public DiaLogManager DiaLogManager;
     public FlagService FlagService { get; private set; }
     public CursorService CursorService{ get; private set; }
