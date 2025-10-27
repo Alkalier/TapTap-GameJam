@@ -124,6 +124,7 @@ public static class SaveLoadService
     {
         string saveId = _saveId.ToString();
         string filePath = Path.Combine(saveConfig.SaveRootPath, saveConfig.GetManualSaveFileName(saveId));
+        Debug.Log(filePath);
         return LoadFromFile(filePath);
     }
 

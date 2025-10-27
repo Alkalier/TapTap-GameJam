@@ -32,7 +32,7 @@ public class MonianRoomManager : MonoBehaviour
             flagService.Reach("FLG_STAGE01_FIRST_BEDROOM");
         }
 
-        else if (flagService.IsReached("FLG_STAGE02_COMPLETED") && !flagService.IsReached("FLG_STAGE02_FIRST_BEDROOM"))
+        else if (flagService.IsReached("FLG_STAGE01_COMPLETED") && !flagService.IsReached("FLG_STAGE02_FIRST_BEDROOM"))
         {
             SaveLoadService.StageSave(GameStateManager.Instance.GetCurrentGameState(), "二阶段存档");
 
