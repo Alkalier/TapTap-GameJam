@@ -27,7 +27,7 @@ public class MonianRoomManager : MonoBehaviour
             SaveLoadService.StageSave(GameStateManager.Instance.GetCurrentGameState(), "一阶段存档");
 
             GameContext.Instance.DiaLogManager.DisplayText(dialogs[0].name,
-                 dialogs[0].text, TaskManager.Instance.SetTaskSystemActive, true);
+                 dialogs[0].text, null, true);
             GameContext.Instance.apUI.gameObject.SetActive(true);
             flagService.Reach("FLG_STAGE01_FIRST_BEDROOM");
         }
