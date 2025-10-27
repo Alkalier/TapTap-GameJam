@@ -11,8 +11,9 @@ public class StudyWardrobe : HotspotSceneItem
         OnInteracts.Add(new UnityEvent());
         OnInteracts.Add(new UnityEvent());
         OnInteracts[0].AddListener(FirstState);
-        OnInteracts[1].AddListener(SecondState);
-        OnInteracts[2].AddListener(ThirdState);
+        OnInteracts[1].AddListener(FirstState);
+        OnInteracts[2].AddListener(SecondState);
+        OnInteracts[3].AddListener(ThirdState);
     }
     public override void Interact()
     {
@@ -21,7 +22,7 @@ public class StudyWardrobe : HotspotSceneItem
     }
     private void FirstState()
     {
-        //TODO:若未进入一阶段补充阶段 无法转到物品二阶段
+        
     }
     private void SecondState()
     {
