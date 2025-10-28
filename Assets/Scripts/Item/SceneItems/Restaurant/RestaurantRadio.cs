@@ -6,8 +6,8 @@ using UnityEngine.SceneManagement;
 public class RestaurantRadio : HotspotSceneItem
 {
     [SerializeField] private RadioUI radioUI;
-    [SerializeField] private RectTransform startPos;
-    [SerializeField] private RectTransform endPos;
+    [SerializeField] new private RectTransform startPos;
+    [SerializeField] new private RectTransform endPos;
     public void Awake()
     {
         if (GameStateManager.Instance.GetCurrentGameState() == 1 ||

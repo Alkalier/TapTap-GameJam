@@ -32,6 +32,9 @@ public abstract class SceneItem : Item
     protected PackageService packageService;
     private Vector3 originalScale; // 初始缩放（保存物体原始大小）
     private bool isHovering = false; // 当前是否正在悬停
+    public GameObject obj;
+    public RectTransform startPos;
+    public RectTransform endPos;
     Vector3 targetScale;
 
     protected virtual void OutLine()
@@ -128,16 +131,13 @@ public abstract class SceneItem : Item
     // 鼠标点击时触发交互
     public override void OnPointerDown(PointerEventData eventData)
     {
-        if (isInteractable)
-        {
-            Interact();
-        }
-        else return;
-        
-        if (isDisplayText)
-        {
-            DisplayText();
-        }
+
+        if (!isInteractable) return;
+        Interact();
+
+        if (isDisplayText) return;
+        DisplayText();
+        ShowObj();
     }
 
     public virtual void PickUp()
@@ -161,6 +161,13 @@ public abstract class SceneItem : Item
     public UnityEvent OnPickup;
     public override void ResetItem()
     {
+
+    }
+    protected virtual void ShowObj()
+    {
+        if (obj == null) return;
+
+        DOTweenUIUtility.UI_MoveBackAndFadeOut(obj, startPos, endPos);
         
     }
     protected abstract void UpdateState();

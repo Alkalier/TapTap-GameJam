@@ -80,8 +80,13 @@ public abstract class NormalSceneItem : SceneItem
     {       
         if (!(GameDataManager.GetCurrentAp() >= consumeAp)) return;
         
-        GameContext.Instance.DiaLogManager.DisplayItemText(examineText);
+        GameContext.Instance.DiaLogManager.DisplayItemText(examineText,CloseObj);
+        
     }
-    
+    protected virtual void CloseObj()
+    {
+        if (obj == null) return;
+        obj.SetActive(false);
+    }
     protected abstract void InitializeInteract();
 }
