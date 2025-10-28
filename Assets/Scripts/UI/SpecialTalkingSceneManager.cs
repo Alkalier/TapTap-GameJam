@@ -15,6 +15,7 @@ public class SpecialTalkingScene : MonoBehaviour
     {
         flagService = GameContext.Instance.FlagService;
         GameContext.Instance.apUI.gameObject.SetActive(false);
+        GameContext.Instance.packageIcon.SetActive(false);
         TaskManager.Instance.taskUI.gameObject.SetActive(false);
         foreach (var panel in panels)
         {

@@ -26,6 +26,12 @@ public class MenuManager : MonoBehaviour
         EndButton.onClick?.AddListener(EndGame);
         SettingButton.onClick?.AddListener(OpeningSetting);
         Black.gameObject.SetActive(false);
+
+        // 隐藏UI
+        GameContext.Instance.packageIcon.SetActive(false);
+        GameContext.Instance.apUI.gameObject.SetActive(false);
+        TaskManager.Instance.taskUI.gameObject.SetActive(false);
+
         WwiseManager.SetVolume(WwiseSoundSwitch.TotalVolume, 100);
         WwiseManager.SetVolume(WwiseSoundSwitch.SFXVolume, 100);
         WwiseManager.SetVolume(WwiseSoundSwitch.MusicVolume, 100);

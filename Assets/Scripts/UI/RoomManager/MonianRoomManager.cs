@@ -24,6 +24,14 @@ public class MonianRoomManager : MonoBehaviour
     }
     private void FirstTimeInRoom()
     {
+        // 显示UI相关判断
+        if (GameStateManager.Instance.GetCurrentGameState() < 3 && flagService.IsReached("FLG_STAGE01_BEDROOM_CALENDAR"))
+        {
+            GameContext.Instance.packageIcon.SetActive(true);
+            GameContext.Instance.apUI.gameObject.SetActive(true);
+            TaskManager.Instance.taskUI.gameObject.SetActive(true);
+        }
+
         if (flagService.IsReached("FLG_STAGE01_ENTERED") && !flagService.IsReached("FLG_STAGE01_FIRST_BEDROOM"))
         {
             SaveLoadService.StageSave(GameStateManager.Instance.GetCurrentGameState(), "一阶段存档");
@@ -45,9 +53,10 @@ public class MonianRoomManager : MonoBehaviour
             GameContext.Instance.DiaLogManager.DisplayText("我", "不知道为什么还是没能出去……好奇怪，这是哪？");
             GameContext.Instance.apUI.gameObject.SetActive(true);
         }
-        
+
         else if (flagService.IsReached("FLG_STAGE03_COMPLETED") && !flagService.IsReached("FLG_STAGE04_FIRST_BEDROOM"))
         {
+            GameContext.Instance.packageIcon.SetActive(true);
             GameContext.Instance.apUI.gameObject.SetActive(false);
             TaskManager.Instance.taskUI.gameObject.SetActive(false);
             WhiteImage.SetActive(true);
@@ -75,7 +84,6 @@ public class MonianRoomManager : MonoBehaviour
             dialogs[1].text, null, true);
         Debug.Log("进入第四阶段");
         SaveLoadService.StageSave(4, "四阶段存档");
-        GameContext.Instance.apUI.gameObject.SetActive(true);
         flagService.Reach("FLG_STAGE04_FIRST_BEDROOM");
     }
 

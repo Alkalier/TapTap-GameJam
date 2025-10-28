@@ -6,7 +6,6 @@ public class UIAP : MonoBehaviour
 {
     // 用于显示当前行动点的 UI Text 组件
     public TextMeshProUGUI APText;
-    // 用于显示最大行动点的 UI Text 组件
 
     private void OnEnable()
     {

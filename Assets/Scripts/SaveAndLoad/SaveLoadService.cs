@@ -347,6 +347,7 @@ public static class SaveLoadService
 
         // 示例：恢复行动点
         ApplyAPData(saveData.apData);
+        SceneController.instance.LoadSceneWithLoading(saveData.gameStateData.roomName);
     }
 
     #endregion
@@ -444,7 +445,6 @@ public static class SaveLoadService
     {
         GameStateManager.Instance.SetCurrentGameState(data.currentGameStage);
         if (data.roomName == "SpecialSceneGroup")  GameDataManager.SetSpecialCameraName(data.SpecialCameraName);
-        SceneController.instance.LoadSceneWithLoading(data.roomName);
     }
 
     private static void ApplyBackpackData(List<PackageItemData> data)
