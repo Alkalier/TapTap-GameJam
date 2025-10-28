@@ -32,7 +32,6 @@ public class Suit : NormalPackageItem
         if (sumDownAP >= targetDownAP)
         {
             EventCenter.RemoveListener(GameEvents.OnActionPointChanged, Forgive);
-            //TODO 丢失物品，场景中重现，提示
         }
     }
 }

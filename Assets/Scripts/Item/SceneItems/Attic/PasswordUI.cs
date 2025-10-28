@@ -84,7 +84,7 @@ public class PasswordUI : MonoBehaviour
                     {
                         DOTweenUIUtility.UI_FadeIn(musicbox, MusicboxAppearDuration);
                         DOTweenUIUtility.UI_FadeOut(this.gameObject, MusicboxAppearDuration, false);
-                        //TODO:密码正确音效
+                        WwiseManager.PlaySfxOnly(WwiseEvents.Decode);
                         StartCoroutine(PasswordEnter());
                         flagService.Reach("FLG_STAGE01_ATTIC_BOX_PICKED");
                     }
@@ -92,8 +92,7 @@ public class PasswordUI : MonoBehaviour
                 else
                 {
                     Debug.Log("密码错误！");
-                    // 执行错误反馈
-                    // TODO:加入错误音效
+                    //TODO:密码错误音效
                     text.text = ""; // 清空输入
                     currentPassword.Clear();
                 }

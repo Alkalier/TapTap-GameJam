@@ -19,12 +19,11 @@ public class PasswordBox : HotspotSceneItem
     private void ShowPasswordBoxBefore()
     {
         flagService.Reach("FLG_STAGE01_ATTIC_PASSWORDBOX_CLICK");
-        //TODO:未破解的密码盒特写出现   
         DOTweenUIUtility.UI_MoveAndFadeIn(passwordUI.gameObject, startPosC, endPosC);
     }
     private void ShowPasswordBoxAfter()
     {
-        //TODO:已破解的密码盒特写出现
+        
     }
     
     protected override void DisplayText()
@@ -35,7 +34,6 @@ public class PasswordBox : HotspotSceneItem
 
     private void MoaoInAttic()
     {
-        //TODO：补充Flag
         if (flagService.IsReached("FLG_STAGE01_ATTIC_EVENT_MOAO") || !flagService.IsReached("FLG_STAGE01_ATTIC_CLUTTERPILE_CLICK")
             || !flagService.IsReached("FLG_STAGE01_ATTIC_PASSWORDBOX_CLICK") || !flagService.IsReached("FLG_STAGE01_ATTIC_WARDROBE_CLICK")) return;
         

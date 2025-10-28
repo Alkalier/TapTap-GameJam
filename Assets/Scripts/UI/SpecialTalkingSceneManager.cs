@@ -33,9 +33,21 @@ public class SpecialTalkingScene : MonoBehaviour
 
     void Start()
     {
-        GameContext.Instance.DiaLogManager.StartDialog(78, SetPanel, LoadStage_3, true);
+        StartCoroutine(StartScene());
     }
-
+    private IEnumerator StartScene()
+    {
+        WwiseManager.PlaySfxOnly(WwiseEvents.SignMan);
+        float elt = 0;
+        while (elt < 1f)
+        {
+            elt += Time.deltaTime;
+            yield return null;
+        }
+        GameContext.Instance.DiaLogManager.StartDialog(78, SetPanel, LoadStage_3, true);
+        WwiseManager.PlaySfxOnly(WwiseEvents.Footsteps_Long);
+        
+    }
     //在这个场景内 每次点击对话框的NEXT时，都进行一次调用
     public void SetPanel()
     {

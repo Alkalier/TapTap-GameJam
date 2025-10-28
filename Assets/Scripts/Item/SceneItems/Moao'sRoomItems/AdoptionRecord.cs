@@ -28,7 +28,6 @@ public class AdoptionRecord : HotspotSceneItem
     }
     protected override void InitializeInteracts()
     {
-        //TODO
         OnInteracts.Add(new UnityEngine.Events.UnityEvent());
         OnInteracts.Add(new UnityEngine.Events.UnityEvent());
         OnInteracts.Add(new UnityEngine.Events.UnityEvent());
@@ -39,7 +38,7 @@ public class AdoptionRecord : HotspotSceneItem
 
     private void FirstStage()
     {
-        //TODO:每个阶段显示不同对应OBJ
+        
     }
     private void SecondStage()
     {

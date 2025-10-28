@@ -85,9 +85,8 @@ public class BirthdayManager : MonoBehaviour
             elt += Time.deltaTime;
             yield return null;
         }
-        
-        //TODO:播放吹蜡烛音效
-        
+
+        WwiseManager.PlaySfxOnly(WwiseEvents.Candle);
 
         elt = 0f;
         while (elt < BlowCooldownDuration)

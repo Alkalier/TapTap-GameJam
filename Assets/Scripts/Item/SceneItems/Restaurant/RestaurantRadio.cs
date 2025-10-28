@@ -30,11 +30,10 @@ public class RestaurantRadio : HotspotSceneItem
     }
     private void FirstStage()
     {
-        //TODO:显示特写物品
         DOTweenUIUtility.UI_MoveAndFadeIn(radioUI.gameObject, startPosC, endPosC);
     }
     private void SecondStage()
     {
-        //TODO:显示特写物品
+        
     }
 }

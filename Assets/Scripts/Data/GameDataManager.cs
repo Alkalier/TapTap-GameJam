@@ -33,11 +33,15 @@ public static class GameDataManager
         sfxVolume = volume;
         WwiseManager.SetVolume(WwiseSoundSwitch.SFXVolume, volume);
     }
-    
+
     public static void SetAllvolume(float volume)
     {
         allVolume = volume;
         WwiseManager.SetVolume(WwiseSoundSwitch.TotalVolume, volume);
+    }
+    public static void Puffing()
+    {
+        if (_currentAP == 3) WwiseManager.PlaySfxOnly(WwiseEvents.Puffing);
     }
     public static int GetVaseState()
     {

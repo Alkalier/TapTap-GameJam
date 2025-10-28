@@ -26,6 +26,7 @@ public class Stage3Manager : MonoBehaviour
     private void Start()
     {
         GameContext.Instance.apUI.gameObject.SetActive(false);
+        GameContext.Instance.packageIcon.SetActive(false);
         cheersButtonUI.gameObject.SetActive(false);
         photoWhiteImage.gameObject.SetActive(false);
         memoryImage.gameObject.SetActive(true);
@@ -48,7 +49,7 @@ public class Stage3Manager : MonoBehaviour
     {
         cheersButtonUI.gameObject.SetActive(true);
         progressBar.fillAmount = 1f;
-        WwiseManager.PlaySfxOnly(WwiseEvents.Glass);
+        WwiseManager.PlaySfxOnly(WwiseEvents.People);
         StartCoroutine(UpdateProgressBar());
     }
 
@@ -110,6 +111,7 @@ public class Stage3Manager : MonoBehaviour
             elapsedTime += Time.deltaTime;
             yield return null;
         }
+        WwiseManager.PlaySfxOnly(WwiseEvents.Glass);
         // 进度条走完，隐藏按钮
         DOTweenUIUtility.UI_FadeOut(cheersButtonUI.gameObject, desireDuration);
         DOTweenUIUtility.UI_FadeOut(cheersImage.gameObject, desireDuration);

@@ -36,7 +36,6 @@ public class AtticWardrobe : HotspotSceneItem
     private void FirstStage()
     {
         flagService.Reach("FLG_STAGE01_ATTIC_WARDROBE_CLICK");
-        //TODO:衣服到背包中
         packageService.AddItem("ITEM_SUIT_ATTIC");
     }
     private void SecondStage()
@@ -59,7 +58,6 @@ public class AtticWardrobe : HotspotSceneItem
     
     private void MoaoInAttic()
     {
-        //TODO：补充Flag
         if (flagService.IsReached("FLG_STAGE01_ATTIC_EVENT_MOAO") || !flagService.IsReached("FLG_STAGE01_ATTIC_CLUTTERPILE_CLICK")
             || !flagService.IsReached("FLG_STAGE01_ATTIC_PASSWORDBOX_CLICK") || !flagService.IsReached("FLG_STAGE01_ATTIC_WARDROBE_CLICK")) return;
         

@@ -24,7 +24,6 @@ public class MemorialPhoto : HotspotSceneItem
     }
     protected override void InitializeInteracts()
     {
-        //TODO
         OnInteracts.Add(new UnityEvent());
         OnInteracts.Add(new UnityEvent());
         OnInteracts[0].AddListener(FirstState);
@@ -38,14 +37,12 @@ public class MemorialPhoto : HotspotSceneItem
 
     private void FirstState()
     {
-        //TODO:显示特写图片（正常版本）
 
 
     }
     
     private void SecondState()
     {
-        //TODO:显示特写图片(第二版)
         if (flagService.IsReached("FLG_STAGE02_STUDY_PHOTO_REVIEW")) return;
         flagService.Reach("FLG_STAGE02_STUDY_PHOTO_REVIEW");
     }

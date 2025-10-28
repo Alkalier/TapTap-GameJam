@@ -35,7 +35,7 @@ public class HangingPainting : HotspotSceneItem
     public override void Interact()
     {
         base.Interact();
-        WwiseManager.PlaySfxOnly(WwiseEvents.Pagesoft);
+        WwiseManager.PlaySfxOnly(WwiseEvents.Text);
     }
     private void FirstStage()
     {

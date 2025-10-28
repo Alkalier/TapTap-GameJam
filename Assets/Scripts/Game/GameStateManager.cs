@@ -53,6 +53,7 @@ public class GameStateManager : MonoBehaviour
         if (_currentGameState != 1 || flagService.IsReached("FLG_STAGE01_AUTOSAVE_AP3") || GameDataManager.GetCurrentAp() != 3) return;
         GameContext.Instance.DiaLogManager.StartDialog(61, null, true);
         SaveLoadService.AutoSave("朋友请喝茶");
+        GameDataManager.SetCurrentAp(GameDataManager.GetCurrentAp() + 1);
         flagService.Reach("FLG_STAGE01_AUTOSAVE_AP3");
     }
     private void ReloadState()
@@ -66,7 +67,6 @@ public class GameStateManager : MonoBehaviour
     }
     private void StateChange()
     {
-        //TODO:每次切换阶段完成后 记得将对应的FLG_STAGE0X_ENTERED给Reach一下
         switch(_currentGameState)
         {
             case 1:
@@ -78,14 +78,12 @@ public class GameStateManager : MonoBehaviour
                     {
                         flagService.Reach("FLG_STAGE01_COMPLETED");
                         _currentGameState++;
-                        //TODO:切换第二阶段
                         SceneController.instance.LoadSceneWithLoading("Monian's Room");
                     }
                 }
                 else ReloadState();
                 break;
             case 2:
-            //TODO:补全切换阶段条件
                 if (flagService.IsReached("FLG_STAGE02_RADIO_BROADCAST_SECOND")
                     && flagService.IsReached("FLG_STAGE02_STUDY_PHOTO_REVIEW")
                     && flagService.IsReached("FLG_STAGE02_AO_RECORD_RETRIEVED"))
@@ -103,7 +101,6 @@ public class GameStateManager : MonoBehaviour
                     if (GameDataManager.GetCurrentAp() == 0)
                     {
                         _currentGameState++;
-                        //TODO:切换第四阶段逻辑 回到房间中 部分UI崩坏等
                     }
                 }
                 else ReloadState();
