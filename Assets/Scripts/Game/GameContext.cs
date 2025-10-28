@@ -28,6 +28,7 @@ public class GameContext : MonoBehaviour
     [SerializeField] public UIAP apUI;
     [SerializeField] public DiaLogManager DiaLogManager;
     [SerializeField] public SetUI setUI;
+    [SerializeField] public GameObject packageIcon;
     public FlagService FlagService { get; private set; }
     public CursorService CursorService{ get; private set; }
     public ItemService ItemService { get; private set; }
@@ -83,11 +84,6 @@ public class GameContext : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.B))
-        {
-            packageUI.gameObject.SetActive(!packageUI.gameObject.activeSelf);
-            packageUI.UpdateUI();
-        }
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             setUI.gameObject.SetActive(true);

@@ -5,9 +5,8 @@ using UnityEngine.UI;
 public class UIAP : MonoBehaviour
 {
     // 用于显示当前行动点的 UI Text 组件
-    public TextMeshProUGUI currentAPText;
+    public TextMeshProUGUI APText;
     // 用于显示最大行动点的 UI Text 组件
-    public TextMeshProUGUI maxAPText;
 
     private void OnEnable()
     {
@@ -31,15 +30,9 @@ public class UIAP : MonoBehaviour
         int maxAP = GameDataManager.GetMaxAp();
 
         // 更新当前行动点的 UI 显示
-        if (currentAPText != null)
+        if (APText != null)
         {
-            currentAPText.text = "当前行动点: " + currentAP;
-        }
-
-        // 更新最大行动点的 UI 显示
-        if (maxAPText != null)
-        {
-            maxAPText.text = "最大行动点: " + maxAP;
+            APText.text = currentAP + "/" + maxAP;
         }
     }
 }
