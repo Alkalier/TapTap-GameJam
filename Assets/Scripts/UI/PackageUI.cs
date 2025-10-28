@@ -58,4 +58,10 @@ public class PackageUI : MonoBehaviour
     {
         gameObject.SetActive(false);
     }
+
+    public void ShowPackageUI()
+    {
+        gameObject.SetActive(true);
+        UpdateUI();
+    }
 }

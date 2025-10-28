@@ -19,6 +19,7 @@ public class MonianRoomManager : MonoBehaviour
     {
         FirstTimeInRoom();
         TaskManager.Instance.UpdateTaskTextWithClear();
+        GameContext.Instance.packageIcon.SetActive(true);
         if (flagService.IsReached("FLG_STAGE01_COMPLETED")) flagService.Reach("FLG_STAGE02_ENTERED");
     }
     private void FirstTimeInRoom()

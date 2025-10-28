@@ -38,7 +38,6 @@ public class TaskManager : MonoBehaviour
             taskUI.gameObject.SetActive(false);
             return;
         }
-        taskUI.gameObject.SetActive(true);
         foreach (var task in taskList) task.Clear();
         AddTask();
         UpdateTaskText();
