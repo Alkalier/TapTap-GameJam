@@ -115,12 +115,17 @@ public abstract class HotspotSceneItem : SceneItem
     protected override void DisplayText()
     {
         if (!(GameDataManager.GetCurrentAp() >= ConsumeAps[currentState])) return;
-        GameContext.Instance.DiaLogManager.DisplayItemText(examineText[currentState]);
+        GameContext.Instance.DiaLogManager.DisplayItemText(examineText[currentState], CloseObj);
     }
     public override void ResetItem()
     {
         base.ResetItem();
         currentState = 0;
+    }
+    protected virtual void CloseObj()
+    {
+        if (obj == null) return;
+        obj.SetActive(false);
     }
     protected abstract void InitializeInteracts();
     protected UnityEvent BeforeStateChange = new UnityEvent();

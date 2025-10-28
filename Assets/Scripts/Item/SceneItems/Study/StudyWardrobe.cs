@@ -29,6 +29,7 @@ public class StudyWardrobe : HotspotSceneItem
     private void SecondState()
     {
         //TODO:特写户型图
+        obj = FloorPlan;
         packageService.AddItem("ITEM_FLOOR_PLAN");
     }
     protected override void DisplayText()

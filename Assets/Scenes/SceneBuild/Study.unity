@@ -918,6 +918,18 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: 2b9f5d068a0584347b63072f76cd21ac, type: 3}
     - target: {fileID: 5840766622616289602, guid: ce8de504b89de794092a531166db2ee7, type: 3}
+      propertyPath: obj
+      value: 
+      objectReference: {fileID: 1896968985}
+    - target: {fileID: 5840766622616289602, guid: ce8de504b89de794092a531166db2ee7, type: 3}
+      propertyPath: endPos
+      value: 
+      objectReference: {fileID: 1901380612}
+    - target: {fileID: 5840766622616289602, guid: ce8de504b89de794092a531166db2ee7, type: 3}
+      propertyPath: startPos
+      value: 
+      objectReference: {fileID: 736839229}
+    - target: {fileID: 5840766622616289602, guid: ce8de504b89de794092a531166db2ee7, type: 3}
       propertyPath: outLineOnHover
       value: 1
       objectReference: {fileID: 0}
@@ -1323,6 +1335,81 @@ MonoBehaviour:
   scalingFactor: 1
   m_posOffsetData: {fileID: 0}
   listenerMask: 1
+--- !u!1 &1896968985
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1896968986}
+  - component: {fileID: 1896968988}
+  - component: {fileID: 1896968987}
+  m_Layer: 5
+  m_Name: Photo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1896968986
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1896968985}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 2018461928}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1920, y: 1080}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1896968987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1896968985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 29b5b086d30a9cd408c1073026f50bb5, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1896968988
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1896968985}
+  m_CullTransparentMesh: 1
 --- !u!1 &1901380611
 GameObject:
   m_ObjectHideFlags: 0
@@ -1453,6 +1540,7 @@ RectTransform:
   - {fileID: 1337760273}
   - {fileID: 1569060393}
   - {fileID: 1622327219}
+  - {fileID: 1896968986}
   - {fileID: 736839229}
   - {fileID: 1901380612}
   m_Father: {fileID: 1247296715}
@@ -1599,7 +1687,7 @@ PrefabInstance:
     - target: {fileID: 7724698261565274411, guid: 3e2eaa4fb93bb6e40b4cdc3f22376538, type: 3}
       propertyPath: obj
       value: 
-      objectReference: {fileID: 1622327218}
+      objectReference: {fileID: 0}
     - target: {fileID: 7724698261565274411, guid: 3e2eaa4fb93bb6e40b4cdc3f22376538, type: 3}
       propertyPath: endPos
       value: 
@@ -1608,6 +1696,10 @@ PrefabInstance:
       propertyPath: startPos
       value: 
       objectReference: {fileID: 736839229}
+    - target: {fileID: 7724698261565274411, guid: 3e2eaa4fb93bb6e40b4cdc3f22376538, type: 3}
+      propertyPath: FloorPlan
+      value: 
+      objectReference: {fileID: 1622327218}
     - target: {fileID: 7724698261565274411, guid: 3e2eaa4fb93bb6e40b4cdc3f22376538, type: 3}
       propertyPath: outLineOnHover
       value: 1

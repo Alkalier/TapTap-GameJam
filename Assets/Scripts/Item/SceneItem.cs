@@ -168,8 +168,8 @@ public abstract class SceneItem : Item
     {
         if (obj == null) return;
 
-        DOTweenUIUtility.UI_MoveBackAndFadeOut(obj, startPos, endPos);
-        
+        DOTweenUIUtility.UI_MoveAndFadeIn(obj, startPos, endPos);
+
     }
     protected abstract void UpdateState();
     public abstract void Interact();

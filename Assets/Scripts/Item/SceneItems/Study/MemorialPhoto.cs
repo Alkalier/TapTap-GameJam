@@ -9,6 +9,7 @@ public class MemorialPhoto : HotspotSceneItem
 {
     [SerializeField] private GameObject FirstPhoto;
     [SerializeField] private GameObject SecondPhoto;
+    
     public void Awake()
     {
         if (GameStateManager.Instance.GetCurrentGameState() == 1 ||
