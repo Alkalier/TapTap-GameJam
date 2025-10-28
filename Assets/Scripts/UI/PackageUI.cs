@@ -6,7 +6,9 @@ using UnityEngine.UI;
 public class PackageUI : MonoBehaviour
 {
     public static PackageUI Instance;
-    public Transform packageItemGroup;
+    public List<Transform> iconPostionList = new List<Transform>();
+    private List<GameObject> packageIconList = new List<GameObject>();
+    private PackageService packageService;
 
     void Awake()
     {
@@ -19,23 +21,37 @@ public class PackageUI : MonoBehaviour
             Instance = this;
             DontDestroyOnLoad(this);
         }
+        packageService = GameContext.Instance.PackageService;
     }
 
     //刷新背包UI内容
     public void UpdateUI()
     {
-        for (int i = 0; i < packageItemGroup.childCount; i++)
+        for (int i = 0; i < packageIconList.Count; i++)
         {
-            Destroy(packageItemGroup.GetChild(i).gameObject);
+            Destroy(packageIconList[i].gameObject);
         }
-        int ItemNum = GameContext.Instance.PackageService.GetPackageItemCount();
-        List<PackageItemData> items = GameContext.Instance.PackageService.GetItemList();
+        int ItemNum = packageService.GetPackageItemCount();
+        List<PackageItemData> items = packageService.GetItemList();
+        int itemPositionIndex = 0;
         for (int i = 0; i < ItemNum; ++i)
         {
             Item item = GameContext.Instance.ItemService.GetPackageItem(items[i].id);
             if (item == null) continue;
-            else Instantiate(item.gameObject, packageItemGroup);
+            else
+            {
+                GameObject go = Instantiate(item.gameObject, iconPostionList[itemPositionIndex]);
+                packageIconList.Add(go);
+                itemPositionIndex++;
+            }
         }
+    }
+
+    // 清空背包内容
+    public void ClearPackage()
+    {
+        GameContext.Instance.PackageService.ClearPackage();
+        UpdateUI();
     }
 
     public void ClosePackageUI()
