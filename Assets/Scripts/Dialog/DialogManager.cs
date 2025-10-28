@@ -46,6 +46,7 @@ public class DiaLogManager : MonoBehaviour
     /// 当前对话索引值
     /// </summary>
     private int dialogIndex;
+    private int currentDialogIndex;
 
     /// <summary>
     /// 对话文本按行分割
@@ -90,8 +91,14 @@ public class DiaLogManager : MonoBehaviour
         ReadText(dialogFile);
         foreach (var NPCImage in NPCImages)
         {
-            imageDic.Add(NPCImage.name,NPCImage.image);
+            imageDic.Add(NPCImage.name, NPCImage.image);
         }
+    }
+    
+    // 获取当前显示对话文本的Index
+    public int GetCurrentDialogIndex()
+    {
+        return currentDialogIndex;
     }
 
     //更新图片信息
@@ -250,6 +257,7 @@ public class DiaLogManager : MonoBehaviour
     private void ShowDiaLogRow()
     {
         string[] cells = dialogRows[dialogIndex].Split(',');
+        currentDialogIndex = dialogIndex;
         if (cells[0] == "#" && int.Parse(cells[1]) == dialogIndex)
         {
             SetTextSpeed(cells[6]);

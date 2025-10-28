@@ -645,7 +645,7 @@ MonoBehaviour:
   minInteger: 0
   maxInteger: 100
   minDecimal: 0
-  maxDecimal: 100
+  maxDecimal: 99
   targetFreqTolerance: 0.01
   stations:
   - stationName: 1
@@ -1744,7 +1744,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   knobTransform: {fileID: 1458982210}
   knobImage: {fileID: 0}
-  rotationSensitivity: 2
+  rotationSensitivity: 0.9
   minRotation: -150
   maxRotation: 150
   minValue: 0
@@ -1858,7 +1858,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   knobTransform: {fileID: 1620308324}
   knobImage: {fileID: 0}
-  rotationSensitivity: 2
+  rotationSensitivity: 0.9
   minRotation: -150
   maxRotation: 150
   minValue: 0
