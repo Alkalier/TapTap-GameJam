@@ -172,3 +172,7 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: dd54e8567b7e824488cc903a11429097, type: 2}
+  Music_Playlist:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 49c72676f70dfc246b69b72d3bf81ff4, type: 2}

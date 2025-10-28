@@ -10,6 +10,11 @@ public class LiToCorrdor : NormalSceneItem
     }
     private void ChangeToCorrdor()
     {
+        if(GameStateManager.Instance.GetCurrentGameState() == 2)
+        {
+            SceneController.instance.LoadSceneWithLoading("Qi's Room");
+            return;
+        }
         GameDataManager.SetSpecialCameraName("走廊");
         SceneController.instance.LoadSceneWithLoading("SpecialSceneGroup");
         WwiseManager.PlaySfxOnly(WwiseEvents.OpenDoor);

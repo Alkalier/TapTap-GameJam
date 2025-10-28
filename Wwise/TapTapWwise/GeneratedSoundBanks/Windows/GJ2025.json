@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{4A08A9FF-A425-4C86-9CBC-733125A7DA99}",
     "Language": "SFX",
-    "Hash": "{1A144A8B-DE9E-2718-D50E-2A73847E9B4C}",
+    "Hash": "{65C4BE9D-4BDE-EE93-3743-A288EC9EBE28}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\GJ2025",
     "ShortName": "GJ2025",
     "Path": "GJ2025.bnk",
@@ -24,12 +24,13 @@
       "CachePath": "98/{98D65F08-69B1-EADD-555E-E7D59F10B439}.wem"
      },
      {
-      "Id": "38340443",
+      "Id": "39359129",
       "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "warm emotion music.wav",
-      "CachePath": "90/{90F73C07-7A42-8B5C-B228-91501D4ECC38}.wem"
+      "Streaming": "true",
+      "Location": "Loose",
+      "ShortName": "music.playlist.wav",
+      "Path": "Media/39359129.wem",
+      "CachePath": "48/{487EEC81-1482-C839-4E97-45BF37A52DD0}.wem"
      },
      {
       "Id": "85854546",
@@ -62,6 +63,14 @@
       "Location": "Memory",
       "ShortName": "clue.wav",
       "CachePath": "3A/{3A728D8A-36AC-A110-2C2C-6BC22021E4DC}.wem"
+     },
+     {
+      "Id": "152345890",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "music.warm.02.wav",
+      "CachePath": "A1/{A1F11091-598A-880A-3163-1BC9B5DE57D3}.wem"
      },
      {
       "Id": "163813572",
@@ -197,7 +206,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "kacha.wav",
-      "CachePath": "79/{79DD0A09-731E-0FFD-D856-8D6493A612B1}.wem"
+      "CachePath": "F9/{F913C7E2-F9F7-71DC-767D-11A76732DA01}.wem"
      },
      {
       "Id": "701815818",
@@ -567,8 +576,8 @@
       "ObjectPath": "\\Events\\Default Work Unit\\sfx\\kacha",
       "GUID": "{85B26757-A6D7-48A0-BB5E-975FC89CA8CF}",
       "DurationType": "OneShot",
-      "DurationMin": "1.3846258",
-      "DurationMax": "1.3846258",
+      "DurationMin": "0.42980272",
+      "DurationMax": "0.42980272",
       "MediaRefs": [
        {
         "Id": "691961716"
@@ -626,6 +635,18 @@
       ]
      },
      {
+      "Id": "2520593515",
+      "Name": "music_playlist",
+      "ObjectPath": "\\Events\\Default Work Unit\\music\\music_playlist",
+      "GUID": "{9409D7BB-967E-4552-9DD4-C0E38E20A983}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "39359129"
+       }
+      ]
+     },
+     {
       "Id": "4038525294",
       "Name": "music_warm",
       "ObjectPath": "\\Events\\Default Work Unit\\music\\music_warm",
@@ -633,7 +654,7 @@
       "DurationType": "Infinite",
       "MediaRefs": [
        {
-        "Id": "38340443"
+        "Id": "152345890"
        }
       ]
      },
@@ -910,6 +931,6 @@
     ]
    }
   ],
-  "FileHash": "{A827DE75-3F61-C868-5EDD-4924D44CC342}"
+  "FileHash": "{758B6757-E7B3-D123-DD7E-35415D0BBCAA}"
  }
 }

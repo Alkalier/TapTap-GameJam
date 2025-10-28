@@ -37,9 +37,9 @@ public class MenuManager : MonoBehaviour
                 return;
             }
             WwiseManager.StopAll();
-            //TODO:播放菜单音乐
-            WwiseManager.Play(WwiseEvents.Music_MusicBox);
+            WwiseManager.Play(WwiseEvents.Music_Playlist);
             GameDataManager.isMusic = true;
+            
         }
         else if(PlayerPrefs.GetInt("FLG_GAME_FINISHED") == 1)
         {

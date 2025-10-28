@@ -23,6 +23,7 @@ Event	ID	Name			Wwise Object Path	Notes
 	2308100714	window_slap			\Default Work Unit\sfx\window_slap	
 	2376682602	computer			\Default Work Unit\sfx\computer	
 	2449969375	glass			\Default Work Unit\sfx\glass	
+	2520593515	music_playlist			\Default Work Unit\music\music_playlist	
 	2548238350	radio			\Default Work Unit\sfx\radio	
 	2644277978	music_broken			\Default Work Unit\music\music_broken	
 	2753751826	task			\Default Work Unit\sfx\task	
@@ -47,11 +48,11 @@ Game Parameter	ID	Name			Wwise Object Path	Notes
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	21436561	vase_down	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\98\{98D65F08-69B1-EADD-555E-E7D59F10B439}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\vase_down		137316
-	38340443	warm	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\90\{90F73C07-7A42-8B5C-B228-91501D4ECC38}.wem		\Actor-Mixer Hierarchy\Factory Synth One\music\warm		10492768
 	85854546	footsteps_long	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\3F\{3FD20E18-3063-703A-35CF-21613628EAFF}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\footsteps_long		3795008
 	101690224	cry sound	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\B7\{B71B536A-957B-29D6-7F7C-7F4E72C6273E}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\cry sound		784196
 	142558626	open the door	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\87\{87363D0E-088C-06E0-276E-83CB9658CEC8}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\open the door		63708
 	146815996	clue	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\3A\{3A728D8A-36AC-A110-2C2C-6BC22021E4DC}.wem		\Actor-Mixer Hierarchy\Factory Synth One\UI Sounds\clue		63828
+	152345890	warm	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\A1\{A1F11091-598A-880A-3163-1BC9B5DE57D3}.wem		\Actor-Mixer Hierarchy\Factory Synth One\music\warm		22081416
 	163813572	rummuge	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\2A\{2AC27347-456A-C515-5D70-94D33605ED26}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\rummuge		1208544
 	170922712	refrigerator	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\F4\{F442D457-A913-7CDB-F4DE-E76DDA6B678D}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\refrigerator		126240
 	234326501	dailymusic	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\B0\{B0261A8E-70F1-FBC7-A416-76FDC8F73639}.wem		\Actor-Mixer Hierarchy\Factory Synth One\music\dailymusic		10319816
@@ -68,7 +69,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	617278768	daily_broken	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\7D\{7D0F0295-5B5C-DD97-6C3B-8F3E2E9FA0CF}.wem		\Actor-Mixer Hierarchy\Factory Synth One\music\daily_broken		17750352
 	651235621	broadcast01weather	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\E2\{E2A4641A-4071-8E92-7156-42E5A1790BE8}.wem		\Actor-Mixer Hierarchy\Factory Synth One\Instruments\broadcast01weather		1305432
 	691266147	sigh_woman	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\05\{05D274B6-74D9-50D6-C099-029B5116FAC6}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\sigh_woman		152500
-	691961716	kacha	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\79\{79DD0A09-731E-0FFD-D856-8D6493A612B1}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\kacha		244392
+	691961716	kacha	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\F9\{F913C7E2-F9F7-71DC-767D-11A76732DA01}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\kacha		75960
 	701815818	pagesoft	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\E6\{E6251FDF-788F-F17D-F059-8F4A967FB556}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\pagesoft		230584
 	721347383	radio	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\43\{433F71C0-E040-8C72-7E57-A2D51EA1A0FF}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\radio		1741388
 	727159022	page	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\29\{291BEDC8-D542-4E85-5393-BEB2044A89C5}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\page		165560
@@ -86,4 +87,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	1042170739	vase_up	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\2B\{2BDA1A4B-5E00-E746-FF0C-93EBDBC7FA31}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\vase_up		86944
 	1058938647	downstairs	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\49\{49EA4B65-0B90-8FA3-5098-CF41162F6FAC}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\downstairs		1194332
 	1073070095	footsteps_short	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\05\{05648167-48D5-185C-AEF7-7671C46AFD8D}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\footsteps_short		591268
+
+Streamed Audio	ID	Name	Audio source file	Generated audio file	Wwise Object Path	Notes
+	39359129	playlist	D:\Unity program\TapTap-GameJam\Wwise\TapTapWwise\.cache\48\{487EEC81-1482-C839-4E97-45BF37A52DD0}.wem	39359129.wem	\Actor-Mixer Hierarchy\Factory Synth One\music\playlist	
 

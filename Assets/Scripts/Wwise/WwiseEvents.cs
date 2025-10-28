@@ -50,6 +50,7 @@ public static class WwiseEvents
     public static Event Music_Daily = new Event();
     public static Event Music_MusicBox = new Event();
     public static Event Music_Warm = new Event();
+    public static Event Music_Playlist = new Event();
 
     public static void Init(WwiseEventConfig config)
     {
@@ -102,6 +103,7 @@ public static class WwiseEvents
         Music_Daily = config.Music_Daily;
         Music_MusicBox = config.Music_MusicBox;
         Music_Warm = config.Music_Warm;
+        Music_Playlist = config.Music_Playlist;
 
         // 清空列表（避免重复初始化）
         allSFX.Clear();
@@ -113,6 +115,7 @@ public static class WwiseEvents
         allMusic.Add(Music_Daily);
         allMusic.Add(Music_MusicBox);
         allMusic.Add(Music_Warm);
+        allMusic.Add(Music_Playlist);
 
         // 添加音效事件到 allSFX（非音乐前缀的事件）
         allSFX.Add(Book);

@@ -10,6 +10,11 @@ public class MonianToCorridor : NormalSceneItem
     }
     private void ChangeToCorridor()
     {
+        if(GameStateManager.Instance.GetCurrentGameState() == 2)
+        {
+            SceneController.instance.LoadSceneWithLoading("Li's Room");
+            return;
+        }
         GameDataManager.SetSpecialCameraName("走廊");
         SceneController.instance.LoadSceneWithLoading("SpecialSceneGroup");
         WwiseManager.PlaySfxOnly(WwiseEvents.OpenDoor);

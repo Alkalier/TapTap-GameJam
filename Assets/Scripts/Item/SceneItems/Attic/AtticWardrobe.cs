@@ -5,19 +5,6 @@ using UnityEngine.SceneManagement;
 
 public class AtticWardrobe : HotspotSceneItem
 {
-    public void Awake()
-    {
-        if (GameStateManager.Instance.GetCurrentGameState() == 1 ||
-            GameStateManager.Instance.GetCurrentGameState() == 4)
-        {
-            if (SceneManager.GetActiveScene().name != "SpecialSceneGroup") Hide();
-        }
-        else
-        {
-            if (SceneManager.GetActiveScene().name != "Monian's Room") Hide();
-        }
-
-    }
     
     public override void Interact()
     {

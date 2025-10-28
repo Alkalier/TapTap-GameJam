@@ -50,5 +50,6 @@ public class WwiseEventConfig : ScriptableObject
     public Event Music_Daily;
     public Event Music_MusicBox;
     public Event Music_Warm;
+    public Event Music_Playlist;
 
 }
