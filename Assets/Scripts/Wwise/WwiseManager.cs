@@ -36,7 +36,6 @@ public static class WwiseManager
         InitCoroutineRunner();
 
         _isInitialized = true;
-        EventCenter.AddListener(GameEvents.OnActionPointChanged,OnScoreDownVoice);
         Debug.Log("WwiseManager初始化完成");
     }
 
@@ -51,12 +50,6 @@ public static class WwiseManager
             GameObject.DontDestroyOnLoad(_defaultAudioEmitter); // 跨场景保留
         }
     }
-    private static void OnScoreDownVoice()
-    {
-        if (GameStateManager.Instance.GetCurrentGameState() != 1) return;
-            WwiseManager.Play(WwiseEvents.Score_down);
-    }
-
 
 
     #region 简化的音频调用接口

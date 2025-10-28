@@ -129,7 +129,7 @@ public class DiaLogManager : MonoBehaviour
     public void DisplayText(string _name, string _text, Action onDialogEnd = null, bool isFadeIn = false,
                                 float _corruptionRate = 0f, float _textSpeed = 0.05f)
     {
-        WwiseManager.PlaySfxOnly(WwiseEvents.Text);
+        WwiseManager.Play(WwiseEvents.Text);
         onNextCallBack = null;
         image.gameObject.SetActive(false);
         next.gameObject.SetActive(true);
@@ -151,7 +151,7 @@ public class DiaLogManager : MonoBehaviour
 
     public void StartDialog(int _id, Action onDialogEnd = null, bool isFadeIn = false)
     {
-        WwiseManager.PlaySfxOnly(WwiseEvents.Text);
+        WwiseManager.Play(WwiseEvents.Text);
         onNextCallBack = null;
         diaLogType = DiaLogType.NPC;
         dialogIndex = _id;
@@ -170,7 +170,7 @@ public class DiaLogManager : MonoBehaviour
     }
     public void StartDialog(int _id, Action OnNext = null, Action onDialogEnd = null, bool isFadeIn = false)
     {
-        WwiseManager.PlaySfxOnly(WwiseEvents.Text);
+        WwiseManager.Play(WwiseEvents.Text);
         diaLogType = DiaLogType.NPC;
         dialogIndex = _id;
         // ReadText(_textAsset);
@@ -201,7 +201,7 @@ public class DiaLogManager : MonoBehaviour
     public void DisplayItemText(string _text, Action onDialogEnd = null, bool isFadeIn = false,
                                 float _corruptionRate = 0f, float _textSpeed = 0.05f)
     {
-        WwiseManager.PlaySfxOnly(WwiseEvents.Text);
+        WwiseManager.Play(WwiseEvents.Text);
         onNextCallBack = null;
         onDialogEndCallback = null;
         image.gameObject.SetActive(false);

@@ -40,6 +40,9 @@ public class BirthdayManager : MonoBehaviour
         Moao_Bubble.gameObject.SetActive(false);
         Li_Bubble.gameObject.SetActive(false);
         Qi_Bubble.gameObject.SetActive(false);
+        GameContext.Instance.apUI.gameObject.SetActive(false);
+        GameContext.Instance.packageIcon.SetActive(false);
+        TaskManager.Instance.taskUI.gameObject.SetActive(false);
         StartCoroutine(SceneStart());
     }
     private void OnWishButtonClickCallBack()

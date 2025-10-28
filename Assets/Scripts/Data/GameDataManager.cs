@@ -39,10 +39,7 @@ public static class GameDataManager
         allVolume = volume;
         WwiseManager.SetVolume(WwiseSoundSwitch.TotalVolume, volume);
     }
-    public static void Puffing()
-    {
-        if (_currentAP == 3) WwiseManager.PlaySfxOnly(WwiseEvents.Puffing);
-    }
+
     public static int GetVaseState()
     {
         return _vaseState;
@@ -114,7 +111,7 @@ public static class GameDataManager
         if (ap > _currentAP && GameStateManager.Instance.GetCurrentGameState() != 2) return false;
         if (GameStateManager.Instance.GetCurrentGameState() == 2) _currentAP += ap;
         else _currentAP -= ap;
-        EventCenter.Broadcast(GameEvents.OnActionPointChanged);
+        if(ap != 0) EventCenter.Broadcast(GameEvents.OnActionPointChanged);
         
         return true;
     }
@@ -124,7 +121,7 @@ public static class GameDataManager
         if (GameStateManager.Instance.GetCurrentGameState() > 2) return;
         if (!_canApBreakMax) _currentAP = Mathf.Min(ap + _currentAP, _maxAP);
         else _currentAP += ap;
-        EventCenter.Broadcast(GameEvents.OnActionPointChanged);
+        if(ap != 0) EventCenter.Broadcast(GameEvents.OnActionPointChanged);
     }
 
     public static void IncreaseMaxAp(int ap)

@@ -50,7 +50,6 @@ public class GameContext : MonoBehaviour
         InitPackageService();
         InitWwiseEvents();
         WwiseManager.Init();
-        EventCenter.AddListener(GameEvents.OnActionPointChanged, GameDataManager.Puffing);
     }
     // 初始化FlagService
     private void InitFlagService()
@@ -58,7 +57,6 @@ public class GameContext : MonoBehaviour
         FlagService = new FlagService();
         FlagService.Initialize(allFlags);
     }
-
     private void InitCursorService()
     {
         CursorService = new CursorService();

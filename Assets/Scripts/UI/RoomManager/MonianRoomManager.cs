@@ -42,6 +42,7 @@ public class MonianRoomManager : MonoBehaviour
             GameContext.Instance.packageIcon.SetActive(false);
             TaskManager.Instance.taskUI.gameObject.SetActive(false);
             flagService.Reach("FLG_STAGE01_FIRST_BEDROOM");
+            EventCenter.AddListener(GameEvents.OnActionPointChanged, Puffing);
         }
 
         else if (flagService.IsReached("FLG_STAGE01_COMPLETED") && !flagService.IsReached("FLG_STAGE02_FIRST_BEDROOM"))
@@ -89,4 +90,9 @@ public class MonianRoomManager : MonoBehaviour
         flagService.Reach("FLG_STAGE04_FIRST_BEDROOM");
     }
 
+    public void Puffing()
+    {
+        if (GameDataManager.GetCurrentAp() == 3 && flagService.IsReached("FLG_STAGE01_AUTOSAVE_AP3")) 
+            WwiseManager.Play(WwiseEvents.Puffing);
+    }
 }

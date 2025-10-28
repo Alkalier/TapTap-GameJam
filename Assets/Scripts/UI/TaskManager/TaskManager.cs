@@ -69,7 +69,6 @@ public class TaskManager : MonoBehaviour
             {
                 isTaskComplete = true;
                 taskUI.task = taskList[taskUI.task.nextTaskIndex];
-                WwiseManager.Play(WwiseEvents.Task);
             }
         }
         if (isTaskComplete) UpdateTaskText(); 

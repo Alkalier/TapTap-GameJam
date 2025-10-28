@@ -27,6 +27,7 @@ public class Stage3Manager : MonoBehaviour
     {
         GameContext.Instance.apUI.gameObject.SetActive(false);
         GameContext.Instance.packageIcon.SetActive(false);
+        TaskManager.Instance.taskUI.gameObject.SetActive(false);
         cheersButtonUI.gameObject.SetActive(false);
         photoWhiteImage.gameObject.SetActive(false);
         memoryImage.gameObject.SetActive(true);
