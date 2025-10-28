@@ -49,6 +49,17 @@
 								</Action>
 							</ChildrenList>
 						</Event>
+						<Event Name="music_playlist" ID="{9409D7BB-967E-4552-9DD4-C0E38E20A983}">
+							<ChildrenList>
+								<Action Name="" ID="{F773941B-5C8B-4018-A8F4-97DEA8DBB3C8}" ShortID="18771416">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="playlist" ID="{B03FA9CE-21DC-46FC-BC17-684D8DDC7076}" WorkUnitID="{D9329DB3-E4D7-45AA-BD40-6EB28C6C4D39}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
 					</ChildrenList>
 				</Folder>
 				<Folder Name="sfx" ID="{C95FB44B-65B8-4864-BC3C-0535DDBB40AF}" ShortID="176655328">

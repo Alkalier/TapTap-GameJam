@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{4A08A9FF-A425-4C86-9CBC-733125A7DA99}",
     "Language": "SFX",
-    "Hash": "{950FB3DB-5AE5-A1C5-28DB-8CC461E951F4}",
+    "Hash": "{65C4BE9D-4BDE-EE93-3743-A288EC9EBE28}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\GJ2025",
     "ShortName": "GJ2025",
     "Path": "GJ2025.bnk",
@@ -22,6 +22,15 @@
       "Location": "Memory",
       "ShortName": "vase_down.wav",
       "CachePath": "98/{98D65F08-69B1-EADD-555E-E7D59F10B439}.wem"
+     },
+     {
+      "Id": "39359129",
+      "Language": "SFX",
+      "Streaming": "true",
+      "Location": "Loose",
+      "ShortName": "music.playlist.wav",
+      "Path": "Media/39359129.wem",
+      "CachePath": "48/{487EEC81-1482-C839-4E97-45BF37A52DD0}.wem"
      },
      {
       "Id": "85854546",
@@ -61,7 +70,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "music.warm.02.wav",
-      "CachePath": "40/{401D867B-2861-80EF-93CA-A9AFC12B7FA5}.wem"
+      "CachePath": "A1/{A1F11091-598A-880A-3163-1BC9B5DE57D3}.wem"
      },
      {
       "Id": "163813572",
@@ -626,6 +635,18 @@
       ]
      },
      {
+      "Id": "2520593515",
+      "Name": "music_playlist",
+      "ObjectPath": "\\Events\\Default Work Unit\\music\\music_playlist",
+      "GUID": "{9409D7BB-967E-4552-9DD4-C0E38E20A983}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "39359129"
+       }
+      ]
+     },
+     {
       "Id": "4038525294",
       "Name": "music_warm",
       "ObjectPath": "\\Events\\Default Work Unit\\music\\music_warm",
@@ -910,6 +931,6 @@
     ]
    }
   ],
-  "FileHash": "{4AA4D8E6-E0D0-13D2-ECCE-BB5D44BC0B74}"
+  "FileHash": "{758B6757-E7B3-D123-DD7E-35415D0BBCAA}"
  }
 }

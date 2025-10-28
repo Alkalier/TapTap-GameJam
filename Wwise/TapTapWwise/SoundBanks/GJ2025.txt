@@ -23,6 +23,7 @@ Event	ID	Name			Wwise Object Path	Notes
 	2308100714	window_slap			\Default Work Unit\sfx\window_slap	
 	2376682602	computer			\Default Work Unit\sfx\computer	
 	2449969375	glass			\Default Work Unit\sfx\glass	
+	2520593515	music_playlist			\Default Work Unit\music\music_playlist	
 	2548238350	radio			\Default Work Unit\sfx\radio	
 	2644277978	music_broken			\Default Work Unit\music\music_broken	
 	2753751826	task			\Default Work Unit\sfx\task	
@@ -51,7 +52,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	101690224	cry sound	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\B7\{B71B536A-957B-29D6-7F7C-7F4E72C6273E}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\cry sound		784196
 	142558626	open the door	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\87\{87363D0E-088C-06E0-276E-83CB9658CEC8}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\open the door		63708
 	146815996	clue	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\3A\{3A728D8A-36AC-A110-2C2C-6BC22021E4DC}.wem		\Actor-Mixer Hierarchy\Factory Synth One\UI Sounds\clue		63828
-	152345890	warm	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\40\{401D867B-2861-80EF-93CA-A9AFC12B7FA5}.wem		\Actor-Mixer Hierarchy\Factory Synth One\music\warm		22081416
+	152345890	warm	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\A1\{A1F11091-598A-880A-3163-1BC9B5DE57D3}.wem		\Actor-Mixer Hierarchy\Factory Synth One\music\warm		22081416
 	163813572	rummuge	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\2A\{2AC27347-456A-C515-5D70-94D33605ED26}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\rummuge		1208544
 	170922712	refrigerator	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\F4\{F442D457-A913-7CDB-F4DE-E76DDA6B678D}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\refrigerator		126240
 	234326501	dailymusic	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\B0\{B0261A8E-70F1-FBC7-A416-76FDC8F73639}.wem		\Actor-Mixer Hierarchy\Factory Synth One\music\dailymusic		10319816
@@ -86,4 +87,7 @@ In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	1042170739	vase_up	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\2B\{2BDA1A4B-5E00-E746-FF0C-93EBDBC7FA31}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\vase_up		86944
 	1058938647	downstairs	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\49\{49EA4B65-0B90-8FA3-5098-CF41162F6FAC}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\downstairs		1194332
 	1073070095	footsteps_short	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\05\{05648167-48D5-185C-AEF7-7671C46AFD8D}.wem		\Actor-Mixer Hierarchy\Factory Synth One\SFX\footsteps_short		591268
+
+Streamed Audio	ID	Name	Audio source file	Generated audio file	Wwise Object Path	Notes
+	39359129	playlist	E:\GJ2025\TapTap-GameJam\Wwise\TapTapWwise\.cache\48\{487EEC81-1482-C839-4E97-45BF37A52DD0}.wem	39359129.wem	\Actor-Mixer Hierarchy\Factory Synth One\music\playlist	
 
