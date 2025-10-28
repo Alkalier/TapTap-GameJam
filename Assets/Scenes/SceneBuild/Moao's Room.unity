@@ -2336,23 +2336,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2008817199165086068, guid: 86d29f79bfa51f6419c864a94a3aae2b, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 188
+      value: 116
       objectReference: {fileID: 0}
     - target: {fileID: 2008817199165086068, guid: 86d29f79bfa51f6419c864a94a3aae2b, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 433
+      value: 147
       objectReference: {fileID: 0}
     - target: {fileID: 2008817199165086068, guid: 86d29f79bfa51f6419c864a94a3aae2b, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.38
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 2008817199165086068, guid: 86d29f79bfa51f6419c864a94a3aae2b, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.38
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 2008817199165086068, guid: 86d29f79bfa51f6419c864a94a3aae2b, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.38
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 2008817199165086068, guid: 86d29f79bfa51f6419c864a94a3aae2b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2364,7 +2364,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2008817199165086068, guid: 86d29f79bfa51f6419c864a94a3aae2b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -60
       objectReference: {fileID: 0}
     - target: {fileID: 2008817199165086068, guid: 86d29f79bfa51f6419c864a94a3aae2b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2384,7 +2384,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2008817199165086068, guid: 86d29f79bfa51f6419c864a94a3aae2b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -37
+      value: 54
       objectReference: {fileID: 0}
     - target: {fileID: 2008817199165086068, guid: 86d29f79bfa51f6419c864a94a3aae2b, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -2409,13 +2409,14 @@ PrefabInstance:
     - target: {fileID: 2266575661249847725, guid: 86d29f79bfa51f6419c864a94a3aae2b, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 83efad969d739b246be5f2388a29eb0b, type: 3}
+      objectReference: {fileID: 21300000, guid: 3de7690a15ce5ca40b8ff694fb99365c, type: 3}
     - target: {fileID: 8162883225686411751, guid: 86d29f79bfa51f6419c864a94a3aae2b, type: 3}
       propertyPath: m_Name
       value: MoaoToLivingRoom
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7806356947986882278, guid: 86d29f79bfa51f6419c864a94a3aae2b, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 86d29f79bfa51f6419c864a94a3aae2b, type: 3}
