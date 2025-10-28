@@ -85,7 +85,7 @@ public class GameContext : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.B))
         {
-            packageUI.gameObject.SetActive(true);
+            packageUI.gameObject.SetActive(!packageUI.gameObject.activeSelf);
             packageUI.UpdateUI();
         }
         if (Input.GetKeyDown(KeyCode.Escape))

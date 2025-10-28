@@ -45,7 +45,8 @@ public class TaskManager : MonoBehaviour
 
     private void AddTask()
     {
-        int currentStage = GameDataManager.GetCurrentGameStage();
+        int currentStage = GameStateManager.Instance.GetCurrentGameState() - 1;
+        Debug.Log($"当前阶段为{currentStage}");
         if (taskList[currentStage] == null || taskList[currentStage].flag == null) return;
         taskUI.task = taskList[currentStage];
     }
