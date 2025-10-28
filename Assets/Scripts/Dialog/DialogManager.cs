@@ -271,7 +271,6 @@ public class DiaLogManager : MonoBehaviour
         else if (cells[0] == "&" && int.Parse(cells[1]) == dialogIndex)
         {
             next.gameObject.SetActive(false);//隐藏原来的按钮
-            onNextCallBack?.Invoke();
             GenerateOption(dialogIndex);
         }
         else if (cells[0] == "END" && int.Parse(cells[1]) == dialogIndex)
