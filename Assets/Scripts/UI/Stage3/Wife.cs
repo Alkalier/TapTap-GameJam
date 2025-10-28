@@ -33,13 +33,9 @@ public class Wife : HotspotSceneItem
             && flagService.IsReached("FLG_STAGE03_FRIEND_C_TALKED"))
         {
             flagService.Reach("FLG_STAGE03_ALL_DIALOGUES_DONE");
-            manager.EnterPhoto();
+            StartCoroutine(manager.EnterPhoto());
         }
         isInteractable = false;
     }
 
-    private void EnterPhoto()
-    {
-        
-    }
 }

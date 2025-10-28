@@ -428,6 +428,9 @@ MonoBehaviour:
   scaleOnHover: 0
   cursorType: 0
   cursorOnHover: 1
+  obj: {fileID: 0}
+  startPos: {fileID: 0}
+  endPos: {fileID: 0}
   OnPickup:
     m_PersistentCalls:
       m_Calls: []
@@ -435,8 +438,8 @@ MonoBehaviour:
   ConsumeAps: 00000000
   flagConditions: []
   interactFlagConditions: []
-  NormalImage: {fileID: 21300000, guid: 839253a7d0d86d940a4a953233724cdc, type: 3}
-  TalkingImage: {fileID: 21300000, guid: dafd3577917416842bb0a0bfba225f0d, type: 3}
+  NormalImage: {fileID: 21300000, guid: dafd3577917416842bb0a0bfba225f0d, type: 3}
+  TalkingImage: {fileID: 21300000, guid: 839253a7d0d86d940a4a953233724cdc, type: 3}
   manager: {fileID: 1375305957}
   image: {fileID: 211485111}
 --- !u!1 &397412044
@@ -1436,6 +1439,9 @@ MonoBehaviour:
   scaleOnHover: 0
   cursorType: 0
   cursorOnHover: 1
+  obj: {fileID: 0}
+  startPos: {fileID: 0}
+  endPos: {fileID: 0}
   OnPickup:
     m_PersistentCalls:
       m_Calls: []
@@ -1833,6 +1839,9 @@ MonoBehaviour:
   scaleOnHover: 0
   cursorType: 0
   cursorOnHover: 1
+  obj: {fileID: 0}
+  startPos: {fileID: 0}
+  endPos: {fileID: 0}
   OnPickup:
     m_PersistentCalls:
       m_Calls: []
@@ -2290,6 +2299,9 @@ MonoBehaviour:
   scaleOnHover: 0
   cursorType: 0
   cursorOnHover: 1
+  obj: {fileID: 0}
+  startPos: {fileID: 0}
+  endPos: {fileID: 0}
   OnPickup:
     m_PersistentCalls:
       m_Calls: []
@@ -2403,7 +2415,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: d74f84a4cbc79274faf5ca3ffbedcb93, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e6b0d6f7f42a25b418a4eb60755f75aa, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
