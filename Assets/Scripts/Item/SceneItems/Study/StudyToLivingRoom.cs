@@ -10,6 +10,11 @@ public class StudyToLivingRoom : NormalSceneItem
     }
     private void ChangeToLivingRoom()
     {
+        if(GameStateManager.Instance.GetCurrentGameState() == 2)
+        {
+            SceneController.instance.LoadSceneWithLoading("Monian's Room");
+            return;
+        }
         GameDataManager.SetSpecialCameraName("客厅");
         SceneController.instance.LoadSceneWithLoading("SpecialSceneGroup");
         WwiseManager.PlaySfxOnly(WwiseEvents.OpenDoor);

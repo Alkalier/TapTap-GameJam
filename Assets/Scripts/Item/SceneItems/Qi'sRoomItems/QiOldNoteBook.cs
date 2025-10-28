@@ -26,6 +26,12 @@ public class QiOldNoteBook : HotspotSceneItem
         base.Interact();
         WwiseManager.PlaySfxOnly(WwiseEvents.Book);
     }
+    protected override void UpdateState()
+    {
+        base.UpdateState();
+        if (currentState == 0) obj = NotebookFeature01;
+        else if(currentState == 1) obj = NotebookFeature02;
+    }
     protected override void InitializeInteracts()
     {
         OnInteracts.Add(new UnityEvent());

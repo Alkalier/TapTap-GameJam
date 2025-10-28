@@ -24,6 +24,7 @@ public class Paper1 : HotspotSceneItem
         if (!isPickable) return;
         cursorService.SetCursor(lastCursorType);
         flagService.Reach("FLG_STAGE01_QI_PAPER1");
+        PickUp();
         if (packageService.GetItem("ITEM_PAPER_3") != null && packageService.GetItem("ITEM_PAPER_2") != null)
         {
             packageService.DeleteItem(itemId);
@@ -32,7 +33,6 @@ public class Paper1 : HotspotSceneItem
             packageService.AddItem("ITEM_KEY_BANANA");
             flagService.Reach("FLG_STAGE01_PAPERS_COMBINED");
         }
-        PickUp();
     }
     protected override void OnDisable()
     {
