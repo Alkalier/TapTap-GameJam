@@ -8,8 +8,9 @@ public class QiOldNoteBook : HotspotSceneItem
 {
     public GameObject NotebookFeature01;
     public GameObject NotebookFeature02;
-    public void Awake()
+    protected override void InitializeState()
     {
+        base.InitializeState();
         if (GameStateManager.Instance.GetCurrentGameState() == 1 ||
             GameStateManager.Instance.GetCurrentGameState() == 4)
         {
@@ -17,7 +18,7 @@ public class QiOldNoteBook : HotspotSceneItem
         }
         else
         {
-            if(SceneManager.GetActiveScene().name != "Li's Room") Hide();
+            if (SceneManager.GetActiveScene().name != "Li's Room") Hide();
         }
     }
     public override void Interact()

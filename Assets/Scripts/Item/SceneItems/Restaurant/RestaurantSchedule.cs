@@ -5,8 +5,10 @@ using UnityEngine.SceneManagement;
 
 public class RestaurantSchedule : HotspotSceneItem
 {
-    public void Awake()
+
+    protected override void InitializeState()
     {
+        base.InitializeState();
         if (GameStateManager.Instance.GetCurrentGameState() == 1 ||
             GameStateManager.Instance.GetCurrentGameState() == 4)
         {
@@ -17,7 +19,6 @@ public class RestaurantSchedule : HotspotSceneItem
             if (SceneManager.GetActiveScene().name != "Qi's Room") Hide();
         }
     }
-    
     public override void Interact()
     {
         base.Interact();

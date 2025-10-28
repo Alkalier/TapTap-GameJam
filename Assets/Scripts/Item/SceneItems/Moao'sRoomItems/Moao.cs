@@ -5,8 +5,9 @@ using UnityEngine.SceneManagement;
 
 public class Moao : NormalSceneItem
 {
-    void Awake()
+    protected override void InitState()
     {
+        base.InitState();
         if (!GameContext.Instance.FlagService.IsReached("FLG_STAGE01_AP_CLEAR")
             && SceneManager.GetActiveScene().name != "Study")
         {
@@ -19,7 +20,6 @@ public class Moao : NormalSceneItem
         }
         if (!GameContext.Instance.FlagService.IsReached("FLG_STAGE01_AP_CLEAR")) isInteractable = false;
     }
-
     protected override void InitializeInteract()
     {
         

@@ -4,8 +4,5 @@ using UnityEngine;
 
 public class PackagePaper2 : HotspotPackageItem
 {
-    protected override void InitializeUses()
-    {
-        
-    }
+    
 }

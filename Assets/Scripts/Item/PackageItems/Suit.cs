@@ -13,7 +13,7 @@ public class Suit : NormalPackageItem
     }
     protected override void InitializeUse()
     {
-        EventCenter.AddListener(GameEvents.OnActionPointChanged, Forgive);
+        OnUse.AddListener(() => { });
     }
 
     private void Forgive()

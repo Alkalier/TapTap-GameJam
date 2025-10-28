@@ -47,6 +47,8 @@ public class MonianRoomManager : MonoBehaviour
         
         else if (flagService.IsReached("FLG_STAGE03_COMPLETED") && !flagService.IsReached("FLG_STAGE04_FIRST_BEDROOM"))
         {
+            GameContext.Instance.apUI.gameObject.SetActive(false);
+            TaskManager.Instance.taskUI.gameObject.SetActive(false);
             WhiteImage.SetActive(true);
             StartCoroutine(Stage_4_Start());
         }

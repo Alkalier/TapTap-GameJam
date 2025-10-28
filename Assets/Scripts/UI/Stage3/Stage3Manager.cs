@@ -51,17 +51,24 @@ public class Stage3Manager : MonoBehaviour
         StartCoroutine(UpdateProgressBar());
     }
 
-    public void EnterPhoto()
+    public IEnumerator EnterPhoto()
     {
+        float elt = 0;
+        while(elt < 2f)
+        {
+            elt += Time.deltaTime;
+            yield return null;
+        }
         if (flagService.IsReached("FLG_STAGE03_ALL_DIALOGUES_DONE"))
         {
-            GameContext.Instance.DiaLogManager.StartDialog(155, PhotoAppear, true);
+            GameContext.Instance.DiaLogManager.StartDialog(150, PhotoAppear, true);
         }
     }
     private void PhotoAppear()
     {
-        DOTweenUIUtility.UI_FadeIn(photoUI,photoUIAppearDuration);
+        DOTweenUIUtility.UI_FadeIn(photoUI, photoUIAppearDuration);
     }
+    
     public void OnPhotoButtonDown()
     {
         DOTweenUIUtility.UI_FadeIn(photoWhiteImage.gameObject, photoFadeInDuration);

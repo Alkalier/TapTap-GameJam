@@ -8,8 +8,9 @@ public class AdoptionRecord : HotspotSceneItem
     [SerializeField] private GameObject FirstObj;
     [SerializeField] private GameObject SecondObj;
     [SerializeField] private GameObject ThirdObj;
-    public void Awake()
+    protected override void InitializeState()
     {
+        base.InitializeState();
         if (GameStateManager.Instance.GetCurrentGameState() == 1 ||
             GameStateManager.Instance.GetCurrentGameState() == 4)
         {
@@ -20,7 +21,6 @@ public class AdoptionRecord : HotspotSceneItem
             if (SceneManager.GetActiveScene().name != "Monian's Room") Hide();
         }
     }
-    
     public override void Interact()
     {
         base.Interact();

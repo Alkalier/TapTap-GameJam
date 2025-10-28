@@ -69,7 +69,15 @@ public class MenuManager : MonoBehaviour
     public void LoadGame()
     {
         WwiseManager.Play(WwiseEvents.ButtonClick);
-        SaveLoadService.LoadAutoSave();     
+        SaveLoadService.LoadAutoSave();
+        
+        if (GameStateManager.Instance.GetCurrentGameState() == 1
+            || GameStateManager.Instance.GetCurrentGameState() == 2)
+            WwiseManager.ChangeBGM(WwiseEvents.Music_Daily, 1.5f);
+        else if (GameStateManager.Instance.GetCurrentGameState() == 3)
+            WwiseManager.ChangeBGM(WwiseEvents.Music_Warm, 1.5f);
+        else if (GameStateManager.Instance.GetCurrentGameState() == 4)
+            WwiseManager.ChangeBGM(WwiseEvents.Music_Broken, 1.5f);
     }
     public void StartGame()
     {
@@ -79,7 +87,7 @@ public class MenuManager : MonoBehaviour
         flagService.Reach("FLG_STAGE01_ENTERED");
 
         WwiseManager.Play(WwiseEvents.ButtonClick);
-        WwiseManager.ChangeBGM(WwiseEvents.Music_Daily, 2);
+        WwiseManager.ChangeBGM(WwiseEvents.Music_Daily, 1.5f);
         SceneController.instance.LoadSceneWithLoading("Monian's Room");
     }
     public void EndGame()

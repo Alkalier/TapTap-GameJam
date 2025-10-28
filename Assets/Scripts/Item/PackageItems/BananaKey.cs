@@ -4,8 +4,5 @@ using UnityEngine;
 
 public class BananaKey : HotspotPackageItem
 {
-    protected override void InitializeUses()
-    {
-        
-    }
+    
 }

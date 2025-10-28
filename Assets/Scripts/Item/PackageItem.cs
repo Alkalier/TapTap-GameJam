@@ -63,8 +63,7 @@ public abstract class PackageItem : Item
         {
             GameDataManager.SetCurrentItemID(itemId);
             DisplayItemText();
-            // TODO:测试用 后期删掉
-            // Use();
+            Use();
         }
     }
     protected abstract void Examine();

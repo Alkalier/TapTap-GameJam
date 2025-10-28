@@ -8,8 +8,16 @@ public class RestaurantRadio : HotspotSceneItem
     [SerializeField] private RadioUI radioUI;
     [SerializeField] private RectTransform startPosC;
     [SerializeField] private RectTransform endPosC;
-    public void Awake()
+    protected override void InitializeInteracts()
     {
+        OnInteracts.Add(new UnityEngine.Events.UnityEvent());
+        OnInteracts.Add(new UnityEngine.Events.UnityEvent());
+        OnInteracts[0].AddListener(FirstStage);
+        OnInteracts[1].AddListener(SecondStage);
+    }
+    protected override void InitializeState()
+    {
+        base.InitializeState();        
         if (GameStateManager.Instance.GetCurrentGameState() == 1 ||
             GameStateManager.Instance.GetCurrentGameState() == 4)
         {
@@ -19,13 +27,6 @@ public class RestaurantRadio : HotspotSceneItem
         {
             if(SceneManager.GetActiveScene().name != "Moao's Room") Hide();
         }
-    }
-    protected override void InitializeInteracts()
-    {
-        OnInteracts.Add(new UnityEngine.Events.UnityEvent());
-        OnInteracts.Add(new UnityEngine.Events.UnityEvent());
-        OnInteracts[0].AddListener(FirstStage);
-        OnInteracts[1].AddListener(SecondStage);
     }
     private void FirstStage()
     {

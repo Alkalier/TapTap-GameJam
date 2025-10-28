@@ -6,8 +6,9 @@ using UnityEngine.SceneManagement;
 
 public class MoaosDoll : NormalSceneItem
 {
-    public void Awake()
+    protected override void InitState()
     {
+        base.InitState();
         if (GameStateManager.Instance.GetCurrentGameState() == 1 ||
             GameStateManager.Instance.GetCurrentGameState() == 4)
         {
@@ -15,7 +16,7 @@ public class MoaosDoll : NormalSceneItem
         }
         else
         {
-            if(SceneManager.GetActiveScene().name != "Li's Room") Hide();
+            if (SceneManager.GetActiveScene().name != "Li's Room") Hide();
         }
     }
     public override void Interact()

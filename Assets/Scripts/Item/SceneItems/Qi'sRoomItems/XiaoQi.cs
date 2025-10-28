@@ -5,8 +5,9 @@ using UnityEngine.SceneManagement;
 
 public class XiaoQi : NormalSceneItem
 {
-    void Awake()
+    protected override void InitState()
     {
+        base.InitState();
         if (!GameContext.Instance.FlagService.IsReached("FLG_STAGE01_AP_CLEAR")
             && SceneManager.GetActiveScene().name != "Study")
         {
@@ -20,7 +21,6 @@ public class XiaoQi : NormalSceneItem
 
         if (!GameContext.Instance.FlagService.IsReached("FLG_STAGE01_AP_CLEAR")) isInteractable = false;
     }
-
     protected override void InitializeInteract()
     {
         OnInteract.AddListener(() => { GameContext.Instance.DiaLogManager.StartDialog(156, null, false); });

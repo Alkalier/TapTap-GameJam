@@ -15,6 +15,7 @@ public class SpecialTalkingScene : MonoBehaviour
     {
         flagService = GameContext.Instance.FlagService;
         GameContext.Instance.apUI.gameObject.SetActive(false);
+        TaskManager.Instance.taskUI.gameObject.SetActive(false);
         foreach (var panel in panels)
         {
             panel.SetActive(false);
@@ -40,7 +41,6 @@ public class SpecialTalkingScene : MonoBehaviour
         if (SceneManager.GetActiveScene().name != "SpecialTalkingScene") return;
 
         panels[currentPanel].SetActive(false);
-
         if (isRandomPanel)
         {
             int randomInt = Random.Range(0, panels.Count);

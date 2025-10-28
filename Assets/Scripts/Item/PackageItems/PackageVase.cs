@@ -4,8 +4,5 @@ using UnityEngine;
 
 public class PackageVase : HotspotPackageItem
 {
-    protected override void InitializeUses()
-    {
-        
-    }
+    
 }
