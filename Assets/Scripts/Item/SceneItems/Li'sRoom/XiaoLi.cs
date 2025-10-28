@@ -20,6 +20,21 @@ public class XiaoLi : NormalSceneItem
         }
         if (!GameContext.Instance.FlagService.IsReached("FLG_STAGE01_AP_CLEAR")) isInteractable = false;
     }
+    protected override void UpdateState()
+    {
+        base.UpdateState();
+        if (!GameContext.Instance.FlagService.IsReached("FLG_STAGE01_AP_CLEAR")
+            && SceneManager.GetActiveScene().name != "Study")
+        {
+            Hide();
+        }
+        if (GameContext.Instance.FlagService.IsReached("FLG_STAGE01_AP_CLEAR")
+            && SceneManager.GetActiveScene().name != "Li's Room")
+        {
+            Hide();
+        }
+        if (!GameContext.Instance.FlagService.IsReached("FLG_STAGE01_AP_CLEAR")) isInteractable = false;
+    }
     protected override void InitializeInteract()
     {
         OnInteract.AddListener(() => { GameContext.Instance.DiaLogManager.StartDialog(177, null, false); });

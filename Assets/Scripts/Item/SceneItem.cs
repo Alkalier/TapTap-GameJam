@@ -157,6 +157,7 @@ public abstract class SceneItem : Item
         canvasGroup.alpha = 0;
         canvasGroup.interactable = false;
         isInteractable = false;
+        canvasGroup.blocksRaycasts = false;
     }
     public UnityEvent OnPickup;
     public override void ResetItem()

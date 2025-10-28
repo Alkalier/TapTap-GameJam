@@ -21,6 +21,22 @@ public class XiaoQi : NormalSceneItem
 
         if (!GameContext.Instance.FlagService.IsReached("FLG_STAGE01_AP_CLEAR")) isInteractable = false;
     }
+    protected override void UpdateState()
+    {
+        base.UpdateState();
+        if (!GameContext.Instance.FlagService.IsReached("FLG_STAGE01_AP_CLEAR")
+            && SceneManager.GetActiveScene().name != "Study")
+        {
+            Hide();
+        }
+        if (GameContext.Instance.FlagService.IsReached("FLG_STAGE01_AP_CLEAR")
+            && SceneManager.GetActiveScene().name != "Qi's Room")
+        {
+            Hide();
+        }
+
+        if (!GameContext.Instance.FlagService.IsReached("FLG_STAGE01_AP_CLEAR")) isInteractable = false;
+    }
     protected override void InitializeInteract()
     {
         OnInteract.AddListener(() => { GameContext.Instance.DiaLogManager.StartDialog(156, null, false); });
