@@ -19175,11 +19175,11 @@ Content provided by Vincent Gagnon
 								</Reference>
 							</ReferenceList>
 							<ChildrenList>
-								<AudioFileSource Name="music_warm_02" ID="{3EF865B7-8923-4DBD-A77E-2EB976DC274E}">
+								<AudioFileSource Name="music_warm_02" ID="{C302EE8B-61EA-4385-82A6-4DAB65A964B6}">
 									<PropertyList>
 										<Property Name="VolumeOffset" Type="Real64">
 											<ValueList>
-												<Value>-15</Value>
+												<Value>-20</Value>
 											</ValueList>
 										</Property>
 									</PropertyList>
@@ -19265,7 +19265,7 @@ Content provided by Vincent Gagnon
 								</ObjectList>
 							</ObjectLists>
 							<ActiveSourceList>
-								<ActiveSource Name="music_warm_02" ID="{3EF865B7-8923-4DBD-A77E-2EB976DC274E}" Platform="Linked"/>
+								<ActiveSource Name="music_warm_02" ID="{C302EE8B-61EA-4385-82A6-4DAB65A964B6}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 						<Sound Name="dailymusic_musicbox" ID="{1B35328B-B0DA-4AA4-882A-FEC623F49A62}" ShortID="817579885">
@@ -19483,6 +19483,117 @@ Content provided by Vincent Gagnon
 							</ObjectLists>
 							<ActiveSourceList>
 								<ActiveSource Name="broken" ID="{4EB07303-F305-4BE1-BF38-FCF87F047C48}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="playlist" ID="{B03FA9CE-21DC-46FC-BC17-684D8DDC7076}" ShortID="4392537">
+							<PropertyList>
+								<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+								<Property Name="IsStreamingEnabled" Type="bool">
+									<ValueList>
+										<Value>True</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{41FBDBBC-0CB3-4E4F-8AAD-AE23F6A62BB8}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Master Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{DE43FD8C-AF11-477D-B5E6-92B4CE1095E1}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="music_playlist" ID="{65E59E8E-D3D1-4C93-AB89-36039A226115}">
+									<PropertyList>
+										<Property Name="VolumeOffset" Type="Real64">
+											<ValueList>
+												<Value>-18</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>music.playlist.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="39359129"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="RTPC">
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{C9A4F747-C0D6-4BA4-A6D2-E7493867550A}" ShortID="352605752">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_all" ID="{47F0492B-9AC5-4814-B91E-3483908A4BCA}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{BA5FB945-55FB-43FC-BDCD-F00F5C60CF68}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+									<Reference>
+										<Local>
+											<RTPC Name="" ID="{C86DF506-BD30-465C-9208-B119AB4AC7C2}" ShortID="247384589">
+												<PropertyList>
+													<Property Name="PropertyName" Type="string" Value="Volume"/>
+												</PropertyList>
+												<ReferenceList>
+													<Reference Name="ControlInput">
+														<ObjectRef Name="vol_music" ID="{B814F69C-EC99-49B0-B789-CCF4B094AB8F}" WorkUnitID="{E4CFA5B8-56F0-4D4C-AF4C-7CD6EBC552D5}"/>
+													</Reference>
+													<Reference Name="Curve">
+														<Custom>
+															<Curve Name="" ID="{EF0E4E25-A901-4ECA-8441-DC7E2A57282A}">
+																<PropertyList>
+																	<Property Name="Flags" Type="int32" Value="3"/>
+																</PropertyList>
+																<PointList>
+																	<Point>
+																		<XPos>0</XPos>
+																		<YPos>-200</YPos>
+																		<Flags>5</Flags>
+																	</Point>
+																	<Point>
+																		<XPos>100</XPos>
+																		<YPos>0</YPos>
+																		<Flags>37</Flags>
+																	</Point>
+																</PointList>
+															</Curve>
+														</Custom>
+													</Reference>
+												</ReferenceList>
+											</RTPC>
+										</Local>
+									</Reference>
+								</ObjectList>
+							</ObjectLists>
+							<ActiveSourceList>
+								<ActiveSource Name="music_playlist" ID="{65E59E8E-D3D1-4C93-AB89-36039A226115}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 					</ChildrenList>
