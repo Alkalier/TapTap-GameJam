@@ -48,6 +48,7 @@ public class Stage3Manager : MonoBehaviour
     {
         cheersButtonUI.gameObject.SetActive(true);
         progressBar.fillAmount = 1f;
+        WwiseManager.PlaySfxOnly(WwiseEvents.Glass);
         StartCoroutine(UpdateProgressBar());
     }
 
@@ -88,6 +89,7 @@ public class Stage3Manager : MonoBehaviour
         }
         packageService.AddItem("ITEM_PHOTO_PARTY");
         //这里不需要异步场景加载
+        GameStateManager.Instance.SetCurrentGameState(4);
         SceneController.instance.LoadSceneDirect("Monian's Room");
     }
     private IEnumerator UpdateProgressBar()

@@ -88,6 +88,7 @@ public class RadioUI : MonoBehaviour
         currentDecimal = 50;
         currentInteger = 50;
         gameObject.SetActive(false);
+        WwiseManager.StopSFX();
         if (GameStateManager.Instance.GetCurrentGameState() != 2) return;
 
         if (flagService.IsReached("FLG_STAGE02_RADIO_BROADCAST_SECOND")
