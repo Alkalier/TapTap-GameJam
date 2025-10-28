@@ -70,8 +70,10 @@ public abstract class NormalSceneItem : SceneItem
     }
     protected virtual void OnDisable()
     {
+        cursorService.SetCursor(lastCursorType);
         EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateState);
         OnInteract.RemoveAllListeners();
+        cursorService.SetCursor(lastCursorType);
     }
 
     protected override void DisplayText()

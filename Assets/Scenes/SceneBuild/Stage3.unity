@@ -517,7 +517,7 @@ MonoBehaviour:
   NormalImage: {fileID: 21300000, guid: 839253a7d0d86d940a4a953233724cdc, type: 3}
   TalkingImage: {fileID: 21300000, guid: dafd3577917416842bb0a0bfba225f0d, type: 3}
   manager: {fileID: 1375305957}
-  image: {fileID: 0}
+  image: {fileID: 211485111}
 --- !u!1 &397412044
 GameObject:
   m_ObjectHideFlags: 0
@@ -1605,7 +1605,7 @@ MonoBehaviour:
   NormalImage: {fileID: 21300000, guid: 1026ff8b59fd91f44bf461f1ef866547, type: 3}
   TalkingImage: {fileID: 21300000, guid: 72071431841632045af7f73d0287b3c9, type: 3}
   manager: {fileID: 1375305957}
-  image: {fileID: 0}
+  image: {fileID: 1940353704}
 --- !u!1 &1295780087
 GameObject:
   m_ObjectHideFlags: 0
@@ -1723,6 +1723,7 @@ MonoBehaviour:
   photoFadeInDuration: 0.2
   photoWhiteImage: {fileID: 1494943080}
   memoryImage: {fileID: 1295780089}
+  cheersImage: {fileID: 89334164}
 --- !u!4 &1375305958
 Transform:
   m_ObjectHideFlags: 0
@@ -2001,7 +2002,7 @@ MonoBehaviour:
   NormalImage: {fileID: 21300000, guid: 814d8d2dc42669549b84b5a83269b53a, type: 3}
   TalkingImage: {fileID: 21300000, guid: 31701d14767f8c64e951df19875946a6, type: 3}
   manager: {fileID: 1375305957}
-  image: {fileID: 0}
+  image: {fileID: 743477689}
 --- !u!1 &1781519972
 GameObject:
   m_ObjectHideFlags: 0
@@ -2458,7 +2459,7 @@ MonoBehaviour:
   NormalImage: {fileID: 21300000, guid: b09da464379d7ac4cae065fe8acb3f47, type: 3}
   TalkingImage: {fileID: 21300000, guid: b1d860ddc253e064fa5841eee2715106, type: 3}
   manager: {fileID: 1375305957}
-  image: {fileID: 0}
+  image: {fileID: 397412046}
 --- !u!1 &2045941685
 GameObject:
   m_ObjectHideFlags: 0

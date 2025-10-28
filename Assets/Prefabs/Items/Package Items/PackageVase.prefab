@@ -94,7 +94,7 @@ MonoBehaviour:
   cursorType: 0
   hoverTime: 0
   useStates:
-  - examineText: "\u8FD9\u4E2A\u4E1C\u897F\u662F\u5728\u8FD9\u91CC\u7684\u5417\uFF1F"
+  - examineText: "\u8FD9\u4E2A\u4E1C\u897F\u8981\u653E\u5728\u54EA\u91CC\uFF1F"
     successText: "\u653E\u597D\u4E86"
     failureText: "\u4E0D\u8BE5\u653E\u8FD9\u91CC"
     useFlagCondition: []

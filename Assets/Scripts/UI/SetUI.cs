@@ -10,8 +10,14 @@ public class SetUI : MonoBehaviour
     public Slider effectSlider;
     public Slider volumeSlider;
 
-    public void UpdateEffect() => EventCenter.Broadcast(GameEvents.OnEffectVolumeChanged, effectSlider.value);
-    public void UpdateVolume() => EventCenter.Broadcast(GameEvents.OnVolumeChanged, volumeSlider.value);
-    public void UpdateBGM() => EventCenter.Broadcast(GameEvents.OnEffectVolumeChanged, bgmSlider.value);
+    public void UpdateEffect() => EventCenter.Broadcast(GameEvents.OnEffectVolumeChanged, effectSlider.value * 100);
+    public void UpdateVolume() => EventCenter.Broadcast(GameEvents.OnVolumeChanged, volumeSlider.value * 100);
+    public void UpdateBGM() => EventCenter.Broadcast(GameEvents.OnBGMVolumeChanged, bgmSlider.value * 100);
     public void Close() => gameObject.SetActive(false);
+    private void Start()
+    {
+        effectSlider.value = GameDataManager.sfxVolume / 100f;
+        volumeSlider.value = GameDataManager.allVolume / 100f;
+        bgmSlider.value = GameDataManager.musicVolume / 100f;
+    }
 }

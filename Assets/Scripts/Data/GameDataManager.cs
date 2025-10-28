@@ -22,6 +22,23 @@ public static class GameDataManager
     //TODO:存储_isVaseInPackage，_vaseState
     private static bool _isVaseInPackage = false;
     private static int _vaseState = 1;
+    public static void SetMusicvolume(float volume)
+    {
+        musicVolume = volume;
+        WwiseManager.SetVolume(WwiseSoundSwitch.MusicVolume, volume);
+    }
+
+    public static void SetSfxvolume(float volume)
+    {
+        sfxVolume = volume;
+        WwiseManager.SetVolume(WwiseSoundSwitch.SFXVolume, volume);
+    }
+    
+    public static void SetAllvolume(float volume)
+    {
+        allVolume = volume;
+        WwiseManager.SetVolume(WwiseSoundSwitch.TotalVolume, volume);
+    }
     public static int GetVaseState()
     {
         return _vaseState;

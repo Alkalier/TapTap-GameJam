@@ -94,7 +94,25 @@ MonoBehaviour:
   cursorType: 0
   hoverTime: 0
   useStates:
-  - examineText: 
+  - examineText: "\u4ECA\u5929\u7684\u805A\u4F1A\u5408\u7167\uFF0C\u4E5F\u662F\u6211\u7684\u751F\u65E5"
+    successText: 
+    failureText: 
+    useFlagCondition: []
+    consumeOnUse: 0
+    consumeAp: 0
+  - examineText: "\u8FD9\u662F\u4EC0\u4E48\u65E5\u5B50\u6765\u7740\uFF1F\u6211\u8BB0\u4E0D\u592A\u6E05\u4E86\u2026\u2026"
+    successText: 
+    failureText: 
+    useFlagCondition: []
+    consumeOnUse: 0
+    consumeAp: 0
+  - examineText: "\u805A\u4F1A\u2026\u2026\u751F\u65E5\u2026\u2026\u4F73\u4F73\u2026\u2026"
+    successText: "\u6211\u60F3\u8D77\u6765\u4E86\uFF01\u6211\u7684\u751F\u65E5\u548C\u5979\u7684\u751F\u65E5\u53EA\u5DEE11\u5929,\u6240\u4EE5.....\u6211\u7684\u751F\u65E5\u662F9\u670812\u65E5"
+    failureText: 
+    useFlagCondition: []
+    consumeOnUse: 0
+    consumeAp: 0
+  - examineText: "\u805A\u4F1A\u2026\u2026\u751F\u65E5\u2026\u2026\u4F73\u4F73\u2026\u2026"
     successText: 
     failureText: 
     useFlagCondition: []

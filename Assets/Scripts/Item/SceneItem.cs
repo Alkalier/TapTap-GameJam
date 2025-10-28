@@ -25,14 +25,14 @@ public abstract class SceneItem : Item
     [Header("光标设置")]
     public CursorType cursorType = CursorType.Default;
     public bool cursorOnHover = true;
-    private CursorType lastCursorType = CursorType.Default;
+    protected CursorType lastCursorType = CursorType.Default;
 
     protected FlagService flagService;
     protected CursorService cursorService;
     protected PackageService packageService;
     private Vector3 originalScale; // 初始缩放（保存物体原始大小）
     private bool isHovering = false; // 当前是否正在悬停
-    Vector3 targetScale = new Vector3(1.0f, 1.0f, 1.0f);
+    Vector3 targetScale;
 
     protected virtual void OutLine()
     {
@@ -87,6 +87,7 @@ public abstract class SceneItem : Item
         itemId = itemData.itemId;
         Init();
         originalScale = transform.localScale;
+        targetScale = transform.localScale;
     }
 
     protected virtual void Update()

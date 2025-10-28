@@ -20,6 +20,7 @@ public class Stage3Manager : MonoBehaviour
     [SerializeField] private float photoFadeInDuration = 0.2f;
     [SerializeField] private Image photoWhiteImage;
     [SerializeField] private Image memoryImage;
+    [SerializeField] private Image cheersImage;
     private FlagService flagService;
     private PackageService packageService;
     private void Start()
@@ -28,6 +29,7 @@ public class Stage3Manager : MonoBehaviour
         cheersButtonUI.gameObject.SetActive(false);
         photoWhiteImage.gameObject.SetActive(false);
         memoryImage.gameObject.SetActive(true);
+        cheersImage.gameObject.SetActive(true);
         photoUI.SetActive(false);
         flagService = GameContext.Instance.FlagService;
         if (!flagService.IsReached("FLG_STAGE03_ENTERED"))
@@ -101,5 +103,6 @@ public class Stage3Manager : MonoBehaviour
         }
         // 进度条走完，隐藏按钮
         DOTweenUIUtility.UI_FadeOut(cheersButtonUI.gameObject, desireDuration);
+        DOTweenUIUtility.UI_FadeOut(cheersImage.gameObject, desireDuration);
     }
 }
