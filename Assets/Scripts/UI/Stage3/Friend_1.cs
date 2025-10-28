@@ -26,7 +26,6 @@ public class Friend_1 : HotspotSceneItem
     }
     private void ReachFlag()
     {
-        image.sprite = NormalImage;
         flagService.Reach("FLG_STAGE03_FRIEND_A_TALKED");
 
         if(flagService.IsReached("FLG_STAGE03_JIAJIA_TALKED")

@@ -78,7 +78,6 @@ public class GameStateManager : MonoBehaviour
                         flagService.Reach("FLG_STAGE01_COMPLETED");
                         _currentGameState++;
                         //TODO:切换第二阶段
-                        GameDataManager.SetMaxAp(10);
                         TaskManager.Instance.UpdateTaskTextWithClear();
                         SceneController.instance.LoadSceneWithLoading("Monian's Room");
                     }

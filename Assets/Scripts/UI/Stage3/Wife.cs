@@ -25,7 +25,6 @@ public class Wife : HotspotSceneItem
     }
     private void ReachFlag()
     {
-        image.sprite = NormalImage;
         flagService.Reach("FLG_STAGE03_JIAJIA_TALKED");
 
         if (flagService.IsReached("FLG_STAGE03_JIAJIA_TALKED")
