@@ -42,6 +42,8 @@ public class Calendar : HotspotSceneItem
         flagService.Reach("FLG_STAGE01_BEDROOM_CALENDAR");
         WwiseManager.Play(WwiseEvents.Book);
         TaskManager.Instance.taskUI.gameObject.SetActive(true);
+        GameContext.Instance.apUI.gameObject.SetActive(true);
+        TaskManager.Instance.UpdateTaskTextWithClear();
     }
     private void SecondState()
     {

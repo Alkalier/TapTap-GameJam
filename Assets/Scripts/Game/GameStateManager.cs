@@ -58,7 +58,8 @@ public class GameStateManager : MonoBehaviour
     private void ReloadState()
     {
         if (GameDataManager.GetCurrentAp() != 0) return;
-        if (_currentGameState == 1 && !flagService.IsReached("FLG_STAGE01_AP_CLEAR")) UpdateStateSave1();
+        if (_currentGameState == 1 && !flagService.IsReached("FLG_STAGE01_AP_CLEAR") 
+            && flagService.IsReached("FLG_STAGE01_CORRIDOR_RETURN_EVENT")) UpdateStateSave1();
         else SaveLoadService.LoadStageSave(_currentGameState);
         GameDataManager.SetCurrentAp(GameDataManager.GetMaxAp());
         Debug.Log($"当前阶段{_currentGameState}");

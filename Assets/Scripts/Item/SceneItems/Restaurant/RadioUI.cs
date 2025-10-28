@@ -87,6 +87,7 @@ public class RadioUI : MonoBehaviour
     {
         RecoverState();
         gameObject.SetActive(false);
+        WwiseManager.StopSFX();
         if (GameStateManager.Instance.GetCurrentGameState() != 2) return;
 
         if (flagService.IsReached("FLG_STAGE02_RADIO_BROADCAST_SECOND")

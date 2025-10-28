@@ -62,8 +62,8 @@ public abstract class PackageItem : Item
         if (canUse)
         {
             GameDataManager.SetCurrentItemID(itemId);
-            DisplayItemText();
             Use();
+            DisplayItemText();
         }
     }
     protected abstract void Examine();

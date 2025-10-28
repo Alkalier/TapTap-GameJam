@@ -29,7 +29,7 @@ public class MonianRoomManager : MonoBehaviour
 
             GameContext.Instance.DiaLogManager.DisplayText(dialogs[0].name,
                  dialogs[0].text, null, true);
-            GameContext.Instance.apUI.gameObject.SetActive(true);
+            GameContext.Instance.apUI.gameObject.SetActive(false);
             flagService.Reach("FLG_STAGE01_FIRST_BEDROOM");
         }
 
