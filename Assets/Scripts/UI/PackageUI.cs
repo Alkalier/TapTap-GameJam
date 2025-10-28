@@ -6,7 +6,6 @@ using UnityEngine.UI;
 public class PackageUI : MonoBehaviour
 {
     public static PackageUI Instance;
-    [SerializeField] public Image backgroundImage;
     public Transform packageItemGroup;
 
     void Awake()
@@ -39,7 +38,7 @@ public class PackageUI : MonoBehaviour
         }
     }
 
-    public void OnBackgroundClick()
+    public void ClosePackageUI()
     {
         gameObject.SetActive(false);
     }
