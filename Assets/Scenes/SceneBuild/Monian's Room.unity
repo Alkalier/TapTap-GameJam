@@ -353,11 +353,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6709223727806083912, guid: e90b6121c08d45e4ebf109417f252493, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 100
+      value: 171.4877
       objectReference: {fileID: 0}
     - target: {fileID: 6709223727806083912, guid: e90b6121c08d45e4ebf109417f252493, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 100
+      value: 173.3979
       objectReference: {fileID: 0}
     - target: {fileID: 6709223727806083912, guid: e90b6121c08d45e4ebf109417f252493, type: 3}
       propertyPath: m_LocalPosition.x
@@ -389,11 +389,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6709223727806083912, guid: e90b6121c08d45e4ebf109417f252493, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -231
+      value: -195.2561
       objectReference: {fileID: 0}
     - target: {fileID: 6709223727806083912, guid: e90b6121c08d45e4ebf109417f252493, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -216
+      value: -252.69891
       objectReference: {fileID: 0}
     - target: {fileID: 6709223727806083912, guid: e90b6121c08d45e4ebf109417f252493, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

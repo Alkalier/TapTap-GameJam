@@ -1896,7 +1896,6 @@ GameObject:
   - component: {fileID: 562093913}
   - component: {fileID: 562093916}
   - component: {fileID: 562093915}
-  - component: {fileID: 562093914}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -1923,62 +1922,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &562093914
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 562093912}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 562093915}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 295589257}
-        m_TargetAssemblyTypeName: PackageUI, Assembly-CSharp
-        m_MethodName: ClosePackageUI
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &562093915
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2296,7 +2239,7 @@ MonoBehaviour:
     isCompleted: 0
     flag: {fileID: 11400000, guid: e4750b906c4c85849902a01c39106217, type: 2}
     nextTaskIndex: 4
-  - taskDescription: "\u5C06\u82B1\u74F6\u5E26\u5230\u4E0B\u4E00\u4E2A\u623F\u95F4"
+  - taskDescription: "\u5C06\u82B1\u74F6\u5E26\u5230\u5C0F\u79BB\u623F\u95F4"
     isCompleted: 0
     flag: {fileID: 11400000, guid: 0bf831ad81985da409a4291a6f2b3be9, type: 2}
     nextTaskIndex: 7
@@ -2320,11 +2263,11 @@ MonoBehaviour:
     isCompleted: 0
     flag: {fileID: 11400000, guid: 6ce0c57885953914fa7d0857541914da, type: 2}
     nextTaskIndex: -1
-  - taskDescription: "\u5C06\u82B1\u74F6\u5E26*(\u4E0B\u4E00\u4E2A*(\u95F4"
+  - taskDescription: "\u5C06\u82B1\u74F6\u5E26*(\u5C0F\u9F50*(\u95F4"
     isCompleted: 0
     flag: {fileID: 11400000, guid: 9e1b35fdb2406ca40a8ab05be4b40094, type: 2}
     nextTaskIndex: 8
-  - taskDescription: " ()\u82B1\u860B^&\u5230\u4E0B@#\u623F~`@"
+  - taskDescription: " ()\u82B1\u860B&\u5230@\u50B2\u623F~`"
     isCompleted: 0
     flag: {fileID: 11400000, guid: f5de469ffbafa3e459171e91e6f3fca4, type: 2}
     nextTaskIndex: 9
@@ -4510,7 +4453,7 @@ MonoBehaviour:
   buttonGroup: {fileID: 215541525}
   effectManager: {fileID: 213412799}
   textSpeed: 0.05
-  corruptionChars: '!@#$%^&*()_+-=[]{}|;:,.<>?/~`'
+  corruptionChars: "\u95AD\u5F67\u93C4\u7CAC\u6D93\u20AC\u9358\u3221\u510F\u93B0\u8DE8\u6B91\u951B\u5C7D\u53FE\u7039\u70BA\u69BF\u59A4\u517C\u7274\u93C8\u6B91\u6D93\u6EC6\u30BF\u951B\u5C7C\u7B09\u9412\u8235\u579C\u93AC\u5E9D\u7B9E\u6D7C\u6C31\u7161\u95AC\u64B2\u7B02\u95C8\u3221\u6E41\u741B\u6E47\u951B\u5C7D\u5F35\u93AC\u5E9D\u7B9E\u934F\u3128\u97E9\u9470\u5C84\u20AC\u20AC\u9428\u52F6\u7D35"
   diaLogType: 0
   fadeInDuration: 1
 --- !u!1 &1638377220

@@ -359,7 +359,7 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: a9d6907fecff514fb1ab4d11d37de202
     GuidInternal: 
-    m_lastTime: -8584399780224561356
+    m_lastTime: -8584399340411282224
     List:
     - name: book
       guid: 51cba0402953974ab9a5053cffce82b9
@@ -699,8 +699,8 @@ MonoBehaviour:
         guid: 5767b285d7a6a048bb5e975fc89ca8cf
       Path: Events\Default Work Unit\sfx\kacha
       maxAttenuation: 0
-      maxDuration: 1.3846258
-      minDuration: 1.3846258
+      maxDuration: 0.42980272
+      minDuration: 0.42980272
     - name: key
       guid: db5970b23a63ce49ab0df2270a9c987d
       id: 1183067778
@@ -795,6 +795,26 @@ MonoBehaviour:
         ObjectType: 3
         guid: 6cbdc8b63f6cac4c946734e89a203824
       Path: Events\Default Work Unit\music\music_musicbox
+      maxAttenuation: 0
+      maxDuration: 0
+      minDuration: 0
+    - name: music_playlist
+      guid: bbd709947e9652459dd4c0e38e20a983
+      id: 2520593515
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: a9d6907fecff514fb1ab4d11d37de202
+      - ElementName: music
+        ObjectType: 4
+        guid: b0d58497fabaaa49b4be95efaa26273b
+      - ElementName: music_playlist
+        ObjectType: 3
+        guid: bbd709947e9652459dd4c0e38e20a983
+      Path: Events\Default Work Unit\music\music_playlist
       maxAttenuation: 0
       maxDuration: 0
       minDuration: 0
