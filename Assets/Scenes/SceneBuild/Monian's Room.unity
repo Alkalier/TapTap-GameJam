@@ -430,6 +430,10 @@ PrefabInstance:
       value: MonianToCorridor
       objectReference: {fileID: 0}
     - target: {fileID: 2556133043771672954, guid: 6c063f53f1099ef459d092682400db35, type: 3}
+      propertyPath: isDisplayText
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2556133043771672954, guid: 6c063f53f1099ef459d092682400db35, type: 3}
       propertyPath: isInteractable
       value: 0
       objectReference: {fileID: 0}
@@ -691,6 +695,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7179465277675006841, guid: 01b7a0b96ff067941a0f2aef481a56d3, type: 3}
+      propertyPath: outLineOnHover
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7179465277675006841, guid: 01b7a0b96ff067941a0f2aef481a56d3, type: 3}
+      propertyPath: scaleMultiplier
+      value: 1.2
+      objectReference: {fileID: 0}
     - target: {fileID: 7937859411599976277, guid: 01b7a0b96ff067941a0f2aef481a56d3, type: 3}
       propertyPath: m_Name
       value: Calendar (2)
@@ -819,6 +831,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 022c1d6508d63eb408f74d22c92876f3, type: 3}
+    - target: {fileID: 4198250178032806765, guid: 91d0436876605ae4a8ade36e93f921a1, type: 3}
+      propertyPath: outLineOnHover
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5398544213826067348, guid: 91d0436876605ae4a8ade36e93f921a1, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1276,6 +1292,10 @@ PrefabInstance:
     - target: {fileID: 7374941421036470314, guid: 137db9b2d4ce41e4c8d39f1f51449e95, type: 3}
       propertyPath: examineText
       value: "\u7A97\u6237\u5DF2\u7ECF\u6253\u5F00\u4E86\uFF0C\u5916\u9762\u98CE\u666F\u8FD8\u4E0D\u9519"
+      objectReference: {fileID: 0}
+    - target: {fileID: 7374941421036470314, guid: 137db9b2d4ce41e4c8d39f1f51449e95, type: 3}
+      propertyPath: outLineOnHover
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

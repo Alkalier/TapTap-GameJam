@@ -482,6 +482,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4385877619955385262, guid: 7757706b7efd4df4e8481a4d8052ae94, type: 3}
+      propertyPath: isDisplayText
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5860321727935969535, guid: 7757706b7efd4df4e8481a4d8052ae94, type: 3}
       propertyPath: m_Name
       value: Vase (1)
@@ -811,6 +815,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: a7b8dfceed0c5a44ba3efaba45403ff8, type: 3}
+    - target: {fileID: 7874542646053442587, guid: 1bb06f1195cf5834a9ae7d02ac171521, type: 3}
+      propertyPath: outLineOnHover
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -829,6 +837,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 967933042}
     m_Modifications:
+    - target: {fileID: 2934377364286689604, guid: 4a5096d8a5883414da804b6535e40c24, type: 3}
+      propertyPath: outLineOnHover
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8633573386333104559, guid: 4a5096d8a5883414da804b6535e40c24, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1205,6 +1217,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 0deac58befe72b448a6ad357694bb6db, type: 3}
+    - target: {fileID: 8584279978712995634, guid: 8d1f8677b29314247b498f7419299f12, type: 3}
+      propertyPath: outLineOnHover
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1576,6 +1592,10 @@ PrefabInstance:
     - target: {fileID: 1052800373540915161, guid: ba5555197bbc0fa4296103a2c7778d8c, type: 3}
       propertyPath: m_Name
       value: XiaoLi
+      objectReference: {fileID: 0}
+    - target: {fileID: 3760936988146772303, guid: ba5555197bbc0fa4296103a2c7778d8c, type: 3}
+      propertyPath: scaleOnHover
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3911372000988801627, guid: ba5555197bbc0fa4296103a2c7778d8c, type: 3}
       propertyPath: m_Text

@@ -135,7 +135,7 @@ public abstract class SceneItem : Item
         if (!isInteractable) return;
         Interact();
 
-        if (isDisplayText) return;
+        if (!isDisplayText) return;
         DisplayText();
         ShowObj();
     }

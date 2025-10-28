@@ -392,6 +392,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Adoption Record (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 6406400148312302300, guid: e90b6121c08d45e4ebf109417f252493, type: 3}
+      propertyPath: outLineOnHover
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6709223727806083912, guid: e90b6121c08d45e4ebf109417f252493, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1081,6 +1085,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: a7b8dfceed0c5a44ba3efaba45403ff8, type: 3}
+    - target: {fileID: 7874542646053442587, guid: 1bb06f1195cf5834a9ae7d02ac171521, type: 3}
+      propertyPath: outLineOnHover
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1297,6 +1305,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 0deac58befe72b448a6ad357694bb6db, type: 3}
+    - target: {fileID: 8584279978712995634, guid: 8d1f8677b29314247b498f7419299f12, type: 3}
+      propertyPath: outLineOnHover
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1561,11 +1573,19 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1294153561}
     - target: {fileID: 5986082931708783907, guid: f6c03511bf839ac489414871cee4a88a, type: 3}
+      propertyPath: endPosC
+      value: 
+      objectReference: {fileID: 1294153561}
+    - target: {fileID: 5986082931708783907, guid: f6c03511bf839ac489414871cee4a88a, type: 3}
       propertyPath: radioUI
       value: 
       objectReference: {fileID: 843057081}
     - target: {fileID: 5986082931708783907, guid: f6c03511bf839ac489414871cee4a88a, type: 3}
       propertyPath: startPos
+      value: 
+      objectReference: {fileID: 425139755}
+    - target: {fileID: 5986082931708783907, guid: f6c03511bf839ac489414871cee4a88a, type: 3}
+      propertyPath: startPosC
       value: 
       objectReference: {fileID: 425139755}
     m_RemovedComponents: []
@@ -2624,6 +2644,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5015860916531108127, guid: e1ac31ca0459e914e8d8a7144c9ce8b0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7785715461273495826, guid: e1ac31ca0459e914e8d8a7144c9ce8b0, type: 3}
+      propertyPath: scaleOnHover
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8971632711876074180, guid: e1ac31ca0459e914e8d8a7144c9ce8b0, type: 3}

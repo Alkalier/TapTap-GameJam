@@ -605,6 +605,14 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: f0823e01b6a507049bf37e5c67a46447, type: 3}
+    - target: {fileID: 5840766622616289602, guid: ce8de504b89de794092a531166db2ee7, type: 3}
+      propertyPath: outLineOnHover
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5840766622616289602, guid: ce8de504b89de794092a531166db2ee7, type: 3}
+      propertyPath: destoryOnPickup
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9209649482207562840, guid: ce8de504b89de794092a531166db2ee7, type: 3}
       propertyPath: m_Name
       value: Memorial photo (1)
@@ -1028,6 +1036,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: 760bb2f3829ba48448aec9b3a3941ad3, type: 3}
     - target: {fileID: 7724698261565274411, guid: 3e2eaa4fb93bb6e40b4cdc3f22376538, type: 3}
+      propertyPath: outLineOnHover
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7724698261565274411, guid: 3e2eaa4fb93bb6e40b4cdc3f22376538, type: 3}
       propertyPath: ConsumeAps.Array.size
       value: 4
       objectReference: {fileID: 0}
@@ -1222,6 +1234,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2018461928}
     m_Modifications:
+    - target: {fileID: 2796106115501462887, guid: 5a9c22d59dcdece4181cc01480b7ed59, type: 3}
+      propertyPath: outLineOnHover
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6403771439755600872, guid: 5a9c22d59dcdece4181cc01480b7ed59, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
