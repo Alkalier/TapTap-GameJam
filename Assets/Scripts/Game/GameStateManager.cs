@@ -58,7 +58,8 @@ public class GameStateManager : MonoBehaviour
     private void ReloadState()
     {
         if (GameDataManager.GetCurrentAp() != 0) return;
-        if (_currentGameState == 1 && !flagService.IsReached("FLG_STAGE01_AP_CLEAR")) UpdateStateSave1();
+        if (_currentGameState == 1 && !flagService.IsReached("FLG_STAGE01_AP_CLEAR") 
+            && flagService.IsReached("FLG_STAGE01_CORRIDOR_RETURN_EVENT")) UpdateStateSave1();
         else SaveLoadService.LoadStageSave(_currentGameState);
         GameDataManager.SetCurrentAp(GameDataManager.GetMaxAp());
         Debug.Log($"当前阶段{_currentGameState}");
@@ -78,8 +79,6 @@ public class GameStateManager : MonoBehaviour
                         flagService.Reach("FLG_STAGE01_COMPLETED");
                         _currentGameState++;
                         //TODO:切换第二阶段
-                        GameDataManager.SetMaxAp(10);
-                        TaskManager.Instance.UpdateTaskTextWithClear();
                         SceneController.instance.LoadSceneWithLoading("Monian's Room");
                     }
                 }
@@ -93,7 +92,6 @@ public class GameStateManager : MonoBehaviour
                 {
                     _currentGameState++;
                     flagService.Reach("FLG_STAGE02_REQUIRED_SET_COMPLETE");
-                    TaskManager.Instance.UpdateTaskTextWithClear();
                     SceneController.instance.LoadSceneWithLoading("SpecialTalkingScene");
                 }
                 else ReloadState();
@@ -106,7 +104,6 @@ public class GameStateManager : MonoBehaviour
                     {
                         _currentGameState++;
                         //TODO:切换第四阶段逻辑 回到房间中 部分UI崩坏等
-                        TaskManager.Instance.UpdateTaskTextWithClear();
                     }
                 }
                 else ReloadState();

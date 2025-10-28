@@ -5,8 +5,9 @@ using UnityEngine.SceneManagement;
 
 public class MedicalBook : NormalSceneItem
 {
-    public void Awake()
+    protected override void InitState()
     {
+        base.InitState();
         if (GameStateManager.Instance.GetCurrentGameState() == 1 ||
             GameStateManager.Instance.GetCurrentGameState() == 4)
         {
@@ -14,7 +15,7 @@ public class MedicalBook : NormalSceneItem
         }
         else
         {
-            if(SceneManager.GetActiveScene().name != "Moao's Room") Hide();
+            if (SceneManager.GetActiveScene().name != "Moao's Room") Hide();
         }
     }
     public override void Interact()

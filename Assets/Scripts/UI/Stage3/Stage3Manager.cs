@@ -14,11 +14,13 @@ public class Stage3Manager : MonoBehaviour
     [SerializeField] private float progressDuration = 3f; // 进度条持续时间（秒）
     [SerializeField] private float waitingDuration = 1.5f;
     [SerializeField] private float desireDuration = 2f;
-    [SerializeField] private Image photoUI;
+    [SerializeField] private GameObject photoUI;
     [SerializeField] private Button photoButton;
     [SerializeField] private float photoUIAppearDuration = 1f;
     [SerializeField] private float photoFadeInDuration = 0.2f;
     [SerializeField] private Image photoWhiteImage;
+    [SerializeField] private Image memoryImage;
+    [SerializeField] private Image cheersImage;
     private FlagService flagService;
     private PackageService packageService;
     private void Start()
@@ -26,7 +28,9 @@ public class Stage3Manager : MonoBehaviour
         GameContext.Instance.apUI.gameObject.SetActive(false);
         cheersButtonUI.gameObject.SetActive(false);
         photoWhiteImage.gameObject.SetActive(false);
-        photoUI.gameObject.SetActive(false);
+        memoryImage.gameObject.SetActive(true);
+        cheersImage.gameObject.SetActive(true);
+        photoUI.SetActive(false);
         flagService = GameContext.Instance.FlagService;
         if (!flagService.IsReached("FLG_STAGE03_ENTERED"))
             flagService.Reach("FLG_STAGE03_ENTERED");
@@ -44,23 +48,32 @@ public class Stage3Manager : MonoBehaviour
     {
         cheersButtonUI.gameObject.SetActive(true);
         progressBar.fillAmount = 1f;
+        WwiseManager.PlaySfxOnly(WwiseEvents.Glass);
         StartCoroutine(UpdateProgressBar());
     }
 
-    public void EnterPhoto()
+    public IEnumerator EnterPhoto()
     {
+        float elt = 0;
+        while(elt < 2f)
+        {
+            elt += Time.deltaTime;
+            yield return null;
+        }
         if (flagService.IsReached("FLG_STAGE03_ALL_DIALOGUES_DONE"))
         {
-            GameContext.Instance.DiaLogManager.StartDialog(155, PhotoAppear, true);
+            GameContext.Instance.DiaLogManager.StartDialog(150, PhotoAppear, true);
         }
     }
     private void PhotoAppear()
     {
-        DOTweenUIUtility.UI_FadeIn(photoUI.gameObject,photoUIAppearDuration);
+        DOTweenUIUtility.UI_FadeIn(photoUI, photoUIAppearDuration);
     }
+    
     public void OnPhotoButtonDown()
     {
         DOTweenUIUtility.UI_FadeIn(photoWhiteImage.gameObject, photoFadeInDuration);
+        DOTweenUIUtility.UI_FadeOut(memoryImage.gameObject, photoFadeInDuration);
         WwiseManager.PlaySfxOnly(WwiseEvents.Kacha);
         WwiseManager.ChangeBGM(WwiseEvents.Music_Broken, photoFadeInDuration * 3);
         flagService.Reach("FLG_STAGE03_COMPLETED");
@@ -76,6 +89,7 @@ public class Stage3Manager : MonoBehaviour
         }
         packageService.AddItem("ITEM_PHOTO_PARTY");
         //这里不需要异步场景加载
+        GameStateManager.Instance.SetCurrentGameState(4);
         SceneController.instance.LoadSceneDirect("Monian's Room");
     }
     private IEnumerator UpdateProgressBar()
@@ -98,5 +112,6 @@ public class Stage3Manager : MonoBehaviour
         }
         // 进度条走完，隐藏按钮
         DOTweenUIUtility.UI_FadeOut(cheersButtonUI.gameObject, desireDuration);
+        DOTweenUIUtility.UI_FadeOut(cheersImage.gameObject, desireDuration);
     }
 }

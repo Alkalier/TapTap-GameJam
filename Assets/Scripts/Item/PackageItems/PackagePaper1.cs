@@ -8,9 +8,5 @@ public class PackagePaper1 : HotspotPackageItem
     {
         
     }
-    protected override void InitializeUses()
-    {
-        
-    }
 
 }

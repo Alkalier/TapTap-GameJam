@@ -9,10 +9,9 @@ public class Wife : HotspotSceneItem
     [SerializeField] private Sprite NormalImage;
     [SerializeField] private Sprite TalkingImage;
     [SerializeField] private Stage3Manager manager;
-    private Image image;
+    public Image image;
     protected override void InitializeInteracts()
     {
-        image = GetComponent<Image>() == null ? gameObject.AddComponent<Image>() : GetComponent<Image>();
         isDisplayText = false;
         isPickable = false;
         destoryOnPickup = false;
@@ -26,7 +25,6 @@ public class Wife : HotspotSceneItem
     }
     private void ReachFlag()
     {
-        image.sprite = NormalImage;
         flagService.Reach("FLG_STAGE03_JIAJIA_TALKED");
 
         if (flagService.IsReached("FLG_STAGE03_JIAJIA_TALKED")
@@ -35,13 +33,9 @@ public class Wife : HotspotSceneItem
             && flagService.IsReached("FLG_STAGE03_FRIEND_C_TALKED"))
         {
             flagService.Reach("FLG_STAGE03_ALL_DIALOGUES_DONE");
-            manager.EnterPhoto();
+            StartCoroutine(manager.EnterPhoto());
         }
         isInteractable = false;
     }
 
-    private void EnterPhoto()
-    {
-        
-    }
 }

@@ -38,7 +38,7 @@ public class SceneController : MonoBehaviour
     public void LoadSceneWithLoading(string _sceneName)
     {
         targetSceneName = _sceneName;
-
+        Camera.main.allowMSAA = false;
         DOTweenUIUtility.UI_FadeIn(background, fadeInDuration);
 
         // 启动加载协程
@@ -95,7 +95,7 @@ public class SceneController : MonoBehaviour
             yield return null;
         }
         DOTweenUIUtility.UI_FadeOut(background, fadeInDuration);
-
+        Camera.main.allowMSAA = true;
         // 清理资源
         Resources.UnloadUnusedAssets();
         System.GC.Collect();

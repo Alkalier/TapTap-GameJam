@@ -5,8 +5,5 @@ using UnityEngine.Events;
 
 public class FloorPlan : HotspotPackageItem
 {
-    protected override void InitializeUses()
-    {
-        
-    }
+    
 }

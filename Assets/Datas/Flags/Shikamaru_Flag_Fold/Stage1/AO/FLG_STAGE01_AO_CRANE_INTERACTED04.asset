@@ -12,6 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eff16a8399c2a0b4e9ef8247471d7074, type: 3}
   m_Name: FLG_STAGE01_AO_CRANE_INTERACTED04
   m_EditorClassIdentifier: 
-  FlagId: 'FLG_STAGE01_AO_CRANE_INTERACTED04
-
-'
+  FlagId: FLG_STAGE01_AO_CRANE_INTERACTED04

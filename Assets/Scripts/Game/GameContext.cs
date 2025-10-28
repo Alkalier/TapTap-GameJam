@@ -76,13 +76,16 @@ public class GameContext : MonoBehaviour
     {
         WwiseManager.Init();
         WwiseEvents.Init(eventConfig);
+        EventCenter.AddListener<float>(GameEvents.OnVolumeChanged, GameDataManager.SetAllvolume);
+        EventCenter.AddListener<float>(GameEvents.OnEffectVolumeChanged, GameDataManager.SetSfxvolume);
+        EventCenter.AddListener<float>(GameEvents.OnBGMVolumeChanged, GameDataManager.SetMusicvolume);
     }
 
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.B))
         {
-            packageUI.gameObject.SetActive(true);
+            packageUI.gameObject.SetActive(!packageUI.gameObject.activeSelf);
             packageUI.UpdateUI();
         }
         if (Input.GetKeyDown(KeyCode.Escape))

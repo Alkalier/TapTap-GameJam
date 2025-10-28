@@ -24,15 +24,21 @@ public class TaskManager : MonoBehaviour
         Init();
     }
 
-    void Start()
-    {
-        taskSystemUI.SetActive(false);
-    }
+    // void Start()
+    // {
+    //     taskSystemUI.SetActive(false);
+    // }
 
     public void SetTaskSystemActive() => taskSystemUI.SetActive(true);
     
     public void UpdateTaskTextWithClear()
     {
+        if (GameStateManager.Instance.GetCurrentGameState() > 2)
+        {
+            taskUI.gameObject.SetActive(false);
+            return;
+        }
+        taskUI.gameObject.SetActive(true);
         foreach (var task in taskList) task.Clear();
         AddTask();
         UpdateTaskText();
@@ -45,7 +51,8 @@ public class TaskManager : MonoBehaviour
 
     private void AddTask()
     {
-        int currentStage = GameDataManager.GetCurrentGameStage();
+        int currentStage = GameStateManager.Instance.GetCurrentGameState() - 1;
+        Debug.Log($"当前阶段为{currentStage}");
         if (taskList[currentStage] == null || taskList[currentStage].flag == null) return;
         taskUI.task = taskList[currentStage];
     }

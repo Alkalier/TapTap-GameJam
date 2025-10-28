@@ -83,6 +83,7 @@ public abstract class HotspotSceneItem : SceneItem
     }
     protected virtual void OnDisable()
     {
+        cursorService.SetCursor(lastCursorType);
         EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateState);
         EventCenter.RemoveListener(GameEvents.OnFlagChanged, UpdateInteractState);
         foreach(var events in OnInteracts)

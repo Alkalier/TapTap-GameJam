@@ -31,12 +31,10 @@ public class PasswordUI : MonoBehaviour
     {
         if (GameContext.Instance.FlagService.IsReached("FLG_STAGE03_COMPLETED"))
         {
-            int[] num = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 0 };
+            int[] num = { 9, 8, 7, 6, 5, 4, 3, 2, 1, 0 };
             for (int i = 0; i < 10; i++)
             {
-                int currentIndex = Random.Range(0, 10 - i);
-                (num[currentIndex], num[9 - i]) = (num[9 - i], num[currentIndex]);
-                int targetNum = num[9 - i];
+                int targetNum = num[i];
                 packageItemGroup.GetChild(i).GetComponent<Button>().onClick.AddListener(delegate
                 {
                     WwiseManager.PlaySfxOnly(WwiseEvents.Decode);

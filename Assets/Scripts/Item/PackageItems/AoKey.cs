@@ -11,10 +11,6 @@ public class AOkey : HotspotPackageItem
     {
         lastAP = GameDataManager.GetCurrentAp();
     }
-    protected override void InitializeUses()
-    {
-        EventCenter.AddListener(GameEvents.OnActionPointChanged, Forgive);
-    }
 
     private void Forgive()
     {

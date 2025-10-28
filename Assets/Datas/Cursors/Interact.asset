@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cursorType: 1
   cursorTexture: {fileID: 2800000, guid: 0fcef3740e7a36641af9fb985eaab45b, type: 3}
-  hotSpot: {x: 32, y: 32}
+  hotSpot: {x: 100, y: 100}
   cursorMode: 0

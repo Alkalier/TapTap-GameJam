@@ -22,6 +22,23 @@ public static class GameDataManager
     //TODO:存储_isVaseInPackage，_vaseState
     private static bool _isVaseInPackage = false;
     private static int _vaseState = 1;
+    public static void SetMusicvolume(float volume)
+    {
+        musicVolume = volume;
+        WwiseManager.SetVolume(WwiseSoundSwitch.MusicVolume, volume);
+    }
+
+    public static void SetSfxvolume(float volume)
+    {
+        sfxVolume = volume;
+        WwiseManager.SetVolume(WwiseSoundSwitch.SFXVolume, volume);
+    }
+    
+    public static void SetAllvolume(float volume)
+    {
+        allVolume = volume;
+        WwiseManager.SetVolume(WwiseSoundSwitch.TotalVolume, volume);
+    }
     public static int GetVaseState()
     {
         return _vaseState;
@@ -35,6 +52,18 @@ public static class GameDataManager
         if(!isVaseInPackage)
         {
             _vaseState = _vaseState + 1 > 5 ? 1 : _vaseState + 1;
+            switch (_vaseState)
+            {
+                case 2:
+                    GameContext.Instance.FlagService.Reach("FLG_STAGE02_VASE_STEP_01");
+                    break;
+                case 3:
+                    GameContext.Instance.FlagService.Reach("FLG_STAGE02_VASE_STEP_02");
+                    break;
+                case 4:
+                    GameContext.Instance.FlagService.Reach("FLG_STAGE02_VASE_STEP_03");
+                    break;
+            }
         }
         _isVaseInPackage = isVaseInPackage;
     }

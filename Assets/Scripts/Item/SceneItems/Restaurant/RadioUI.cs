@@ -85,9 +85,9 @@ public class RadioUI : MonoBehaviour
 
     void OnQuitButtonClicked()
     {
-        currentDecimal = 50;
-        currentInteger = 50;
+        RecoverState();
         gameObject.SetActive(false);
+        WwiseManager.StopSFX();
         if (GameStateManager.Instance.GetCurrentGameState() != 2) return;
 
         if (flagService.IsReached("FLG_STAGE02_RADIO_BROADCAST_SECOND")
@@ -96,7 +96,6 @@ public class RadioUI : MonoBehaviour
         {
             GameStateManager.Instance.SetCurrentGameState(3);
             flagService.Reach("FLG_STAGE02_REQUIRED_SET_COMPLETE");
-            TaskManager.Instance.UpdateTaskTextWithClear();
             SceneController.instance.LoadSceneWithLoading("SpecialTalkingScene");
         }
     }
@@ -137,6 +136,15 @@ public class RadioUI : MonoBehaviour
             isRightFrequence = false;
             WwiseManager.PlaySfxOnly(WwiseEvents.Radio);
         }
+    }
+
+    private void RecoverState()
+    {
+        currentInteger = 50;
+        currentDecimal = 50;
+        UpdateFrequencyDisplay();
+        integerKnob.Recover();
+        decimalKnob.Recover();
     }
 
     /// <summary>

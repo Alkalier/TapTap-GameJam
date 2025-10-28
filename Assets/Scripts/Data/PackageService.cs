@@ -7,6 +7,11 @@ public class PackageService
     private List<PackageItemData> items = new List<PackageItemData>();
     private int packageSize = 10;
 
+    public void ClearPackage()
+    {
+        items.Clear();
+    }
+
     public void SetPackageSize(int _val) => packageSize = _val;
 
     public List<PackageItemData> GetItemList()

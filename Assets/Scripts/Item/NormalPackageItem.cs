@@ -20,30 +20,8 @@ public abstract class NormalPackageItem : PackageItem
     /// <returns></returns>
     public override bool Use()
     {
-        if (!canUse)
-        {
-            //TODO:UI显示使用失败文本
-
-            Debug.Log($"物品{itemData.itemName} 无法使用，使用失败！");
-            return false;
-        }
-        //TODO:UI显示使用成功文本
-
-        if (!GameDataManager.DecreaseCurrentAp(consumeAp))
-        {
-            Debug.Log("AP不足，行动失败！");
-            //TODO:UI显示AP不足文本
-
-
-            return false;
-        }
         OnUse?.Invoke();
-        if (consumeOnUse)
-        {
-            //TODO:在背包中消耗该物品
-
-
-        }
+        
         return true;
     }
     protected override void Init()

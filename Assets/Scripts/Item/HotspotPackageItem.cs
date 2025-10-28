@@ -54,32 +54,8 @@ public abstract class HotspotPackageItem : PackageItem
     }
     public override bool Use()
     {
-        if (!canUse)
-        {
-            //TODO:UI显示使用失败文本
-
-
-            Debug.Log($"物品{itemData.itemName} 无法使用，使用失败！");
-            return false;
-        }
-
-        if (!GameDataManager.DecreaseCurrentAp(useStates[currentState].consumeAp))
-        {
-            Debug.Log("AP不足，行动失败！");
-            //TODO:UI显示AP不足文本
-
-
-            return false;
-        }
 
         OnUses[currentState]?.Invoke();
-
-        if (useStates[currentState].consumeOnUse)
-        {
-            //TODO:在背包中消耗该物品
-
-
-        }
         return true;
     }
     protected virtual void InitializeState()
@@ -139,5 +115,9 @@ public abstract class HotspotPackageItem : PackageItem
         GameContext.Instance.DiaLogManager.DisplayItemText(useStates[currentState].examineText);
     }
     
-    protected abstract void InitializeUses();
+    protected virtual void InitializeUses()
+    {
+        OnUses.Add(new UnityEvent());
+        OnUses[0].AddListener(() => { });
+    }
 }

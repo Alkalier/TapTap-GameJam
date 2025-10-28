@@ -93,5 +93,11 @@ MonoBehaviour:
   examineTime: 1.5
   cursorType: 0
   hoverTime: 0
-  useStates: []
+  useStates:
+  - examineText: "\u8FD9\u5EA7\u623F\u5B50\u7684\u6237\u578B\u56FE\uFF0C"
+    successText: 
+    failureText: 
+    useFlagCondition: []
+    consumeOnUse: 0
+    consumeAp: 0
   flagConditions: []
