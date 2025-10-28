@@ -95,7 +95,6 @@ public class RadioUI : MonoBehaviour
         {
             GameStateManager.Instance.SetCurrentGameState(3);
             flagService.Reach("FLG_STAGE02_REQUIRED_SET_COMPLETE");
-            TaskManager.Instance.UpdateTaskTextWithClear();
             SceneController.instance.LoadSceneWithLoading("SpecialTalkingScene");
         }
     }

@@ -33,6 +33,12 @@ public class TaskManager : MonoBehaviour
     
     public void UpdateTaskTextWithClear()
     {
+        if (GameStateManager.Instance.GetCurrentGameState() > 2)
+        {
+            taskUI.gameObject.SetActive(false);
+            return;
+        }
+        taskUI.gameObject.SetActive(true);
         foreach (var task in taskList) task.Clear();
         AddTask();
         UpdateTaskText();
