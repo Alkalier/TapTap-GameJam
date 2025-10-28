@@ -53,14 +53,20 @@ public class KnobController : MonoBehaviour, IDragHandler, IBeginDragHandler, IP
         if (!isDragging) return;
 
         Vector2 currentDirection = (eventData.position - (Vector2)transform.position).normalized;
-        
+
         // 方法1：使用叉积计算旋转方向（更稳定）
         float rotationDelta = CalculateRotationDelta(previousDirection, currentDirection);
-        
+
         // 应用旋转
         RotateKnob(rotationDelta);
-        
+
         previousDirection = currentDirection;
+    }
+    
+    public void Recover()
+    {
+        currentValue = 50;
+        UpdateRotationFromValue();
     }
 
     // 方法1：使用叉积计算旋转角度（推荐）

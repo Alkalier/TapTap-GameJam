@@ -79,7 +79,6 @@ public class GameStateManager : MonoBehaviour
                         flagService.Reach("FLG_STAGE01_COMPLETED");
                         _currentGameState++;
                         //TODO:切换第二阶段
-                        TaskManager.Instance.UpdateTaskTextWithClear();
                         SceneController.instance.LoadSceneWithLoading("Monian's Room");
                     }
                 }
@@ -93,7 +92,6 @@ public class GameStateManager : MonoBehaviour
                 {
                     _currentGameState++;
                     flagService.Reach("FLG_STAGE02_REQUIRED_SET_COMPLETE");
-                    TaskManager.Instance.UpdateTaskTextWithClear();
                     SceneController.instance.LoadSceneWithLoading("SpecialTalkingScene");
                 }
                 else ReloadState();
@@ -106,7 +104,6 @@ public class GameStateManager : MonoBehaviour
                     {
                         _currentGameState++;
                         //TODO:切换第四阶段逻辑 回到房间中 部分UI崩坏等
-                        TaskManager.Instance.UpdateTaskTextWithClear();
                     }
                 }
                 else ReloadState();
