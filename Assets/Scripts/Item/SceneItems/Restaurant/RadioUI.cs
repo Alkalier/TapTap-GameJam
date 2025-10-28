@@ -85,8 +85,7 @@ public class RadioUI : MonoBehaviour
 
     void OnQuitButtonClicked()
     {
-        currentDecimal = 50;
-        currentInteger = 50;
+        RecoverState();
         gameObject.SetActive(false);
         if (GameStateManager.Instance.GetCurrentGameState() != 2) return;
 
@@ -137,6 +136,15 @@ public class RadioUI : MonoBehaviour
             isRightFrequence = false;
             WwiseManager.PlaySfxOnly(WwiseEvents.Radio);
         }
+    }
+
+    private void RecoverState()
+    {
+        currentInteger = 50;
+        currentDecimal = 50;
+        UpdateFrequencyDisplay();
+        integerKnob.Recover();
+        decimalKnob.Recover();
     }
 
     /// <summary>
