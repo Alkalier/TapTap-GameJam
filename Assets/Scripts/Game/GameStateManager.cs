@@ -9,6 +9,7 @@ public class GameStateManager : MonoBehaviour
     public static GameStateManager Instance { get; private set; }
     private int _currentGameState = 1;
     private FlagService flagService;
+    [SerializeField] private ReloadUI reloadUI;
     private void Awake()
     {
         if (Instance == null)
@@ -62,7 +63,25 @@ public class GameStateManager : MonoBehaviour
     private void ReloadState()
     {
         if (GameDataManager.GetCurrentAp() != 0) return;
-        if (_currentGameState == 1 && !flagService.IsReached("FLG_STAGE01_AP_CLEAR") 
+        reloadUI.GetComponent<CanvasGroup>().alpha = 0;
+        reloadUI.gameObject.SetActive(true);
+        StartCoroutine(ReloadIE());
+    }
+    private IEnumerator ReloadIE()
+    {
+        float elt = 0f;
+        GameContext.Instance.apUI.gameObject.SetActive(false);
+        GameContext.Instance.packageIcon.SetActive(false);
+        TaskManager.Instance.taskUI.gameObject.SetActive(false);
+        
+        StartCoroutine(reloadUI.Cor());
+        while (elt < 4.2f)
+        {
+            elt += Time.deltaTime;
+            yield return null;
+        }
+        reloadUI.gameObject.SetActive(false);
+        if (_currentGameState == 1 && !flagService.IsReached("FLG_STAGE01_AP_CLEAR")
             && flagService.IsReached("FLG_STAGE01_CORRIDOR_RETURN_EVENT")) UpdateStateSave1();
         else SaveLoadService.LoadStageSave(_currentGameState);
         GameDataManager.SetCurrentAp(GameDataManager.GetMaxAp());

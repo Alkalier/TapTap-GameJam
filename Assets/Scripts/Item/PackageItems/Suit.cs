@@ -38,6 +38,5 @@ public class Suit : NormalPackageItem
     {
         packageService.DeleteItem(itemId);
         EventCenter.RemoveListener(GameEvents.OnActionPointChanged, Forgive);
-        Destroy(gameObject);
     }
 }

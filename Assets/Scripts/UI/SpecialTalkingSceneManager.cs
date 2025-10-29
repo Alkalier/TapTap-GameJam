@@ -53,12 +53,11 @@ public class SpecialTalkingScene : MonoBehaviour
     {
         if (SceneManager.GetActiveScene().name != "SpecialTalkingScene") return;
         if (GameContext.Instance.DiaLogManager.GetCurrentDialogIndex() == 95) isRandomPanel = false;
-        panels[currentPanel].SetActive(false);
         if (isRandomPanel)
         {
-            int randomInt = Random.Range(0, panels.Count);
-            panels[randomInt].SetActive(true);
-            currentPanel = randomInt;
+            // int randomInt = Random.Range(0, panels.Count);
+            // panels[randomInt].SetActive(true);
+            // currentPanel = randomInt;
             return;
         }
         DOTweenUIUtility.UI_FadeIn(blackPanel, 1.5f);

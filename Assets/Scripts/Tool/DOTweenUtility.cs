@@ -167,6 +167,63 @@ public static class DOTweenUIUtility
 
         return fadeTween; // 返回Tween，方便外部控制（如打断）
     }
+    public static Tween UI_FadeIn(GameObject targetUI, float duration,bool fadeStart)
+    {
+        // 1. 空引用校验
+        if (targetUI == null)
+        {
+            Debug.LogError("DOTweenUIUtility Error：目标UI物体（targetUI）不能为null！");
+            return null;
+        }
+
+        // 2. 获取或添加CanvasGroup（统一控制透明度，支持子物体）
+        CanvasGroup targetCG = GetOrAddCanvasGroup(targetUI);
+
+        // 3. 设置初始状态：完全透明
+        if(fadeStart)targetCG.alpha = 0f;
+        // 确保UI是激活状态（否则透明度过渡看不见）
+        if (!targetUI.activeSelf)
+        {
+            targetUI.SetActive(true);
+        }
+
+        // 4. 执行透明度过渡动画：从0到1
+        Tween fadeTween = DOTween.To(
+            () => targetCG.alpha, // 读取当前alpha
+            (value) => targetCG.alpha = value, // 更新alpha
+            1f, // 目标透明度（完全不透明）
+            duration // 过渡时长
+        ).SetEase(Ease.Linear); // 匀速过渡，可根据需求修改（如Ease.OutQuad）
+
+        return fadeTween; // 返回Tween，方便外部控制（如打断）
+    }
+    public static Tween UI_FadeIn(GameObject targetUI, float targetAlpha, float duration)
+    {
+        // 1. 空引用校验
+        if (targetUI == null)
+        {
+            Debug.LogError("DOTweenUIUtility Error：目标UI物体（targetUI）不能为null！");
+            return null;
+        }
+
+        // 2. 获取或添加CanvasGroup（统一控制透明度，支持子物体）
+        CanvasGroup targetCG = GetOrAddCanvasGroup(targetUI);
+        // 确保UI是激活状态（否则透明度过渡看不见）
+        if (!targetUI.activeSelf)
+        {
+            targetUI.SetActive(true);
+        }
+
+        // 4. 执行透明度过渡动画：从0到1
+        Tween fadeTween = DOTween.To(
+            () => targetCG.alpha, // 读取当前alpha
+            (value) => targetCG.alpha = value, // 更新alpha
+            targetAlpha, // 目标透明度
+            duration // 过渡时长
+        ).SetEase(Ease.Linear); // 匀速过渡，可根据需求修改（如Ease.OutQuad）
+
+        return fadeTween; // 返回Tween，方便外部控制（如打断）
+    }
     #endregion
     #region 原有方法（保持不变）
     // 包含：UI_MoveAndFadeIn、UI_MoveBackAndFadeOut、UI_FadeIn、CheckNullReference、GetOrAddCanvasGroup
@@ -213,6 +270,34 @@ public static class DOTweenUIUtility
         {
             fadeTween.OnComplete(() => targetUI.SetActive(false));
         }
+
+        return fadeTween; // 返回Tween，方便外部控制
+    }
+        public static Tween UI_FadeOut(GameObject targetUI, float targetAlpha, float duration, bool hideAfterFade = true)
+    {
+        // 1. 空引用校验
+        if (targetUI == null)
+        {
+            Debug.LogError("DOTweenUIUtility Error：目标UI物体（targetUI）不能为null！");
+            return null;
+        }
+
+        // 2. 获取或添加CanvasGroup（统一控制透明度）
+        CanvasGroup targetCG = GetOrAddCanvasGroup(targetUI);
+
+        // 确保UI是激活状态（否则动画无意义）
+        if (!targetUI.activeSelf)
+        {
+            targetUI.SetActive(true);
+        }
+
+        // 4. 执行透明度过渡动画：从1到0
+        Tween fadeTween = DOTween.To(
+            () => targetCG.alpha, // 读取当前alpha
+            (value) => targetCG.alpha = value, // 更新alpha
+            targetAlpha, // 目标透明度（完全透明）
+            duration // 过渡时长
+        ).SetEase(Ease.Linear); // 匀速过渡，与淡入保持一致
 
         return fadeTween; // 返回Tween，方便外部控制
     }
