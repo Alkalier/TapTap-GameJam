@@ -317,7 +317,7 @@ PrefabInstance:
     - target: {fileID: 7422189555565091791, guid: 2aca1f6ab35ac3f4d86560c5422e1c35, type: 3}
       propertyPath: obj
       value: 
-      objectReference: {fileID: 44543624}
+      objectReference: {fileID: 1396877679}
     - target: {fileID: 7422189555565091791, guid: 2aca1f6ab35ac3f4d86560c5422e1c35, type: 3}
       propertyPath: endPos
       value: 
@@ -325,7 +325,7 @@ PrefabInstance:
     - target: {fileID: 7422189555565091791, guid: 2aca1f6ab35ac3f4d86560c5422e1c35, type: 3}
       propertyPath: startPos
       value: 
-      objectReference: {fileID: 1396877680}
+      objectReference: {fileID: 1598856444}
     - target: {fileID: 7422189555565091791, guid: 2aca1f6ab35ac3f4d86560c5422e1c35, type: 3}
       propertyPath: isDisplayText
       value: 1

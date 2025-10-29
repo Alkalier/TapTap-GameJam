@@ -852,7 +852,7 @@ MonoBehaviour:
   BlackAppearDuartion: 1
   BlackDisappearDuartion: 1
   BlackEndAppearDuartion: 2
-  BlowCooldownDuration: 4
+  BlowCooldownDuration: 2
 --- !u!1 &1104758018
 GameObject:
   m_ObjectHideFlags: 0

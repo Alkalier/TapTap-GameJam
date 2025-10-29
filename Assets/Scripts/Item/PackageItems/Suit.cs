@@ -14,8 +14,8 @@ public class Suit : NormalPackageItem
     protected override void InitializeUse()
     {
         OnUse.AddListener(() => { });
+        EventCenter.AddListener(GameEvents.OnActionPointChanged, Forgive);
     }
-
     private void Forgive()
     {
         if (lastAP - GameDataManager.GetCurrentAp() < 0)
@@ -31,7 +31,13 @@ public class Suit : NormalPackageItem
 
         if (sumDownAP >= targetDownAP)
         {
-            EventCenter.RemoveListener(GameEvents.OnActionPointChanged, Forgive);
+            GameContext.Instance.DiaLogManager.DisplayText("我", "好像有什么东西消失了...",MoveOut);
         }
+    }
+    private void MoveOut()
+    {
+        packageService.DeleteItem(itemId);
+        EventCenter.RemoveListener(GameEvents.OnActionPointChanged, Forgive);
+        Destroy(gameObject);
     }
 }

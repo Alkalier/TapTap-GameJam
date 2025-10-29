@@ -77,6 +77,7 @@ public class BirthdayManager : MonoBehaviour
     {
         float elt = 0f;
         DOTweenUIUtility.UI_FadeIn(Black.gameObject, BlackEndAppearDuartion);
+        WwiseManager.PlaySfxOnly(WwiseEvents.Candle);
         while (elt < BlackEndAppearDuartion)
         {
             elt += Time.deltaTime;
@@ -89,7 +90,6 @@ public class BirthdayManager : MonoBehaviour
             yield return null;
         }
 
-        WwiseManager.PlaySfxOnly(WwiseEvents.Candle);
 
         elt = 0f;
         while (elt < BlowCooldownDuration)
@@ -99,7 +99,7 @@ public class BirthdayManager : MonoBehaviour
         }
         flagService.Reach("FLG_STAGE04_COMPLETED");
         //TODO:下面这个暂时先不解除注释 最后测试再解除
-        // PlayerPrefs.SetInt("FLG_GAME_FINISHED", 1);
+        PlayerPrefs.SetInt("FLG_GAME_FINISHED", 1);
         SceneController.instance.LoadSceneDirect("Menu");
         Debug.Log("游戏通关");
         

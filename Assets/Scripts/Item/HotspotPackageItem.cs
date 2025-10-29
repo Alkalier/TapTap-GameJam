@@ -118,6 +118,10 @@ public abstract class HotspotPackageItem : PackageItem
     protected virtual void InitializeUses()
     {
         OnUses.Add(new UnityEvent());
+        OnUses.Add(new UnityEvent());
+        OnUses.Add(new UnityEvent());
         OnUses[0].AddListener(() => { });
+        OnUses[1].AddListener(() => { });
+        OnUses[2].AddListener(() => { });
     }
 }

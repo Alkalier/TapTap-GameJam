@@ -62,14 +62,29 @@ public class FlagService
 
     public void Reach(Flag flag)
     {
-        if(_flagMap.ContainsKey(flag))
+        if (_flagMap.ContainsKey(flag))
         {
             _flagMap[flag] = true;
             EventCenter.Broadcast(GameEvents.OnFlagChanged);
             Debug.Log($"旗帜{flag.FlagId}已达成");
         }
     }
-
+    public void DisReach(string flagId)
+    {
+        if (_flags.TryGetValue(flagId, out var flag))
+        {
+            _flagMap[flag] = false;
+            Debug.Log($"旗帜{flag.FlagId}取消达成");
+        }
+    }
+    public void DisReach(Flag flag)
+    {   
+        if(_flagMap.ContainsKey(flag))
+        {
+            _flagMap[flag] = false;
+        }
+        
+    }
     // 存档：导出所有Flag的状态
     public List<string> SaveFlags()
     {

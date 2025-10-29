@@ -21,10 +21,12 @@ public abstract class PackageItem : Item
     protected FlagService flagService;
     public float hoverTime;
     private bool isExaming = false;
+    protected PackageService packageService;
     protected virtual void Start()
     {
         flagService = GameContext.Instance.FlagService;
         cursorService = GameContext.Instance.CursorService;
+        packageService = GameContext.Instance.PackageService;
         itemId = itemData.itemId;
         Init();
     }

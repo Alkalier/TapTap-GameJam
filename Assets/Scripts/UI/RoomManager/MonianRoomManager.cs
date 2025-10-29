@@ -10,6 +10,7 @@ public class MonianRoomManager : MonoBehaviour
     public GameObject WhiteImage;
     public float whiteFadeOutDuration = 3f;
     public float stage_4_WaitingDuration = 2f;
+    private PackageService packageService;
     private void Awake()
     {
         WhiteImage.SetActive(false);
@@ -17,6 +18,7 @@ public class MonianRoomManager : MonoBehaviour
     }
     private void Start()
     {
+        packageService = GameContext.Instance.PackageService;
         FirstTimeInRoom();
         TaskManager.Instance.UpdateTaskTextWithClear();
         GameContext.Instance.packageIcon.SetActive(true);
@@ -31,20 +33,27 @@ public class MonianRoomManager : MonoBehaviour
             GameContext.Instance.apUI.gameObject.SetActive(true);
             TaskManager.Instance.taskUI.gameObject.SetActive(true);
         }
-
-        if (flagService.IsReached("FLG_STAGE01_ENTERED") && !flagService.IsReached("FLG_STAGE01_FIRST_BEDROOM"))
+        if (GameStateManager.Instance.GetCurrentGameState() == 1 && !flagService.IsReached("FLG_STAGE01_FIRST_BEDROOM"))
         {
             SaveLoadService.StageSave(GameStateManager.Instance.GetCurrentGameState(), "一阶段存档");
 
-            GameContext.Instance.DiaLogManager.DisplayText(dialogs[0].name,
-                 dialogs[0].text, null, true);
-            GameContext.Instance.apUI.gameObject.SetActive(false);
-            GameContext.Instance.packageIcon.SetActive(false);
-            TaskManager.Instance.taskUI.gameObject.SetActive(false);
+            if (!flagService.IsReached("FLG_STAGE01_CORRIDOR_RETURN_EVENT"))
+            {
+                GameContext.Instance.DiaLogManager.DisplayText(dialogs[0].name,
+                    dialogs[0].text, null, true);
+                GameContext.Instance.apUI.gameObject.SetActive(false);
+                GameContext.Instance.packageIcon.SetActive(false);
+                TaskManager.Instance.taskUI.gameObject.SetActive(false);
+            } 
+            else
+            {
+                packageService.ClearPackage();
+                flagService.DisReach("FLG_STAGE01_ATTIC_SUIT_OBTAINED");
+                GameContext.Instance.DiaLogManager.DisplayText("我","这是被困在这栋房子的不知道多少天……刚刚发生了什么…？好像有什么东西消失了……", null, true);
+                WwiseManager.Play(WwiseEvents.Puffing);               
+            }
             flagService.Reach("FLG_STAGE01_FIRST_BEDROOM");
-            EventCenter.AddListener(GameEvents.OnActionPointChanged, Puffing);
         }
-
         else if (flagService.IsReached("FLG_STAGE01_COMPLETED") && !flagService.IsReached("FLG_STAGE02_FIRST_BEDROOM"))
         {
             GameDataManager.SetMaxAp(10);
@@ -90,9 +99,4 @@ public class MonianRoomManager : MonoBehaviour
         flagService.Reach("FLG_STAGE04_FIRST_BEDROOM");
     }
 
-    public void Puffing()
-    {
-        if (GameDataManager.GetCurrentAp() == 3 && flagService.IsReached("FLG_STAGE01_AUTOSAVE_AP3")) 
-            WwiseManager.Play(WwiseEvents.Puffing);
-    }
 }

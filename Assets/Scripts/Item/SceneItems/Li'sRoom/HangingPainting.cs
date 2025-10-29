@@ -10,6 +10,7 @@ public class HangingPainting : HotspotSceneItem
     [SerializeField] private GameObject paper;
     protected override void InitializeInteracts()
     {
+        examinet = examineText[3];
         paper.SetActive(false);
         OnInteracts.Add(new UnityEvent());
         OnInteracts.Add(new UnityEvent());
@@ -21,14 +22,13 @@ public class HangingPainting : HotspotSceneItem
         OnInteracts[2].AddListener(ThirdStage);
         OnInteracts[3].AddListener(FourthStage);
         OnInteracts[4].AddListener(FifthStage);
-        examinet = examineText[3];
         if (flagService.IsReached("FLG_STAGE01_LI_FRAME_TOUCHED04") && !flagService.IsReached("FLG_STAGE01_LI_PAPER3"))
         {
             paper.SetActive(true);
         }
-        if (flagService.IsReached("FLG_STAGE01_AO_CRANE_INTERACTED01")) _interactCount = 1;
-        if (flagService.IsReached("FLG_STAGE01_AO_CRANE_INTERACTED02")) _interactCount = 2;
-        if (flagService.IsReached("FLG_STAGE01_AO_CRANE_INTERACTED03")) _interactCount = 3;
+        if (flagService.IsReached("FLG_STAGE01_LI_FRAME_TOUCHED01")) _interactCount = 1;
+        if (flagService.IsReached("FLG_STAGE01_LI_FRAME_TOUCHED02")) _interactCount = 2;
+        if (flagService.IsReached("FLG_STAGE01_LI_FRAME_TOUCHED03")) _interactCount = 3;
         Debug.Log(_interactCount);
     }
     

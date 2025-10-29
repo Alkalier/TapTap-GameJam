@@ -125,7 +125,7 @@ public class GameStateManager : MonoBehaviour
         if (flagService.IsReached("FLG_STAGE01_AP_CLEAR")) return;
 
         SaveLoadService.LoadStageSave(_currentGameState);
-
+        flagService.DisReach("FLG_STAGE01_FIRST_BEDROOM");
         flagService.Reach("FLG_STAGE01_AP_CLEAR");
 
         SaveLoadService.ManualSave("1");

@@ -89,6 +89,7 @@ public class Stage3Manager : MonoBehaviour
             elapsedTime += Time.deltaTime;
             yield return null;
         }
+        packageService.ClearPackage();
         packageService.AddItem("ITEM_PHOTO_PARTY");
         //这里不需要异步场景加载
         GameStateManager.Instance.SetCurrentGameState(4);
