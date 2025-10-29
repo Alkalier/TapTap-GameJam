@@ -12,6 +12,7 @@ public class EscUI : MonoBehaviour
         yesButton.onClick.AddListener(() =>
         {
             SceneController.instance.LoadSceneWithLoading("Menu");
+            GameDataManager.isMusic = false;
             gameObject.SetActive(false);
         });
         noButton.onClick.AddListener(() =>
