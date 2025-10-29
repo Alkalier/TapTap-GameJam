@@ -31,6 +31,7 @@ public class MenuManager : MonoBehaviour
 
         // 隐藏UI
         GameContext.Instance.packageIcon.SetActive(false);
+        GameContext.Instance.packageUI.gameObject.SetActive(false);
         GameContext.Instance.apUI.gameObject.SetActive(false);
         TaskManager.Instance.taskUI.gameObject.SetActive(false);
         GameContext.Instance.DiaLogManager.dialogUI.gameObject.SetActive(false);
