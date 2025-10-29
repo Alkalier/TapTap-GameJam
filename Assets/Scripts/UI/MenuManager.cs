@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Net.Http.Headers;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,6 +13,7 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private Button SettingButton;
     [SerializeField] private Image Black;
     [SerializeField] private float blackImageFadeoutDuration;
+    [SerializeField] private GameObject setUI;
     private ItemService itemService;
     private FlagService flagService;
     public void Awake()
@@ -104,6 +106,6 @@ public class MenuManager : MonoBehaviour
 
     public void OpeningSetting()
     {
-        GameContext.Instance.setUI.gameObject.SetActive(true);
+        setUI.gameObject.SetActive(true);
     }
 }

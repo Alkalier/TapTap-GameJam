@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -51,7 +52,10 @@ public class GameStateManager : MonoBehaviour
     private void StateSave1()
     {
         if (_currentGameState != 1 || flagService.IsReached("FLG_STAGE01_AUTOSAVE_AP3") || GameDataManager.GetCurrentAp() != 3) return;
-        GameContext.Instance.DiaLogManager.StartDialog(61, null, true);
+        if ((SceneController.instance.GatherCurrentSceneName() == "Li's Room" && flagService.IsReached("FLG_STAGE01_AP_CLEAR")) 
+            || (SceneController.instance.GatherCurrentSceneName() == "Study" && !flagService.IsReached("FLG_STAGE01_AP_CLEAR")))
+            GameContext.Instance.DiaLogManager.StartDialog(224, null, true);
+        else GameContext.Instance.DiaLogManager.StartDialog(61, null, true);
         SaveLoadService.AutoSave("朋友请喝茶");
         GameDataManager.SetCurrentAp(GameDataManager.GetCurrentAp() + 1);
         flagService.Reach("FLG_STAGE01_AUTOSAVE_AP3");
