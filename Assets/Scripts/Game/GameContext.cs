@@ -83,7 +83,7 @@ public class GameContext : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape) && SceneController.instance.GatherCurrentSceneName() != "Menu")
         {
             EscUI.SetActive(!EscUI.activeSelf);
         }
