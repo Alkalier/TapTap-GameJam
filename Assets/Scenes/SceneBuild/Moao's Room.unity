@@ -781,12 +781,16 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3080219409160217852, guid: 4febadc1ff980a840a510591e466f972, type: 3}
+      propertyPath: examineText.Array.data[0]
+      value: "\u600E\u4E48\u8FD9\u91CC\u8FD8\u6709\u4E00\u5806\u5343\u7EB8\u9E64\uFF1F"
+      objectReference: {fileID: 0}
+    - target: {fileID: 3080219409160217852, guid: 4febadc1ff980a840a510591e466f972, type: 3}
       propertyPath: examineText.Array.data[1]
-      value: "\u25A1\u25A1\u8FD8\u5728\u7684\u65F6\u5019\uFF0C\u6700\u559C\u6B22\u5E26\u7740\u83AB\u50B2\u505A\u8FD9\u4E2A\u3002\u6211\u90A3\u4F1A\u513F\u8FD8\u7B11\u8BDD\u5979\uFF1A\u201C\u8FD9\u7EB8\u7247\u7247\u80FD\u5F53\u996D\u5403\uFF1F\u8FD8\u662F\u80FD\u6321\u5B50\u5F39\uFF1F\u201D"
+      value: "\u25A1\u25A1\u5F88\u559C\u6B22\u5343\u7EB8\u9E64\uFF0C\u96BE\u9053\u4ED6\u4E5F\u559C\u6B22\u4E48\uFF1F"
       objectReference: {fileID: 0}
     - target: {fileID: 3080219409160217852, guid: 4febadc1ff980a840a510591e466f972, type: 3}
       propertyPath: examineText.Array.data[2]
-      value: "\u5979\u4E3E\u7740\u4E00\u53EA\u521A\u6298\u597D\u7684\u5343\u7EB8\u9E64\u5BF9\u7740\u5149\uFF0C\u8BF4\uFF1A\u201C\u8001\u83AB\uFF0C\u4F60\u4E0D\u61C2\u3002\u8FD9\u53EB\u5FF5\u60F3\u3002\u4F60\u770B\uFF0C\u5B83\u6709\u7FC5\u8180\uFF0C\u80FD\u628A\u5FC3\u91CC\u7684\u8BDD\u5E26\u5230\u5F88\u8FDC\u7684\u5730\u65B9\u53BB\u3002\u201D"
+      value: "\u5979\u66FE\u7ECF\u4E3E\u7740\u4E00\u53EA\u521A\u6298\u597D\u7684\u5343\u7EB8\u9E64\u5BF9\u7740\u5149\uFF0C\u8BF4\uFF1A\u201C\u8001\u83AB\uFF0C\u4F60\u4E0D\u61C2\u3002\u8FD9\u53EB\u5FF5\u60F3\u3002\u4F60\u770B\uFF0C\u5B83\u6709\u7FC5\u8180\uFF0C\u80FD\u628A\u5FC3\u91CC\u7684\u8BDD\u5E26\u5230\u5F88\u8FDC\u7684\u5730\u65B9\u53BB\u3002\u201D"
       objectReference: {fileID: 0}
     - target: {fileID: 3080219409160217852, guid: 4febadc1ff980a840a510591e466f972, type: 3}
       propertyPath: examineText.Array.data[3]

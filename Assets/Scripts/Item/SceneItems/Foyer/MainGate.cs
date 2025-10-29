@@ -12,17 +12,20 @@ public class MainGate : HotspotSceneItem
         OnInteracts[0].AddListener(FirstStage);
         OnInteracts[1].AddListener(SecondStage);
     }
+    protected override void Update()
+    {
+        if(currentState == 1)
+        {
+            ConsumeAps[1] = GameDataManager.GetCurrentAp();
+        }
+        
+    }
     private void FirstStage()
     {
         WwiseManager.PlaySfxOnly(WwiseEvents.DoorLocked);
     }
     private void SecondStage()
     {
-        if(flagService.IsReached("FLG_STAGE01_PAPERS_COMBINED")
-            && flagService.IsReached("FLG_STAGE01_STUDY_BLUEPRINT"))
-        {
-            GameDataManager.SetCurrentAp(0);
-        }
         flagService.Reach("FLG_STAGE01_FOYER_BANANA_ATTEMPT");
     }
 }
