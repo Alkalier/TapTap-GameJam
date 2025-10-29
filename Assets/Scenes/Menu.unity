@@ -1658,13 +1658,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   background: {fileID: 93122955}
   fadeInDuration: 1
-  enableUIVignette: 1
-  vignetteImage: {fileID: 0}
-  vignetteIntensity: 0.7
-  vignetteSmoothness: 0.3
-  shakeIntensity: 0.1
-  shakeSpeed: 20
-  effectDuration: 1.5
 --- !u!4 &416098508
 Transform:
   m_ObjectHideFlags: 0
@@ -5660,12 +5653,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d4820cb022b24841b02db11ac64ebdd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vignetteImage: {fileID: 322090177}
-  vignetteIntensity: 0.7
-  vignetteSmoothness: 0.3
-  shakeIntensity: 0.1
-  shakeSpeed: 20
-  effectDuration: 1.5
 --- !u!222 &1853567131
 CanvasRenderer:
   m_ObjectHideFlags: 0
