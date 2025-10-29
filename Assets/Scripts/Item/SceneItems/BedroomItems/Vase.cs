@@ -11,8 +11,12 @@ public class Vase : HotspotSceneItem
         base.Start();
         VaseOption();
     }
-    
 
+    protected override void UpdateInteractState()
+    {
+        base.UpdateInteractState();
+        VaseOption();
+    }
     protected override void UpdateState()
     {
         base.UpdateState();

@@ -633,7 +633,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 012fb93ec535171449e9b710fb5e6bd3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  reloadUI: {fileID: 0}
+  reloadUI: {fileID: 1070334970}
 --- !u!1 &191566808
 GameObject:
   m_ObjectHideFlags: 0
