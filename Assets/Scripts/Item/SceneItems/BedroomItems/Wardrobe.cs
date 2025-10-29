@@ -19,11 +19,13 @@ public class Wardrobe : NormalSceneItem
         base.Interact();
         WwiseManager.PlaySfxOnly(WwiseEvents.WoodOpen);
     }
+
     protected override void UpdateState()
     {
         base.UpdateState();
         if(flagService.IsReached("FLG_STAGE03_COMPLETED"))
         {
+            Hide();
             isInteractable = false;
         }
     }

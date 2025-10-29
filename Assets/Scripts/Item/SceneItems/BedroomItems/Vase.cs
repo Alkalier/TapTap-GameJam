@@ -122,11 +122,13 @@ public class Vase : HotspotSceneItem
         }
     }
     
+
     protected override void UpdateState()
     {
         base.UpdateState();
         if(flagService.IsReached("FLG_STAGE03_COMPLETED"))
         {
+            Hide();
             isInteractable = false;
         }
     }

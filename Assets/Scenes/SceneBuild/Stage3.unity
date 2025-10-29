@@ -1562,7 +1562,7 @@ MonoBehaviour:
   progressBar: {fileID: 935361926}
   progressBarBg: {fileID: 1987301407}
   progressDuration: 5
-  waitingDuration: 1.5
+  waitingDuration: 0.8
   desireDuration: 1
   photoUI: {fileID: 1945993675}
   photoButton: {fileID: 848006325}

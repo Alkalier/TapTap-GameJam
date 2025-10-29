@@ -31,6 +31,7 @@ public class Calendar : HotspotSceneItem
         base.UpdateState();
         if(flagService.IsReached("FLG_STAGE03_COMPLETED"))
         {
+            Hide();
             isInteractable = false;
         }
     }

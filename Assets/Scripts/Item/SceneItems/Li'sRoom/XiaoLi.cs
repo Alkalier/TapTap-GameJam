@@ -33,6 +33,7 @@ public class XiaoLi : NormalSceneItem
         {
             Hide();
         }
+        if (GameStateManager.Instance.GetCurrentGameState() == 2) Hide();
         if (!GameContext.Instance.FlagService.IsReached("FLG_STAGE01_AP_CLEAR")) isInteractable = false;
     }
     protected override void InitializeInteract()
