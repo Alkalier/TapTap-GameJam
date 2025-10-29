@@ -2600,7 +2600,7 @@ MonoBehaviour:
   - taskDescription: "\u5C06\u82B1\u74F6\u5E26\u5230\u4E0B\u4E00\u4E2A\u623F\u95F4"
     isCompleted: 0
     flag: {fileID: 11400000, guid: 0bf831ad81985da409a4291a6f2b3be9, type: 2}
-    nextTaskIndex: 7
+    nextTaskIndex: 10
   - taskDescription: 
     isCompleted: 0
     flag: {fileID: 0}
@@ -2617,26 +2617,38 @@ MonoBehaviour:
     isCompleted: 0
     flag: {fileID: 11400000, guid: bf9fee520e83a1d4f855596f5f038857, type: 2}
     nextTaskIndex: 6
-  - taskDescription: "\u53BB\u5927\u95E8"
+  - taskDescription: "\u5C0F\u9F50\u7684\u623F\u95F4\u5185\u4F3C\u4E4E\u6709\u4EC0\u4E48\u4E1C\u897F"
+    isCompleted: 0
+    flag: {fileID: 11400000, guid: cf884383fa38ca242a851b47c78ff7f6, type: 2}
+    nextTaskIndex: 7
+  - taskDescription: "\u5C0F\u79BB\u7684\u623F\u95F4\u4F3C\u4E4E\u4E5F\u662F"
+    isCompleted: 0
+    flag: {fileID: 11400000, guid: 0ff98692a4f8daf4da4c980a913c139c, type: 2}
+    nextTaskIndex: 8
+  - taskDescription: "\u96BE\u9053\u83AB\u50B2\u7684\u623F\u95F4\u4E5F\u6709\uFF1F"
+    isCompleted: 0
+    flag: {fileID: 11400000, guid: 78136916c1e1b1b4483c1232967431d8, type: 2}
+    nextTaskIndex: 9
+  - taskDescription: "\u73B0\u5728\u4F3C\u4E4E\u80FD\u6253\u5F00\u5927\u95E8\u4E86"
     isCompleted: 0
     flag: {fileID: 11400000, guid: 6ce0c57885953914fa7d0857541914da, type: 2}
     nextTaskIndex: -1
   - taskDescription: "\u5C06\u82B1\u74F6\u5E26~\uFFE5\u4E0B\u4E00\u4E2A*(\u95F4"
     isCompleted: 0
     flag: {fileID: 11400000, guid: 9e1b35fdb2406ca40a8ab05be4b40094, type: 2}
-    nextTaskIndex: 8
+    nextTaskIndex: 11
   - taskDescription: " ()\u82B1\u860B&\u5230@\u4E00\u4E2A\u623F~`"
     isCompleted: 0
     flag: {fileID: 11400000, guid: f5de469ffbafa3e459171e91e6f3fca4, type: 2}
-    nextTaskIndex: 9
+    nextTaskIndex: 12
   - taskDescription: "\u6536\u542C\u5E7F\u64AD"
     isCompleted: 0
     flag: {fileID: 11400000, guid: 6b76125de60b60a49b2e6dd7d4b4f1fe, type: 2}
-    nextTaskIndex: 10
+    nextTaskIndex: 13
   - taskDescription: "\u518D\u53BB\u770B\u770B\u5979\u7684\u7167\u7247"
     isCompleted: 0
     flag: {fileID: 11400000, guid: 3dd07c8be51486b44962dbca7418a381, type: 2}
-    nextTaskIndex: 11
+    nextTaskIndex: 14
   - taskDescription: "\u770B\u770B\u83AB\u5FF5\u7684\u67DC\u5B50"
     isCompleted: 0
     flag: {fileID: 11400000, guid: 40bb1f0661cde0b429e0927e8cb8c502, type: 2}
@@ -6515,7 +6527,7 @@ MonoBehaviour:
   m_ChildAlignment: 0
   m_StartCorner: 1
   m_StartAxis: 0
-  m_CellSize: {x: 160, y: 45}
+  m_CellSize: {x: 170, y: 45}
   m_Spacing: {x: 0, y: 0}
   m_Constraint: 0
   m_ConstraintCount: 2
@@ -6710,11 +6722,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3746496262871304864, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_fontSize
-      value: 16
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 3746496262871304864, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_fontSizeBase
-      value: 16
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 6742907890345439546, guid: 70db591685a5a0d44bfb90227bf48a44, type: 3}
       propertyPath: m_Name
