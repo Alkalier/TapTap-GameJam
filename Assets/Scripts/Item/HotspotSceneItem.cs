@@ -72,10 +72,8 @@ public abstract class HotspotSceneItem : SceneItem
         GameDataManager.SetCurrentConsumeAp(ConsumeAps[currentState]);
         if (GameDataManager.GetCurrentAp() < ConsumeAps[currentState])
         {
+            Debug.Log($"AP为{GameDataManager.GetCurrentAp()}");
             Debug.Log("AP不足，行动失败！");
-            //TODO:UI显示AP不足文本
-
-
             return;
         }
         

@@ -63,8 +63,8 @@ public class GameStateManager : MonoBehaviour
     private void ReloadState()
     {
         if (GameDataManager.GetCurrentAp() != 0) return;
-        reloadUI.GetComponent<CanvasGroup>().alpha = 0;
         reloadUI.gameObject.SetActive(true);
+        reloadUI.GetComponent<CanvasGroup>().alpha = 0;
         StartCoroutine(ReloadIE());
     }
     private IEnumerator ReloadIE()
