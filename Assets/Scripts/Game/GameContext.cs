@@ -27,7 +27,7 @@ public class GameContext : MonoBehaviour
     [SerializeField] private PackageUI packageUI;
     [SerializeField] public UIAP apUI;
     [SerializeField] public DiaLogManager DiaLogManager;
-    [SerializeField] public SetUI setUI;
+    [SerializeField] public GameObject EscUI;
     [SerializeField] public GameObject packageIcon;
     public FlagService FlagService { get; private set; }
     public CursorService CursorService{ get; private set; }
@@ -85,7 +85,7 @@ public class GameContext : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            setUI.gameObject.SetActive(true);
+            EscUI.SetActive(!EscUI.activeSelf);
         }
     }
 }
