@@ -104,6 +104,7 @@ public class PasswordUI : MonoBehaviour
     {
         text.text = ""; // 清空输入
         currentPassword.Clear();
+        WwiseManager.Play(WwiseEvents.ButtonClick);
         gameObject.SetActive(false);
     }
 

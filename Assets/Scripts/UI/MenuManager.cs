@@ -107,6 +107,7 @@ public class MenuManager : MonoBehaviour
 
     public void OpeningSetting()
     {
+        WwiseManager.Play(WwiseEvents.ButtonClick);
         setUI.gameObject.SetActive(true);
     }
 }

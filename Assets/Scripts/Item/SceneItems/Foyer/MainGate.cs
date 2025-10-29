@@ -18,9 +18,10 @@ public class MainGate : HotspotSceneItem
     }
     private void SecondStage()
     {
-        if(flagService.IsReached("FLG_STAGE01_FOYER_BANANA_ATTEMPT"))
+        if(flagService.IsReached("FLG_STAGE01_PAPERS_COMBINED")
+            && flagService.IsReached("FLG_STAGE01_STUDY_BLUEPRINT"))
         {
-            //TODO:开门音效
+            GameDataManager.SetCurrentAp(0);
         }
         flagService.Reach("FLG_STAGE01_FOYER_BANANA_ATTEMPT");
     }

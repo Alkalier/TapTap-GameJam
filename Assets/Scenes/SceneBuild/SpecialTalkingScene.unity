@@ -1282,13 +1282,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   panels:
-  - {fileID: 605878790}
-  - {fileID: 1264078131}
-  - {fileID: 692031106}
-  - {fileID: 362628008}
-  - {fileID: 0}
-  - {fileID: 962296773}
-  - {fileID: 948994520}
+  - {fileID: 1466137678}
   blackPanel: {fileID: 144643685}
 --- !u!4 &1349540378
 Transform:

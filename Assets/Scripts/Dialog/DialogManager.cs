@@ -357,7 +357,7 @@ public class DiaLogManager : MonoBehaviour
 
     public void OnOptionClick(int _id)
     {
-        WwiseManager.PlaySfxOnly(WwiseEvents.ButtonOn);
+        WwiseManager.PlaySfxOnly(WwiseEvents.ButtonClick);
         dialogIndex = _id;
         ShowDiaLogRow();
         for (int i = 0; i < buttonGroup.childCount; i++)

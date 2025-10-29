@@ -64,6 +64,7 @@ public abstract class SceneItem : Item
         {
             OutLine();
         }
+        WwiseManager.Play(WwiseEvents.ButtonOn);
     }
     protected virtual void OnExit()
     {

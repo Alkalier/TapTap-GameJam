@@ -33,6 +33,7 @@ public class Paper3 : HotspotSceneItem
             packageService.DeleteItem("ITEM_PAPER_2");
             packageService.AddItem("ITEM_KEY_BANANA");
             flagService.Reach("FLG_STAGE01_PAPERS_COMBINED");
+            WwiseManager.Play(WwiseEvents.Key);
         }
     }
     protected override void OnDisable()

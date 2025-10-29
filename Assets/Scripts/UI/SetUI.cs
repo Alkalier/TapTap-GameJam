@@ -13,7 +13,11 @@ public class SetUI : MonoBehaviour
     public void UpdateEffect() => EventCenter.Broadcast(GameEvents.OnEffectVolumeChanged, effectSlider.value * 100);
     public void UpdateVolume() => EventCenter.Broadcast(GameEvents.OnVolumeChanged, volumeSlider.value * 100);
     public void UpdateBGM() => EventCenter.Broadcast(GameEvents.OnBGMVolumeChanged, bgmSlider.value * 100);
-    public void Close() => gameObject.SetActive(false);
+    public void Close()
+    {
+        WwiseManager.Play(WwiseEvents.ButtonClick);
+        gameObject.SetActive(false);
+    } 
     private void Start()
     {
         effectSlider.value = GameDataManager.sfxVolume / 100f;

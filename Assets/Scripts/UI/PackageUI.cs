@@ -57,11 +57,13 @@ public class PackageUI : MonoBehaviour
     public void ClosePackageUI()
     {
         gameObject.SetActive(false);
+        WwiseManager.Play(WwiseEvents.ButtonClick);
     }
 
     public void ShowPackageUI()
     {
         gameObject.SetActive(true);
+        WwiseManager.Play(WwiseEvents.ButtonClick);
         UpdateUI();
     }
 }
