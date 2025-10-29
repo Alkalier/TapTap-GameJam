@@ -24,7 +24,7 @@ public class GameContext : MonoBehaviour
     [Header("Wwise配置")]
     [SerializeField] private WwiseEventConfig eventConfig;
     [Header("UI配置")]
-    [SerializeField] private PackageUI packageUI;
+    [SerializeField] public PackageUI packageUI;
     [SerializeField] public UIAP apUI;
     [SerializeField] public DiaLogManager DiaLogManager;
     [SerializeField] public GameObject EscUI;
