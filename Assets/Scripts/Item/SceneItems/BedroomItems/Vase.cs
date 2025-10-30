@@ -17,6 +17,21 @@ public class Vase : HotspotSceneItem
         base.UpdateInteractState();
         VaseOption();
     }
+    protected override void Init()
+    {
+        OnInteracts.Add(new UnityEvent());
+        OnInteracts.Add(new UnityEvent());
+        InitializeInteracts();
+        InitializeState();
+    }
+    protected override void OnDisable()
+    {
+        cursorService.SetCursor(lastCursorType);
+        foreach(var events in OnInteracts)
+        {
+            events.RemoveAllListeners();
+        }
+    }
     protected override void UpdateState()
     {
         base.UpdateState();
